@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://c4-raven.github.io/sitemap.xml

@@ -1,0 +1,42 @@
+# Raven TAK Server (C4 Raven)
+
+> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 with one command (or offline), and is managed from a web console. C4 Raven also provides TAK hosting, networking, integration and training.
+
+Key facts:
+- Free and open source, no licence fee, no telemetry to C4 Raven
+- One-command install, .deb package, or offline bundle for closed networks
+- QR-code device enrollment, including over a VPN or bare IP address
+- Two-factor login, built-in certificate authority, certificate revocation, read-only admins, security audit
+- Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugins
+- Video streaming (RTSP, RTMP, SRT) with browser playback and recording
+- Federation with Raven servers and TAK Servers through Federation Hub
+- Can run on top of an existing TAK Server
+- Built on OpenTAKServer by Brian Wallen and contributors
+
+## Start here
+- [Raven home](https://c4-raven.github.io/): what Raven is and its features
+- [Install Raven](https://c4-raven.github.io/install.html): requirements and install options
+- [FAQ](https://c4-raven.github.io/faq.html)
+- [How Raven compares](https://c4-raven.github.io/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
+
+## User guide
+- [Getting Started](https://c4-raven.github.io/guide/getting-started.html): C4 Raven&#x27;s web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected…
+- [Dashboard](https://c4-raven.github.io/guide/dashboard.html): Dashboard is the first page after signing in. Its title is Server Status, with the server&#x27;s name, operating system and C4 RAVEN version underneath…
+- [Live Map](https://c4-raven.github.io/guide/live-map.html): Map shows the live picture: the last known position of each device, markers, CasEvac requests, camera views and range and bearing lines sent by TAK…
+- [EUDs (Connected Devices)](https://c4-raven.github.io/guide/euds.html): EUDs (End User Devices) lists every TAK client that has connected to this server: Callsign, Status (Connected or Disconnected), Device, Platform, Version,…
+- [Connecting a TAK Device](https://c4-raven.github.io/guide/connecting-a-tak-device.html): Devices (ATAK, WinTAK and iTAK) get onto the server with a certificate issued for your account. Your administrator starts this from the Users page…
+- [Data Packages and Data Sync](https://c4-raven.github.io/guide/data-packages-and-data-sync.html): Data Packages lists files shared with TAK clients: File Name, Visibility (Public, or Private to its sender and recipients), Groups, Size, Uploaded by,…
+- [Video](https://c4-raven.github.io/guide/video.html): There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a…
+- [Alerts and CasEvac](https://c4-raven.github.io/guide/alerts-and-casevac.html): When a TAK user raises an alert (for example an emergency or 911 alert), every open dashboard plays a sound and shows a red pop-up naming the alert type…
+- [Meshtastic](https://c4-raven.github.io/guide/meshtastic.html): For organizations that use Meshtastic mesh radios alongside TAK, C4 Raven can relay between the mesh and TAK clients. Your administrator turns this on for…
+- [Security and Privacy](https://c4-raven.github.io/guide/security-and-privacy.html): C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section…
+- [Administration](https://c4-raven.github.io/guide/administration.html): The pages in this part appear under Admin in the side menu. Full administrators see all of them and can change everything. Read-only admins see only the…
+- [Quick Reference](https://c4-raven.github.io/guide/quick-reference.html): Quick Reference in the Raven TAK server web console.
+
+## Source and contact
+- [Installer on GitHub](https://github.com/C4-Raven/c4raven-server-setup)
+- [Raven server source](https://github.com/C4-Raven/c4raven-server)
+- [Raven web console source](https://github.com/C4-Raven/c4raven-ui)
+- [C4 Raven website](https://www.c4raven.net)
+- [Discord](https://discord.gg/CxwzMQChP3)
+- Email: support@c4raven.net

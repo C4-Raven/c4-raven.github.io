@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video: Raven TAK server user guide | C4 Raven</title>
+<meta name="description" content="There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a…">
+<link rel="canonical" href="https://c4-raven.github.io/guide/video.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Video: Raven TAK server user guide | C4 Raven">
+<meta property="og:description" content="There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a…">
+<meta property="og:url" content="https://c4-raven.github.io/guide/video.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "User guide", "item": "https://c4-raven.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Video", "item": "https://c4-raven.github.io/guide/video.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout with-sidebar">
+<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html" aria-current="page">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/meshtastic.html">9. Meshtastic</a></li><li><a href="/guide/security-and-privacy.html">10. Security and Privacy</a></li><li><a href="/guide/administration.html">11. Administration</a></li><li><a href="/guide/quick-reference.html">12. Quick Reference</a></li></ol></nav></aside>
+<main id="main">
+<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 7</p><h1>Video</h1><h2 id="publishing-a-stream">7.1 Publishing a stream</h2>
+<p>There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a real C4 Raven username and password. As soon as it starts publishing, the stream appears on the <strong>Video Streams</strong> page (titled <strong>Streaming</strong>) with a thumbnail.</p>
+<ul><li>The first account to publish to a path owns that stream. After that only the owner or an administrator can publish to it, except that an idle stream can be taken over by the next publisher (useful with TAK ICU, where every phone uses the same path by default).
+</li><li><strong>Add Video</strong> registers a stream yourself: give it a <strong>Path</strong> and, optionally, a <strong>Source</strong> URL (such as an RTSP camera) for the server to pull from, then press <strong>Add Video Stream</strong>.
+</li></ul>
+<figure><a href="/img/guide/shot13.webp"><img src="/img/guide/shot13.webp" alt="The Add Video dialog with the Path and Source fields." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 13. The Add Video dialog with the Path and Source fields.</figcaption></figure>
+<h2 id="watching-low-latency-or-reliable">7.2 Watching: Low Latency or Reliable</h2>
+<p>Press the play button on a stream&#x27;s card to open the player at the top of the page. A toggle chooses how it plays:</p>
+<ul><li><strong>Low Latency</strong> (default): close to real time, best when the delay matters. It needs a direct video connection, which some restrictive networks block.
+</li><li><strong>Reliable</strong>: a few seconds or more behind live, but works on almost any network because it travels over the same connection as the dashboard. If Low Latency won&#x27;t play, switch to Reliable.
+</li></ul>
+<p>Each stream card shows a <strong>Live</strong> or <strong>Offline</strong> badge, the owner and source, and these controls: the <strong>Record</strong> switch (turns recording on or off), the link button (<strong>Copy Link</strong> for the <strong>RTSP Link</strong>, <strong>WebRTC Link</strong> or <strong>HLS Link</strong>) and <strong>Delete</strong> (owner or administrator).</p>
+<figure><a href="/img/guide/shot14.webp"><img src="/img/guide/shot14.webp" alt="The Streaming page: stream cards with Live / Offline badges, play button, Record switch, link and delete buttons." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 14. The Streaming page: stream cards with Live / Offline badges, play button, Record switch, link and delete buttons.</figcaption></figure>
+<h2 id="video-recordings">7.3 Video Recordings</h2>
+<p>When <strong>Record</strong> is on, the server records the stream. <strong>Video Recordings</strong> lists every recording with <strong>Recording</strong>, <strong>Status</strong> (<strong>In Progress</strong> or <strong>Complete</strong>), <strong>Start Time</strong>, <strong>End Time</strong>, <strong>Duration</strong>, <strong>File Size</strong>, <strong>Resolution</strong>, <strong>Video</strong> and <strong>Audio</strong>, with <strong>Watch</strong>, <strong>Download</strong> and <strong>Delete</strong>. Until a stream has been recorded, the page says <strong>No recordings yet</strong>.</p>
+<figure><a href="/img/guide/shot15.webp"><img src="/img/guide/shot15.webp" alt="The Video Recordings page before any stream has been recorded." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 15. The Video Recordings page before any stream has been recorded.</figcaption></figure>
+<h2 id="if-a-stream-won-x27-t-play">7.4 If a stream won&amp;#x27;t play</h2>
+<ul><li>Try the other playback mode first. The two depend on different things working on your network, so one often works when the other doesn&#x27;t.
+</li><li>If the encoder can&#x27;t connect, check it is using an active C4 Raven account and the exact address and port for its protocol, which your administrator can give you.
+</li><li>TAK clients (ATAK, WinTAK) watch streams over RTSP and need no password on the device. If the browser works but a TAK client doesn&#x27;t, or the other way round, tell your administrator which one, because the fix is different.
+</li><li>If nobody outside your local network can ever play video, that is usually a firewall or router setting on the server side; pass it on to your administrator.
+</li></ul><nav class="pager"><a href="/guide/data-packages-and-data-sync.html">← Data Packages and Data Sync</a><a class="next" href="/guide/alerts-and-casevac.html">Alerts and CasEvac →</a></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

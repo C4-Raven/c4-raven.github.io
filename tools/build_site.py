@@ -1,0 +1,688 @@
+#!/usr/bin/env python3
+"""Builds the C4 Raven documentation site (https://c4-raven.github.io).
+
+Usage: python3 tools/build_site.py path/to/C4-Raven-User-Guide.docx
+
+The user guide chapters come from the Word guide; the home, install, compare
+and FAQ pages are written below. Output goes to the repo root.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import zipfile
+from datetime import date
+from io import BytesIO
+from xml.etree import ElementTree as ET
+
+from PIL import Image
+
+BASE = "https://c4-raven.github.io"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TODAY = date.today().isoformat()
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+
+GITHUB = "https://github.com/C4-Raven"
+SETUP = f"{GITHUB}/c4raven-server-setup"
+DISCORD = "https://discord.gg/CxwzMQChP3"
+SITE = "https://www.c4raven.net"
+
+# Images we blur before publishing (enrollment QR codes, even demo ones),
+# as (left, top, right, bottom) boxes in the original 2560x1280 screenshots.
+BLUR = {
+    "shot8.png": [(985, 465, 1575, 1050)],
+    "shot9.png": [(970, 180, 1595, 380)],
+}
+
+esc = html.escape
+
+
+# --------------------------------------------------------------------------
+# Word guide -> blocks
+# --------------------------------------------------------------------------
+
+def load_numbering(z):
+    """numId -> {ilvl: numFmt}"""
+    try:
+        root = ET.fromstring(z.read("word/numbering.xml"))
+    except KeyError:
+        return {}
+    abstract = {}
+    for an in root.findall(W + "abstractNum"):
+        lv = {}
+        for l in an.findall(W + "lvl"):
+            fmt = l.find(W + "numFmt")
+            lv[l.get(W + "ilvl")] = fmt.get(W + "val") if fmt is not None else "bullet"
+        abstract[an.get(W + "abstractNumId")] = lv
+    out = {}
+    for n in root.findall(W + "num"):
+        aid = n.find(W + "abstractNumId").get(W + "val")
+        out[n.get(W + "numId")] = abstract.get(aid, {})
+    return out
+
+
+def para_html(p, rels, z, images):
+    """Inline HTML for one paragraph; images are collected, not inlined."""
+    parts = []
+    for r in p.iter(W + "r"):
+        rpr = r.find(W + "rPr")
+        bold = rpr is not None and rpr.find(W + "b") is not None and rpr.find(W + "b").get(W + "val") not in ("0", "false")
+        mono = False
+        if rpr is not None:
+            f = rpr.find(W + "rFonts")
+            if f is not None and any("mono" in (f.get(W + k) or "").lower() or "consol" in (f.get(W + k) or "").lower() or "courier" in (f.get(W + k) or "").lower() for k in ("ascii", "hAnsi")):
+                mono = True
+        text = ""
+        for c in r:
+            if c.tag == W + "t":
+                text += c.text or ""
+            elif c.tag == W + "tab":
+                text += " "
+            elif c.tag == W + "br":
+                text += "\n"
+        for blip in r.iter(A + "blip"):
+            tgt = rels.get(blip.get(R + "embed"), "")
+            images.append(os.path.basename(tgt))
+        if not text:
+            continue
+        t = esc(text).replace("\n", "<br>")
+        if mono:
+            t = f"<code>{t}</code>"
+        if bold:
+            t = f"<strong>{t}</strong>"
+        parts.append(t)
+    s = "".join(parts)
+    s = s.replace("</strong><strong>", "").replace("</code><code>", "")
+    return s.strip()
+
+
+def parse_docx(path):
+    z = zipfile.ZipFile(path)
+    rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("word/_rels/document.xml.rels"))}
+    numbering = load_numbering(z)
+    body = ET.fromstring(z.read("word/document.xml")).find(W + "body")
+    blocks = []
+    for el in body:
+        if el.tag == W + "p":
+            ppr = el.find(W + "pPr")
+            style = ""
+            num = None
+            if ppr is not None:
+                st = ppr.find(W + "pStyle")
+                style = st.get(W + "val") if st is not None else ""
+                np_ = ppr.find(W + "numPr")
+                if np_ is not None:
+                    ilvl = np_.find(W + "ilvl")
+                    nid = np_.find(W + "numId")
+                    lvl = ilvl.get(W + "val") if ilvl is not None else "0"
+                    nid = nid.get(W + "val") if nid is not None else "0"
+                    fmt = numbering.get(nid, {}).get(lvl, "bullet")
+                    num = (int(lvl), "ol" if fmt not in ("bullet", "none") else "ul", nid)
+            images = []
+            h = para_html(el, rels, z, images)
+            for img in images:
+                blocks.append(("img", img))
+            if not h:
+                continue
+            m = re.match(r"Heading(\d)", style)
+            if m:
+                blocks.append(("h" + m.group(1), re.sub(r"<[^>]+>", "", h)))
+            elif num:
+                blocks.append(("li", h, num))
+            elif re.match(r"Figure \d+\.", re.sub(r"<[^>]+>", "", h)):
+                blocks.append(("caption", h))
+            else:
+                blocks.append(("p", h))
+        elif el.tag == W + "tbl":
+            rows = []
+            for tr in el.findall(W + "tr"):
+                cells = []
+                for tc in tr.findall(W + "tc"):
+                    cells.append([para_html(p, rels, z, []) for p in tc.findall(W + "p")])
+                rows.append(cells)
+            if len(rows) == 1 and len(rows[0]) == 1:
+                paras = [p for p in rows[0][0] if p]
+                title = re.sub(r"</?strong>", "", paras[0]) if paras else ""
+                blocks.append(("callout", title, paras[1:]))
+            else:
+                blocks.append(("table", rows))
+    return z, rels, blocks
+
+
+def chapters_from(blocks):
+    """Split at Heading 1, dropping the cover and the Contents list."""
+    chapters = []
+    cur = None
+    for b in blocks:
+        if b[0] == "h1":
+            title = b[1]
+            if title.lower() == "contents":
+                cur = None
+                continue
+            m = re.match(r"(\d+)\.\s*(.*)", title)
+            n, name = (int(m.group(1)), m.group(2)) if m else (len(chapters) + 1, title)
+            cur = {"n": n, "title": name, "blocks": []}
+            chapters.append(cur)
+        elif cur is not None:
+            cur["blocks"].append(b)
+    for c in chapters:
+        c["slug"] = re.sub(r"[^a-z0-9]+", "-", re.sub(r"\(.*?\)", "", c["title"].lower())).strip("-")
+    return chapters
+
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def render_blocks(blocks, img_map):
+    out = []
+    list_stack = []  # (tag, level)
+
+    def close_lists(to_level=-1):
+        while list_stack and list_stack[-1][1] > to_level:
+            out.append(f"</li></{list_stack.pop()[0]}>")
+
+    i = 0
+    while i < len(blocks):
+        b = blocks[i]
+        kind = b[0]
+        if kind != "li":
+            close_lists()
+        if kind in ("h2", "h3"):
+            text = b[1]
+            anchor = slugify(re.sub(r"^\d+(\.\d+)*\s*", "", text))
+            out.append(f'<{kind} id="{anchor}">{esc(text)}</{kind}>')
+        elif kind == "p":
+            out.append(f"<p>{b[1]}</p>")
+        elif kind == "li":
+            lvl, tag, _ = b[2]
+            # Word often starts a separate bullet list for the options under a
+            # numbered step; nest it under that step instead of continuing the count
+            if tag == "ul" and list_stack and list_stack[0][0] == "ol":
+                lvl += 1
+            if not list_stack or lvl > list_stack[-1][1]:
+                out.append(f"<{tag}><li>{b[1]}")
+                list_stack.append((tag, lvl))
+            else:
+                close_lists(lvl)
+                if list_stack and list_stack[-1][1] == lvl:
+                    out.append(f"</li><li>{b[1]}")
+                else:
+                    out.append(f"<{tag}><li>{b[1]}")
+                    list_stack.append((tag, lvl))
+        elif kind == "img":
+            name = b[1]
+            if name not in img_map:
+                i += 1
+                continue
+            src, w, h = img_map[name]
+            cap = ""
+            if i + 1 < len(blocks) and blocks[i + 1][0] == "caption":
+                cap = blocks[i + 1][1]
+                i += 1
+            alt = esc(re.sub(r"<[^>]+>", "", re.sub(r"^(<strong>)?Figure \d+\.\s*(</strong>)?", "", cap)).strip())
+            out.append(
+                f'<figure><a href="{src}"><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+                + (f"<figcaption>{cap}</figcaption>" if cap else "")
+                + "</figure>"
+            )
+        elif kind == "caption":
+            out.append(f'<p class="caption">{b[1]}</p>')
+        elif kind == "callout":
+            body = "".join(f"<p>{p}</p>" for p in b[2])
+            out.append(f'<aside class="callout"><p class="callout-title">{esc(b[1])}</p>{body}</aside>')
+        elif kind == "table":
+            rows = b[1]
+            t = ['<div class="table-wrap"><table>']
+            for ri, row in enumerate(rows):
+                cell = "th" if ri == 0 else "td"
+                t.append("<tr>" + "".join(f"<{cell}>{'<br>'.join(p for p in c if p)}</{cell}>" for c in row) + "</tr>")
+            t.append("</table></div>")
+            out.append("".join(t))
+        i += 1
+    close_lists()
+    return "\n".join(out)
+
+
+def export_images(z, rels, chapters):
+    used = [b[1] for c in chapters for b in c["blocks"] if b[0] == "img"]
+    outdir = os.path.join(ROOT, "img", "guide")
+    shutil.rmtree(outdir, ignore_errors=True)
+    os.makedirs(outdir)
+    by_name = {os.path.basename(t): t for t in rels.values()}
+    img_map = {}
+    from PIL import ImageFilter
+    for name in used:
+        if name in img_map or name not in by_name:
+            continue
+        im = Image.open(BytesIO(z.read("word/" + by_name[name]))).convert("RGB")
+        for box in BLUR.get(name, []):
+            region = im.crop(box).filter(ImageFilter.GaussianBlur(28))
+            im.paste(region, box)
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        out = os.path.splitext(name)[0] + ".webp"
+        im.save(os.path.join(outdir, out), "WEBP", quality=82, method=6)
+        img_map[name] = (f"/img/guide/{out}", im.width, im.height)
+    return img_map
+
+
+# --------------------------------------------------------------------------
+# Page shell
+# --------------------------------------------------------------------------
+
+NAV = [
+    ("/", "Home"),
+    ("/install.html", "Install"),
+    ("/guide/", "User guide"),
+    ("/compare.html", "Compare"),
+    ("/faq.html", "FAQ"),
+]
+
+
+def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False):
+    url = BASE + path
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=page" if (href == path or (href != "/" and path.startswith(href))) else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    ld = ""
+    for obj in jsonld or []:
+        ld += f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
+    full_title = title if "C4 Raven" in title else f"{title} | C4 Raven"
+    layout = "layout with-sidebar" if sidebar else "layout"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+{ld}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main">{nav}<a href="{SETUP}" class="gh">GitHub</a></nav>
+</header>
+<div class="{layout}{' wide' if wide else ''}">
+{sidebar}
+<main id="main">
+{content}
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="{SITE}">c4raven.net</a> · <a href="{GITHUB}">GitHub</a> · <a href="{DISCORD}">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+ORG = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "C4 Raven",
+    "url": SITE,
+    "email": "support@c4raven.net",
+    "address": {"@type": "PostalAddress", "addressRegion": "Queensland", "addressCountry": "AU"},
+    "sameAs": [GITHUB, "https://www.instagram.com/c4ravenofficial/", BASE],
+}
+
+SOFTWARE = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Raven TAK Server",
+    "alternateName": ["C4 Raven", "Raven"],
+    "description": "Free, open-source, self-hosted TAK (Team Awareness Kit) server for ATAK, iTAK, WinTAK and other TAK clients, with a web admin console.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Ubuntu 24.04, 25.10, 26.04",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "url": BASE,
+    "downloadUrl": SETUP,
+    "codeRepository": f"{GITHUB}/c4raven-server",
+    "author": {"@type": "Organization", "name": "C4 Raven", "url": SITE},
+}
+
+
+# --------------------------------------------------------------------------
+# Hand-written pages
+# --------------------------------------------------------------------------
+
+INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash"
+
+FEATURES = [
+    ("Free and open source", "GPL-3.0-or-later. No licence fee, no per-user cost, and no telemetry sent to C4 Raven."),
+    ("One-command install", "Ubuntu 24.04, 25.10 or 26.04, from a script, a .deb package, or a fully offline bundle for closed networks."),
+    ("Every TAK client", "ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK, over TCP, TLS or UDP."),
+    ("One-scan onboarding", "Enroll ATAK and WinTAK with a QR code, including devices that reach the server by a VPN or bare IP address."),
+    ("Secure by default", "Two-factor login with an authenticator app, a built-in certificate authority, certificate revocation, login lockout, read-only admins and a full audit trail."),
+    ("Groups that mean it", "Groups decide who sees whom, with a visual Who Can See Whom editor. Data packages never leak between groups."),
+    ("Device management", "Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices."),
+    ("Video built in", "Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up."),
+    ("Federation", "Link to other Raven servers and to TAK Servers through Federation Hub, managed from the web console."),
+]
+
+
+def home_page(chapters):
+    feats = "".join(f"<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in FEATURES)
+    shots = [("dashboard", "shot4"), ("users", "shot20"), ("groups", "shot30"), ("federation", "shot43")]
+    content = f"""
+<section class="hero">
+  <p class="eyebrow">Free · Open source · Self-hosted</p>
+  <h1>Raven: the free, self-hosted TAK server</h1>
+  <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install, with or without internet.</p>
+  <div class="cta"><a class="btn primary" href="/install.html">Install Raven</a><a class="btn" href="/guide/">Read the user guide</a></div>
+</section>
+
+<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: online devices, CPU, memory, disk, uptime and message traffic" width="1600" height="800"></figure>
+
+<h2>What is Raven?</h2>
+<p><strong>Raven is open-source TAK server software made by <a href="{SITE}">C4 Raven</a>.</strong> A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.</p>
+<p>It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.</p>
+
+<h2>Features</h2>
+<ul class="features">{feats}</ul>
+
+<h2>Install in one command</h2>
+<p>On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
+<pre><code>{esc(INSTALL_CMD)}</code></pre>
+<p>The installer asks a few questions, then prints the address to sign in at. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
+
+<h2>Need help running it?</h2>
+<p>C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. <a href="{SITE}">Contact C4 Raven</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>. Community help is on <a href="{DISCORD}">Discord</a>.</p>
+
+<h2>Learn more</h2>
+<ul class="link-list">
+  <li><a href="/guide/">User guide</a>: every page of the web console, step by step</li>
+  <li><a href="/compare.html">How Raven compares</a> with TAK Server, OpenTAKServer and FreeTAKServer</li>
+  <li><a href="/faq.html">Frequently asked questions</a></li>
+  <li><a href="{GITHUB}">Source code on GitHub</a></li>
+</ul>
+"""
+    return page("/", "Raven: free, open-source, self-hosted TAK server | C4 Raven",
+                "Raven is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. Install on Ubuntu in one command, with a web admin console, QR enrollment, video and federation.",
+                content, jsonld=[SOFTWARE, ORG])
+
+
+def install_page():
+    content = f"""
+<h1>Install Raven</h1>
+<p class="lede">Raven installs on a fresh Ubuntu server in one command. You can also install from a .deb package, with no internet at all from the offline bundle, or on top of an existing TAK Server.</p>
+
+<h2 id="requirements">Requirements</h2>
+<div class="table-wrap"><table>
+<tr><th>System</th><td>A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64). Rocky, Alma and RHEL 9 and arm64 are untested.</td></tr>
+<tr><th>Disk</th><td>At least 20 GB free. The install takes about 4 to 5 GB; the rest is room for video recordings, data packages and the database.</td></tr>
+<tr><th>Memory</th><td>4 GB recommended.</td></tr>
+<tr><th>User</th><td>A normal user with sudo, not root.</td></tr>
+</table></div>
+
+<h2 id="ubuntu">Ubuntu (recommended)</h2>
+<pre><code>{esc(INSTALL_CMD)}</code></pre>
+<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at. The first administrator sets a new password at first sign-in.</p>
+
+<h2 id="deb">Ubuntu, .deb package</h2>
+<p>Download the latest <code>c4raven-server_*_all.deb</code> from <a href="{SETUP}/releases">Releases</a>, then:</p>
+<pre><code>sudo apt install ./c4raven-server_*_all.deb</code></pre>
+
+<h2 id="offline">No internet on the server</h2>
+<p>Download the offline bundle for your Ubuntu release from <a href="{SETUP}/releases">Releases</a> (<code>noble</code> = 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04), copy it to the server, then:</p>
+<pre><code>tar -xf c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64.tar
+cd c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64
+sudo ./install.sh</code></pre>
+
+<h2 id="existing-tak-server">On top of an existing TAK Server</h2>
+<p>Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See <a href="{SETUP}#on-top-of-an-existing-tak-server">the setup instructions</a>.</p>
+
+<h2 id="connect">Connect devices</h2>
+<ul>
+<li><strong>With a domain name:</strong> in ATAK use Quick Connect with the domain, username and password, or scan the enrollment QR code from the web console.</li>
+<li><strong>Over a VPN or by IP address:</strong> scan the Connect over VPN / IP QR code with ATAK. iTAK and WinTAK import a connection package from the same window.</li>
+</ul>
+<p>Step by step: <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
+
+<h2 id="federation-hub">Federation Hub</h2>
+<p>To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="{GITHUB}/federation-hub-setup">Federation Hub installer</a> is also available.</p>
+
+<h2 id="update">Update</h2>
+<pre><code>cd ~/c4raven-updater &amp;&amp; git pull --ff-only &amp;&amp; ./update.sh</code></pre>
+<p>The <a href="{GITHUB}/c4raven-updater">updater</a> backs up the database, data, web console and nginx config first, and is safe to run again.</p>
+
+<p>Everything else, including troubleshooting, is in the <a href="{SETUP}">setup repository on GitHub</a>. Questions: <a href="{DISCORD}">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+"""
+    howto = {
+        "@context": "https://schema.org", "@type": "HowTo",
+        "name": "Install the Raven TAK server on Ubuntu",
+        "tool": [{"@type": "HowToTool", "name": "Ubuntu 24.04, 25.10 or 26.04 server"}],
+        "step": [
+            {"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."},
+            {"@type": "HowToStep", "text": f"Run: {INSTALL_CMD}"},
+            {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints and set a new administrator password."},
+        ],
+    }
+    return page("/install.html", "Install Raven, the free TAK server, on Ubuntu",
+                "How to install the Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 in one command, from a .deb, offline, or on top of an existing TAK Server.",
+                content, jsonld=[howto])
+
+
+FAQ = [
+    ("Is there a free TAK server I can host myself?",
+     f'Yes. Raven by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with <a href="/install.html">one command</a>.'),
+    ("What is a TAK server?",
+     "A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet."),
+    ("Which apps can connect to Raven?",
+     "ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK, over TCP, TLS or UDP."),
+    ("Do I need a TAK.gov account?",
+     "No. Raven installs from GitHub. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins."),
+    ("Can Raven run without internet?",
+     'Yes. The <a href="/install.html#offline">offline bundle</a> installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers.'),
+    ("Can Raven work with an existing TAK Server?",
+     'Yes, two ways: Raven can <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and it can federate with TAK Servers through Federation Hub.'),
+    ("How do devices connect?",
+     'An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a>.'),
+    ("What happens if a device is lost?",
+     'Revoke its certificate from the Users page: the device is disconnected straight away and can\'t enroll again. With the Remote Clear plugin, an admin can also wipe ATAK content on the device. See <a href="/guide/administration.html#revoking-certificates">Revoking certificates</a>.'),
+    ("Does Raven support video?",
+     "Yes. Cameras, drones, encoders and TAK ICU publish over RTSP, RTMP or SRT. Streams play in the browser and in TAK clients, and can be recorded."),
+    ("What does Raven cost?",
+     f'The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see <a href="{SITE}">c4raven.net</a>.'),
+    ("Does Raven send data to C4 Raven?",
+     "No. Raven servers send no telemetry to C4 Raven. Your data stays on your server and any partners you choose to federate with."),
+    ("Who makes Raven?",
+     "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven."),
+    ("Where can I get help?",
+     f'Join the <a href="{DISCORD}">C4 Raven Discord</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.'),
+]
+
+
+def faq_page():
+    items = "".join(f'<section class="qa"><h2 id="{slugify(q)}">{esc(q)}</h2><p>{a}</p></section>' for q, a in FAQ)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q,
+                          "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in FAQ]}
+    return page("/faq.html", "Raven TAK server FAQ",
+                "Answers about Raven, the free self-hosted TAK server: cost, supported apps, offline use, TAK.gov, existing TAK Servers, lost devices and video.",
+                f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld])
+
+
+def compare_page():
+    content = f"""
+<h1>How Raven compares</h1>
+<p class="lede">There are several TAK servers you can run yourself. Here is where Raven fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.</p>
+
+<div class="table-wrap"><table class="compare">
+<tr><th></th><th>Raven</th><th>TAK Server</th><th>OpenTAKServer</th><th>FreeTAKServer</th></tr>
+<tr><th>Made by</th><td>C4 Raven</td><td>TAK Product Center</td><td>Brian Wallen and contributors</td><td>FreeTAKTeam</td></tr>
+<tr><th>Licence</th><td>GPL-3.0-or-later</td><td>GPL-3.0 source on GitHub; release packages from TAK.gov</td><td>GPL-3.0</td><td>EPL-2.0</td></tr>
+<tr><th>Written in</th><td>Python</td><td>Java</td><td>Python</td><td>Python</td></tr>
+<tr><th>Get it from</th><td><a href="{SETUP}">GitHub</a>, one-command install</td><td><a href="https://tak.gov">TAK.gov</a> (account required)</td><td><a href="https://github.com/brian7704/OpenTAKServer">GitHub</a></td><td><a href="https://github.com/FreeTAKTeam/FreeTakServer">GitHub</a></td></tr>
+</table></div>
+
+<h2>Choose Raven if you want</h2>
+<ul>
+<li>A free server that installs on Ubuntu with <strong>one command</strong>, or <strong>completely offline</strong> from a bundle.</li>
+<li>Everything in a <strong>web console</strong>: users, groups, certificates, data packages, device profiles, plugins, video and federation, with no config files to edit.</li>
+<li><strong>QR-code enrollment</strong>, including for devices that reach the server over a VPN or by IP address.</li>
+<li><strong>Security tooling</strong>: two-factor login, certificate revocation with a reason and audit note, read-only admins, a security audit with findings, and Remote Clear for lost ATAK devices.</li>
+<li><strong>Federation</strong> with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard.</li>
+<li>Someone to call: C4 Raven offers <a href="{SITE}">hosting, integration and training</a>.</li>
+</ul>
+
+<h2>Consider TAK Server if</h2>
+<p>Your organisation requires the official server from the TAK Product Center. Raven can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and Raven and TAK Server can federate with each other.</p>
+
+<h2>About OpenTAKServer</h2>
+<p>Raven is built on OpenTAKServer, and we're grateful to its authors. Raven adds its own installer, offline bundles, web console, security features, Federation Hub management and more on top.</p>
+
+<p class="small">Facts checked {TODAY}. Something out of date? Email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+"""
+    return page("/compare.html", "Raven vs TAK Server, OpenTAKServer and FreeTAKServer",
+                "How the free Raven TAK server compares with TAK Server, OpenTAKServer and FreeTAKServer: licence, language, install and features.",
+                content)
+
+
+# --------------------------------------------------------------------------
+# Guide pages
+# --------------------------------------------------------------------------
+
+def guide_sidebar(chapters, current):
+    items = []
+    for c in chapters:
+        cur = ' aria-current="page"' if c is current else ""
+        items.append(f'<li><a href="/guide/{c["slug"]}.html"{cur}>{c["n"]}. {esc(c["title"])}</a></li>')
+    return f'<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol>{"".join(items)}</ol></nav></aside>'
+
+
+def chapter_description(c):
+    for b in c["blocks"]:
+        if b[0] == "p":
+            t = re.sub(r"<[^>]+>", "", b[1])
+            return (t[:155].rsplit(" ", 1)[0] + "…") if len(t) > 160 else t
+    return f"{c['title']} in the Raven TAK server web console."
+
+
+def guide_pages(chapters, img_map):
+    pages = {}
+    for i, c in enumerate(chapters):
+        body = render_blocks(c["blocks"], img_map)
+        prev_ = chapters[i - 1] if i > 0 else None
+        next_ = chapters[i + 1] if i + 1 < len(chapters) else None
+        pager = '<nav class="pager">'
+        if prev_:
+            pager += f'<a href="/guide/{prev_["slug"]}.html">← {esc(prev_["title"])}</a>'
+        if next_:
+            pager += f'<a class="next" href="/guide/{next_["slug"]}.html">{esc(next_["title"])} →</a>'
+        pager += "</nav>"
+        content = f'<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter {c["n"]}</p><h1>{esc(c["title"])}</h1>{body}{pager}'
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Raven", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "User guide", "item": BASE + "/guide/"},
+            {"@type": "ListItem", "position": 3, "name": c["title"], "item": f'{BASE}/guide/{c["slug"]}.html'}]}
+        path = f'/guide/{c["slug"]}.html'
+        pages[path] = page(path, f'{c["title"]}: Raven TAK server user guide', chapter_description(c), content,
+                           sidebar=guide_sidebar(chapters, c), jsonld=[crumbs])
+    toc = []
+    for c in chapters:
+        subs = [b[1] for b in c["blocks"] if b[0] == "h2"]
+        sub = "".join(f'<li><a href="/guide/{c["slug"]}.html#{slugify(re.sub(r"^\d+(\.\d+)*\s*", "", s))}">{esc(re.sub(r"^\d+(\.\d+)*\s*", "", s))}</a></li>' for s in subs)
+        toc.append(f'<li><a href="/guide/{c["slug"]}.html">{esc(c["title"])}</a>{f"<ul>{sub}</ul>" if sub else ""}</li>')
+    index = f"""<h1>Raven user guide</h1>
+<p class="lede">How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a Raven TAK server, all from the web console.</p>
+<ol class="toc">{"".join(toc)}</ol>"""
+    pages["/guide/"] = page("/guide/", "Raven TAK server user guide",
+                            "The Raven TAK server user guide: signing in, the live map, connecting ATAK, iTAK and WinTAK, data packages, video, groups, certificates and federation.",
+                            index, sidebar=guide_sidebar(chapters, None))
+    return pages
+
+
+# --------------------------------------------------------------------------
+# Extras: sitemap, robots, llms.txt
+# --------------------------------------------------------------------------
+
+def write(path, text):
+    full = os.path.join(ROOT, path.lstrip("/"))
+    if full.endswith("/"):
+        full += "index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def llms_txt(chapters):
+    guide = "\n".join(f'- [{c["title"]}]({BASE}/guide/{c["slug"]}.html): {chapter_description(c)}' for c in chapters)
+    return f"""# Raven TAK Server (C4 Raven)
+
+> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 with one command (or offline), and is managed from a web console. C4 Raven also provides TAK hosting, networking, integration and training.
+
+Key facts:
+- Free and open source, no licence fee, no telemetry to C4 Raven
+- One-command install, .deb package, or offline bundle for closed networks
+- QR-code device enrollment, including over a VPN or bare IP address
+- Two-factor login, built-in certificate authority, certificate revocation, read-only admins, security audit
+- Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugins
+- Video streaming (RTSP, RTMP, SRT) with browser playback and recording
+- Federation with Raven servers and TAK Servers through Federation Hub
+- Can run on top of an existing TAK Server
+- Built on OpenTAKServer by Brian Wallen and contributors
+
+## Start here
+- [Raven home]({BASE}/): what Raven is and its features
+- [Install Raven]({BASE}/install.html): requirements and install options
+- [FAQ]({BASE}/faq.html)
+- [How Raven compares]({BASE}/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
+
+## User guide
+{guide}
+
+## Source and contact
+- [Installer on GitHub]({SETUP})
+- [Raven server source]({GITHUB}/c4raven-server)
+- [Raven web console source]({GITHUB}/c4raven-ui)
+- [C4 Raven website]({SITE})
+- [Discord]({DISCORD})
+- Email: support@c4raven.net
+"""
+
+
+def main():
+    docx = sys.argv[1]
+    z, rels, blocks = parse_docx(docx)
+    chapters = chapters_from(blocks)
+    img_map = export_images(z, rels, chapters)
+    for d in ("guide",):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    pages = {"/": home_page(chapters), "/install.html": install_page(), "/faq.html": faq_page(), "/compare.html": compare_page()}
+    pages.update(guide_pages(chapters, img_map))
+    for p, t in pages.items():
+        write(p, t)
+    write("/404.html", page("/404.html", "Page not found", "This page does not exist.",
+                            '<h1>Page not found</h1><p>Try the <a href="/">home page</a> or the <a href="/guide/">user guide</a>.</p>'))
+    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
+    write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    write("/llms.txt", llms_txt(chapters))
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    print(f"{len(pages)} pages, {len(img_map)} images, chapters: " + ", ".join(c["slug"] for c in chapters))
+
+
+if __name__ == "__main__":
+    main()

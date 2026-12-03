@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Packages and Data Sync: Raven TAK server user guide | C4 Raven</title>
+<meta name="description" content="Data Packages lists files shared with TAK clients: File Name, Visibility (Public, or Private to its sender and recipients), Groups, Size, Uploaded by,…">
+<link rel="canonical" href="https://c4-raven.github.io/guide/data-packages-and-data-sync.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Data Packages and Data Sync: Raven TAK server user guide | C4 Raven">
+<meta property="og:description" content="Data Packages lists files shared with TAK clients: File Name, Visibility (Public, or Private to its sender and recipients), Groups, Size, Uploaded by,…">
+<meta property="og:url" content="https://c4-raven.github.io/guide/data-packages-and-data-sync.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "User guide", "item": "https://c4-raven.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Data Packages and Data Sync", "item": "https://c4-raven.github.io/guide/data-packages-and-data-sync.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout with-sidebar">
+<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html" aria-current="page">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/meshtastic.html">9. Meshtastic</a></li><li><a href="/guide/security-and-privacy.html">10. Security and Privacy</a></li><li><a href="/guide/administration.html">11. Administration</a></li><li><a href="/guide/quick-reference.html">12. Quick Reference</a></li></ol></nav></aside>
+<main id="main">
+<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 6</p><h1>Data Packages and Data Sync</h1><h2 id="data-packages">6.1 Data Packages</h2>
+<p><strong>Data Packages</strong> lists files shared with TAK clients: <strong>File Name</strong>, <strong>Visibility</strong> (<strong>Public</strong>, or <strong>Private</strong> to its sender and recipients), <strong>Groups</strong>, <strong>Size</strong>, <strong>Uploaded by</strong>, <strong>Upload Time</strong>, and two switches, <strong>Install on Enrollment</strong> and <strong>Install on Connection</strong>.</p>
+<ul><li><strong>Upload Data Package</strong> shares a new file with TAK clients.
+</li><li>Each row has <strong>Download</strong>, a <strong>QR Code</strong> that ATAK can scan to import the package, and <strong>Delete</strong>. You can delete packages you uploaded; administrators can delete any.
+</li><li>Administrators can limit a package to particular groups and switch on automatic installation. Private packages and certificate (configuration) packages cannot be installed automatically.
+</li></ul>
+<figure><a href="/img/guide/shot10.webp"><img src="/img/guide/shot10.webp" alt="The Data Packages page with visibility, groups and the Install on Enrollment / Install on Connection switches." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 10. The Data Packages page with visibility, groups and the Install on Enrollment / Install on Connection switches.</figcaption></figure>
+<h2 id="data-sync-missions">6.2 Data Sync (missions)</h2>
+<p><strong>Data Sync</strong> lists the shared feeds of files, map items and layers that ATAK devices subscribe to through ATAK&#x27;s Data Sync tool. A feed can be created here with <strong>Create feed</strong> or from ATAK.</p>
+<ul><li>The table shows each feed&#x27;s <strong>Name</strong>, <strong>Description</strong>, owner callsign, <strong>Tool</strong>, <strong>Default role</strong>, <strong>Access</strong> (<strong>Open</strong>, or password protected) and when it was created.
+</li><li><strong>Create feed</strong> / <strong>Edit feed</strong>: set the <strong>Name</strong>, <strong>Description</strong>, the <strong>Groups</strong> whose members can see and subscribe to it, the <strong>Default role</strong> new subscribers get (Subscriber, Owner or Read Only), the <strong>Creator</strong> (the callsign of the device that owns the feed) and an optional <strong>Password</strong> devices must enter to subscribe.
+</li><li><strong>QR Code</strong>: ATAK scans it to subscribe to the feed.
+</li><li><strong>Invite a device</strong>: sends a feed invitation to a connected device by callsign.
+</li><li><strong>Delete feed</strong> is for administrators only; subscribed devices stop syncing it.
+</li></ul>
+<figure><a href="/img/guide/shot11.webp"><img src="/img/guide/shot11.webp" alt="The Data Sync page listing shared feeds, with the Create feed button." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 11. The Data Sync page listing shared feeds, with the Create feed button.</figcaption></figure>
+<p>Click a feed&#x27;s name to open it in detail. The <strong>Overview</strong> tab shows a <strong>Details</strong> card (GUID, tool, owner, created, default role and groups) and a <strong>Subscribers</strong> card. The other tabs are <strong>Files</strong>, <strong>Map items</strong>, <strong>Layers</strong>, <strong>External data &amp; data feeds</strong> and <strong>Change log</strong> (every change, newest first). From there you can <strong>Export KML</strong> or <strong>Download archive</strong>.</p>
+<figure><a href="/img/guide/shot12.webp"><img src="/img/guide/shot12.webp" alt="A feed&amp;#x27;s detail page on the Overview tab, with Export KML and Download archive." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 12. A feed&#x27;s detail page on the Overview tab, with Export KML and Download archive.</figcaption></figure><nav class="pager"><a href="/guide/connecting-a-tak-device.html">← Connecting a TAK Device</a><a class="next" href="/guide/video.html">Video →</a></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

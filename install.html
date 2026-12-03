@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Raven, the free TAK server, on Ubuntu | C4 Raven</title>
+<meta name="description" content="How to install the Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 in one command, from a .deb, offline, or on top of an existing TAK Server.">
+<link rel="canonical" href="https://c4-raven.github.io/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Install Raven, the free TAK server, on Ubuntu | C4 Raven">
+<meta property="og:description" content="How to install the Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 in one command, from a .deb, offline, or on top of an existing TAK Server.">
+<meta property="og:url" content="https://c4-raven.github.io/install.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install the Raven TAK server on Ubuntu", "tool": [{"@type": "HowToTool", "name": "Ubuntu 24.04, 25.10 or 26.04 server"}], "step": [{"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."}, {"@type": "HowToStep", "text": "Run: curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash"}, {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints and set a new administrator password."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html" aria-current=page>Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<h1>Install Raven</h1>
+<p class="lede">Raven installs on a fresh Ubuntu server in one command. You can also install from a .deb package, with no internet at all from the offline bundle, or on top of an existing TAK Server.</p>
+
+<h2 id="requirements">Requirements</h2>
+<div class="table-wrap"><table>
+<tr><th>System</th><td>A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64). Rocky, Alma and RHEL 9 and arm64 are untested.</td></tr>
+<tr><th>Disk</th><td>At least 20 GB free. The install takes about 4 to 5 GB; the rest is room for video recordings, data packages and the database.</td></tr>
+<tr><th>Memory</th><td>4 GB recommended.</td></tr>
+<tr><th>User</th><td>A normal user with sudo, not root.</td></tr>
+</table></div>
+
+<h2 id="ubuntu">Ubuntu (recommended)</h2>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash</code></pre>
+<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at. The first administrator sets a new password at first sign-in.</p>
+
+<h2 id="deb">Ubuntu, .deb package</h2>
+<p>Download the latest <code>c4raven-server_*_all.deb</code> from <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases</a>, then:</p>
+<pre><code>sudo apt install ./c4raven-server_*_all.deb</code></pre>
+
+<h2 id="offline">No internet on the server</h2>
+<p>Download the offline bundle for your Ubuntu release from <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases</a> (<code>noble</code> = 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04), copy it to the server, then:</p>
+<pre><code>tar -xf c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64.tar
+cd c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64
+sudo ./install.sh</code></pre>
+
+<h2 id="existing-tak-server">On top of an existing TAK Server</h2>
+<p>Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See <a href="https://github.com/C4-Raven/c4raven-server-setup#on-top-of-an-existing-tak-server">the setup instructions</a>.</p>
+
+<h2 id="connect">Connect devices</h2>
+<ul>
+<li><strong>With a domain name:</strong> in ATAK use Quick Connect with the domain, username and password, or scan the enrollment QR code from the web console.</li>
+<li><strong>Over a VPN or by IP address:</strong> scan the Connect over VPN / IP QR code with ATAK. iTAK and WinTAK import a connection package from the same window.</li>
+</ul>
+<p>Step by step: <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
+
+<h2 id="federation-hub">Federation Hub</h2>
+<p>To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="https://github.com/C4-Raven/federation-hub-setup">Federation Hub installer</a> is also available.</p>
+
+<h2 id="update">Update</h2>
+<pre><code>cd ~/c4raven-updater &amp;&amp; git pull --ff-only &amp;&amp; ./update.sh</code></pre>
+<p>The <a href="https://github.com/C4-Raven/c4raven-updater">updater</a> backs up the database, data, web console and nginx config first, and is safe to run again.</p>
+
+<p>Everything else, including troubleshooting, is in the <a href="https://github.com/C4-Raven/c4raven-server-setup">setup repository on GitHub</a>. Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

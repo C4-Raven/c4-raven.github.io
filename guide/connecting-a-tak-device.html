@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting a TAK Device: Raven TAK server user guide | C4 Raven</title>
+<meta name="description" content="Devices (ATAK, WinTAK and iTAK) get onto the server with a certificate issued for your account. Your administrator starts this from the Users page…">
+<link rel="canonical" href="https://c4-raven.github.io/guide/connecting-a-tak-device.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Connecting a TAK Device: Raven TAK server user guide | C4 Raven">
+<meta property="og:description" content="Devices (ATAK, WinTAK and iTAK) get onto the server with a certificate issued for your account. Your administrator starts this from the Users page…">
+<meta property="og:url" content="https://c4-raven.github.io/guide/connecting-a-tak-device.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "User guide", "item": "https://c4-raven.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Connecting a TAK Device", "item": "https://c4-raven.github.io/guide/connecting-a-tak-device.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout with-sidebar">
+<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html" aria-current="page">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/meshtastic.html">9. Meshtastic</a></li><li><a href="/guide/security-and-privacy.html">10. Security and Privacy</a></li><li><a href="/guide/administration.html">11. Administration</a></li><li><a href="/guide/quick-reference.html">12. Quick Reference</a></li></ol></nav></aside>
+<main id="main">
+<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 5</p><h1>Connecting a TAK Device</h1><p>Devices (ATAK, WinTAK and iTAK) get onto the server with a certificate issued for your account. Your administrator starts this from the Users page (section 11.3) and gives you one of the following. Treat each of them like a password: anyone holding it can connect as you.</p>
+<h3 id="enrollment-qr-code-atak-and-wintak">Enrollment QR code (ATAK and WinTAK)</h3>
+<p>The quickest way. The administrator shows or sends you a QR code; scan it in ATAK or WinTAK. The app adds the server and enrolls automatically; no typing is needed. This works when the server has a proper domain name (such as tak.example.com).</p>
+<figure><a href="/img/guide/shot8.webp"><img src="/img/guide/shot8.webp" alt="The Enroll window on the Connect by domain tab, with the enrollment QR code and the Regenerate button." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 8. The Enroll window on the Connect by domain tab, with the enrollment QR code and the Regenerate button.</figcaption></figure>
+<h3 id="vpn-ip-qr-code-atak">VPN / IP QR code (ATAK)</h3>
+<p>For devices that reach the server by IP address, for example over a VPN, without a domain name.</p>
+<ol><li>Connect the phone to the VPN first.
+</li><li>Scan the QR code with ATAK 5.1 or later and confirm the import. If you are reading the link on the phone itself, tap <strong>Open in ATAK</strong> instead.
+</li><li>ATAK asks once for a username and password: enter your C4 Raven sign-in.
+</li><li>ATAK then registers and connects automatically.
+</li></ol>
+<p>The link expires after 24 hours unless your administrator set a different expiry.</p>
+<figure><a href="/img/guide/shot9.webp"><img src="/img/guide/shot9.webp" alt="Below the VPN / IP QR code: the server address and expiry, Open in ATAK, Download connection package (iTAK / WinTAK), the numbered steps and the credential warning." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 9. Below the VPN / IP QR code: the server address and expiry, Open in ATAK, Download connection package (iTAK / WinTAK), the numbered steps and the credential warning.</figcaption></figure>
+<h3 id="connection-package-itak-and-wintak">Connection package (iTAK and WinTAK)</h3>
+<p>For iTAK, the administrator downloads a connection package for you. In iTAK use <strong>Upload Server Package</strong>; in WinTAK, import it as a data package. The package points at the server&#x27;s VPN/IP address, so the device must be on the VPN to use it.</p>
+<h3 id="certificate-package-zip">Certificate package (.zip)</h3>
+<p>A data package holding the server&#x27;s trust certificate, your personal certificate and a manifest. Import it in ATAK or WinTAK. It contains your private key, so delete it from shared places (email, chat, downloads) once it is imported.</p>
+<aside class="callout"><p class="callout-title">After enrolling</p><p>Any data packages, plugins and device profiles your administrator has set to install on enrollment arrive automatically. If a device is lost or replaced, tell your administrator so its certificate can be revoked (section 11.4).</p></aside><nav class="pager"><a href="/guide/euds.html">← EUDs (Connected Devices)</a><a class="next" href="/guide/data-packages-and-data-sync.html">Data Packages and Data Sync →</a></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started: Raven TAK server user guide | C4 Raven</title>
+<meta name="description" content="C4 Raven&amp;#x27;s web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected…">
+<link rel="canonical" href="https://c4-raven.github.io/guide/getting-started.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Getting Started: Raven TAK server user guide | C4 Raven">
+<meta property="og:description" content="C4 Raven&amp;#x27;s web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected…">
+<meta property="og:url" content="https://c4-raven.github.io/guide/getting-started.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "User guide", "item": "https://c4-raven.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Getting Started", "item": "https://c4-raven.github.io/guide/getting-started.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout with-sidebar">
+<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html" aria-current="page">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/meshtastic.html">9. Meshtastic</a></li><li><a href="/guide/security-and-privacy.html">10. Security and Privacy</a></li><li><a href="/guide/administration.html">11. Administration</a></li><li><a href="/guide/quick-reference.html">12. Quick Reference</a></li></ol></nav></aside>
+<main id="main">
+<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 1</p><h1>Getting Started</h1><p>C4 Raven&#x27;s web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices, data packages, Data Sync feeds, video, users, groups, device profiles and federation with other servers. Nothing in this guide needs you to log in to the server itself.</p>
+<p>Open the dashboard at your organization&#x27;s C4 Raven address (for example tak.example.com) and sign in with the username and password your administrator gave you.</p>
+<figure><a href="/img/guide/shot1.webp"><img src="/img/guide/shot1.webp" alt="The sign-in page in dark theme: Username and Password, Remember me, the Login button and the theme toggle at the top right." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 1. The sign-in page in dark theme: Username and Password, Remember me, the Login button and the theme toggle at the top right.</figcaption></figure>
+<h2 id="signing-in">1.1 Signing in</h2>
+<p>Enter your <strong>Username</strong> and <strong>Password</strong> and press <strong>Login</strong> (or just press Enter). Tick <strong>Remember me</strong> to stay signed in on that browser. Some servers also show a short human-verification check under the button; complete it before signing in.</p>
+<ul><li><strong>Forgot your password? Contact your administrator.</strong> Admins can reset any password in a few seconds (see 11.2). If your server has email turned on, you will also see <strong>Forgot password?</strong> (sends a reset link) and <strong>Don&#x27;t have an account? Register</strong>.
+</li></ul>
+<aside class="callout"><p class="callout-title">Too many wrong passwords</p><p>After 10 failed sign-ins within 15 minutes the account is locked for 15 minutes. Wait it out, or ask an administrator to issue you a temporary password.</p></aside>
+<h2 id="first-sign-in-password-and-two-factor-authentication">1.2 First sign-in: password and two-factor authentication</h2>
+<p>Accounts created by an administrator always start with a one-time password. The first time you sign in you are taken straight to a page to choose your own password before you can do anything else. The same happens whenever an admin uses <strong>Force password reset</strong> or gives you a temporary password.</p>
+<p>If your server requires two-factor authentication (2FA) and you have not set it up yet, the sign-in page shows a QR code and a text key straight away. Scan the QR code with an authenticator app (or type the key in), then enter the 6-digit code the app shows and press <strong>Submit</strong>. From then on you enter a fresh 6-digit code after your password every time you sign in.</p>
+<aside class="callout"><p class="callout-title">Tip</p><p>Any standard authenticator app works (Google Authenticator, Microsoft Authenticator, Authy, 1Password and similar). Set it up on a phone you keep with you; if you lose it, an administrator has to help you back in.</p></aside>
+<p>You can review or change your 2FA method at any time with the <strong>2FA</strong> button at the top right of every page. The <strong>Two-factor authentication</strong> page shows <strong>Current 2FA method enabled for this account</strong> and lets you choose <strong>Set up using email</strong> (only available if the server sends email), <strong>Set up using an authenticator app</strong>, or <strong>Disable two factor authentication</strong> where your server allows it.</p>
+<figure><a href="/img/guide/shot2.webp"><img src="/img/guide/shot2.webp" alt="The Two-factor authentication page: the current method (NONE here) and the email, authenticator-app and disable options." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 2. The Two-factor authentication page: the current method (NONE here) and the email, authenticator-app and disable options.</figcaption></figure>
+<h2 id="finding-your-way-around">1.3 Finding your way around</h2>
+<ul><li>The <strong>side menu</strong> on the left has two parts. <strong>General</strong> (Dashboard, Map, EUDs, Data Packages, Video Streams, Video Recordings, Data Sync) is there for everyone. <strong>Admin</strong> appears only for administrators, and as <strong>Admin (read-only)</strong> for read-only admins (see 11.1).
+</li><li>The <strong>menu button</strong> (three lines) next to the C4 RAVEN logo hides or shows the side menu. On a phone the side menu opens from this button.
+</li><li><strong>2FA</strong> and <strong>Log Out</strong> are always at the top right.
+</li><li>Your username is shown at the bottom of the side menu, with <strong>Admin</strong> or <strong>Read-only admin</strong> under it if you have one of those roles.
+</li></ul>
+<h2 id="light-and-dark-theme">1.4 Light and dark theme</h2>
+<p>The dashboard has a dark theme and a light theme. Use the <strong>Dark Mode</strong> switch at the bottom of the side menu, or the sun/moon button on the sign-in page. Your choice is remembered in that browser.</p>
+<figure><a href="/img/guide/shot3.webp"><img src="/img/guide/shot3.webp" alt="The sign-in page in light theme." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 3. The sign-in page in light theme.</figcaption></figure><nav class="pager"><a class="next" href="/guide/dashboard.html">Dashboard →</a></nav>
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>
