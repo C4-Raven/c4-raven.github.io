@@ -21,28 +21,28 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/" aria-current=page>User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout with-sidebar">
-<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/meshtastic.html">9. Meshtastic</a></li><li><a href="/guide/security-and-privacy.html" aria-current="page">10. Security and Privacy</a></li><li><a href="/guide/administration.html">11. Administration</a></li><li><a href="/guide/quick-reference.html">12. Quick Reference</a></li></ol></nav></aside>
+<aside class="sidebar"><nav aria-label="User guide"><p class="sidebar-title"><a href="/guide/">User guide</a></p><ol><li><a href="/guide/getting-started.html">1. Getting Started</a></li><li><a href="/guide/dashboard.html">2. Dashboard</a></li><li><a href="/guide/live-map.html">3. Live Map</a></li><li><a href="/guide/euds.html">4. EUDs (Connected Devices)</a></li><li><a href="/guide/connecting-a-tak-device.html">5. Connecting a TAK Device</a></li><li><a href="/guide/data-packages-and-data-sync.html">6. Data Packages and Data Sync</a></li><li><a href="/guide/video.html">7. Video</a></li><li><a href="/guide/alerts-and-casevac.html">8. Alerts and CasEvac</a></li><li><a href="/guide/security-and-privacy.html" aria-current="page">9. Security and Privacy</a></li><li><a href="/guide/administration.html">10. Administration</a></li><li><a href="/guide/quick-reference.html">11. Quick Reference</a></li></ol></nav></aside>
 <main id="main">
-<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 10</p><h1>Security and Privacy</h1><p>C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains what to expect and what to do if something looks wrong.</p>
-<h2 id="your-sign-in">10.1 Your sign-in</h2>
+<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter 9</p><h1>Security and Privacy</h1><p>C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains what to expect and what to do if something looks wrong.</p>
+<h2 id="your-sign-in">9.1 Your sign-in</h2>
 <ul><li>Use a strong password of your own and keep 2FA set up (section 1.2).
 </li><li>Lost your authenticator app or phone? Contact your administrator. They can issue a temporary password from the Users page and get you set up again.
 </li><li>An administrator can switch off <strong>Website Access</strong> for an account. That account can no longer use the dashboard, but its TAK devices keep working.
 </li></ul>
-<h2 id="who-can-see-your-position-and-messages">10.2 Who can see your position and messages</h2>
+<h2 id="who-can-see-your-position-and-messages">9.2 Who can see your position and messages</h2>
 <p>What your device sends (position, chat, markers, files) reaches other TAK devices only through groups (section 11.6): named groups an administrator adds you to, or a direct link drawn in the <strong>Who Can See Whom</strong> diagram. New accounts start in a default group (<code>__ANON__</code>) shared with other accounts in it. If you can&#x27;t see someone you expect to, or someone can see you unexpectedly, ask your administrator to check group membership.</p>
 <p>Anyone signed in to the web dashboard can see every device on the web map and the EUDs page (sections 3 and 4).</p>
-<h2 id="encrypted-connections">10.3 Encrypted connections</h2>
+<h2 id="encrypted-connections">9.3 Encrypted connections</h2>
 <p>The web dashboard, device streaming connections and enrollment are encrypted with TLS. Some radio gateways and video protocols use plain connections by design; your administrator decides which ones are open on your server.</p>
-<h2 id="certificates-and-lost-devices">10.4 Certificates and lost devices</h2>
+<h2 id="certificates-and-lost-devices">9.4 Certificates and lost devices</h2>
 <p>Each enrolled device holds a certificate issued for your account. Treat enrollment QR codes and certificate packages like a password. If a device is lost, stolen or handed on, tell your administrator straight away: they revoke its certificate, which disconnects the device and stops it enrolling again (section 11.4).</p>
-<h2 id="data-shared-with-partner-organizations">10.5 Data shared with partner organizations</h2>
+<h2 id="data-shared-with-partner-organizations">9.5 Data shared with partner organizations</h2>
 <p>If your server federates with another TAK deployment (section 11.11), some data visible to you may be shared with that partner&#x27;s server, as the federation rules allow. Once it reaches a partner it is subject to their retention and visibility rules. Ask your administrator which partners your server federates with if you are unsure.</p>
-<h2 id="if-something-looks-wrong">10.6 If something looks wrong</h2>
-<p>A device you don&#x27;t recognize on the EUDs page, a stream you can&#x27;t identify, or any sign of access you didn&#x27;t expect: report it to your administrator straight away rather than waiting to see if it goes away.</p><nav class="pager"><a href="/guide/meshtastic.html">← Meshtastic</a><a class="next" href="/guide/administration.html">Administration →</a></nav>
+<h2 id="if-something-looks-wrong">9.6 If something looks wrong</h2>
+<p>A device you don&#x27;t recognize on the EUDs page, a stream you can&#x27;t identify, or any sign of access you didn&#x27;t expect: report it to your administrator straight away rather than waiting to see if it goes away.</p><nav class="pager"><a href="/guide/alerts-and-casevac.html">← Alerts and CasEvac</a><a class="next" href="/guide/administration.html">Administration →</a></nav>
 </main>
 </div>
 <footer class="site-footer">

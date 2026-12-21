@@ -281,8 +281,14 @@ NAV = [
     ("/install.html", "Install"),
     ("/guide/", "User guide"),
     ("/compare.html", "Compare"),
+    ("/plugins.html", "Plugins"),
     ("/faq.html", "FAQ"),
 ]
+
+# Guide chapters that are not published on the site (features taken out of Raven)
+SKIP_CHAPTERS = {"meshtastic"}
+
+# Plugin text lives in /plugins.json, the APKs in /downloads/ (see plugins_from_folder)
 
 
 def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False):
@@ -514,6 +520,86 @@ FAQ = [
 ]
 
 
+APK_NAME = re.compile(r"^ATAK-Plugin-(?P<key>.+?)-(?P<version>\d[\w.]*)-(?P<rev>[\w]+)-(?P<atak>\d+\.\d+\.\d+)-(?P<flavor>[a-z]+)-release\.apk$")
+
+
+def _rev_key(m):
+    """Newest first: the r-number tak.gov signs (r9 > r7), then the version."""
+    rev = re.match(r"r?(\d+)$", m["rev"])
+    return (int(rev.group(1)) if rev else 0, [int(x) for x in re.findall(r"\d+", m["version"])])
+
+
+def _size(n):
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{n / 1024:.0f} KB"
+
+
+def plugins_from_folder():
+    """Every ATAK-Plugin-*.apk in /downloads/, grouped by plugin, newest first; text from plugins.json.
+    /plugins.js does the same in the browser from the GitHub API, so an upload shows without a rebuild."""
+    text = json.load(open(os.path.join(ROOT, "plugins.json")))
+    groups = {}
+    for f in sorted(os.listdir(os.path.join(ROOT, "downloads"))):
+        m = APK_NAME.match(f)
+        if m:
+            groups.setdefault(m["key"], []).append({**m.groupdict(), "file": f,
+                                                   "size": os.path.getsize(os.path.join(ROOT, "downloads", f))})
+    out = []
+    for key, builds in groups.items():
+        builds.sort(key=_rev_key, reverse=True)
+        t = text.get(key, {})
+        out.append({"key": key, "text": t, "builds": builds})
+    out.sort(key=lambda g: g["text"].get("name", g["key"]).lower())
+    return out
+
+
+def plugin_card(g):
+    t, b = g["text"], g["builds"][0]
+    name = t.get("name") or re.sub(r"(?<=[a-z])(?=[A-Z])", " ", g["key"])
+    features = "".join(f"<li>{esc(f)}</li>" for f in t.get("features", []))
+    note = f'<div class="callout"><p>{esc(t["note"])}</p></div>' if t.get("note") else ""
+    older = ""
+    if len(g["builds"]) > 1:
+        rows = "".join(f'<li><a href="/downloads/{esc(o["file"])}" download>{esc(o["version"])} ({esc(o["rev"])}), ATAK {esc(o["atak"])}</a> · {_size(o["size"])}</li>'
+                       for o in g["builds"][1:])
+        older = f"<details><summary>Older versions</summary><ul>{rows}</ul></details>"
+    return f"""
+<section class="plugin" id="{esc(g['key'].lower())}">
+<h2>{esc(name)} <span class="small">{esc(b['version'])} ({esc(b['rev'])})</span></h2>
+<p>{esc(t.get('summary', 'An ATAK plugin by C4 Raven.'))}</p>
+{f'<ul>{features}</ul>' if features else ''}
+<div class="table-wrap"><table>
+<tr><th>Needs</th><td>ATAK-CIV {esc(b['atak'])} and newer</td></tr>
+{f"<tr><th>Works with</th><td>{esc(t['works_with'])}</td></tr>" if t.get('works_with') else ''}
+<tr><th>Signed by</th><td>TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app</td></tr>
+</table></div>
+{note}
+<p class="cta"><a class="btn primary" href="/downloads/{esc(b['file'])}" download>Download {esc(name)} ({_size(b['size'])})</a></p>
+{older}
+</section>"""
+
+
+def plugins_page():
+    cards = "".join(plugin_card(g) for g in plugins_from_folder())
+    content = f"""
+<h1>ATAK plugins</h1>
+<p class="lede">Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app.</p>
+<div id="plugin-list">{cards}</div>
+<h2 id="install">Installing a plugin</h2>
+<ol>
+<li>Download the APK on the Android phone that runs ATAK. If you download it on a computer, copy it to the phone.</li>
+<li>Open the file and install it. Android may ask you to allow installs from your browser or file manager.</li>
+<li>Open ATAK. It asks whether to load the new plugin: choose <strong>OK</strong>. You can also load it later from the <strong>Plugins</strong> tool.</li>
+<li>The plugin's icon appears in ATAK's toolbar menu.</li>
+</ol>
+<p>On a Raven server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.</p>
+<p>Questions or problems: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+<script src="/plugins.js" defer></script>
+"""
+    return page("/plugins.html", "Free ATAK plugins by C4 Raven",
+                "Download free, TAK.gov-signed ATAK plugins by C4 Raven: FPV Streamer for drone video and CROW Remote Clear for lost devices.",
+                content)
+
+
 def faq_page():
     items = "".join(f'<section class="qa"><h2 id="{slugify(q)}">{esc(q)}</h2><p>{a}</p></section>' for q, a in FAQ)
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -666,11 +752,18 @@ Key facts:
 def main():
     docx = sys.argv[1]
     z, rels, blocks = parse_docx(docx)
-    chapters = chapters_from(blocks)
+    chapters = [c for c in chapters_from(blocks) if c["slug"] not in SKIP_CHAPTERS]
+    for i, c in enumerate(chapters, 1):
+        # Headings like "10.2 ..." follow the chapter's new number
+        if c["n"] != i:
+            old = re.compile(r"^%d(\.\d)" % c["n"])
+            c["blocks"] = [(b[0], old.sub(str(i) + r"\1", b[1]), *b[2:])
+                           if b[0] in ("h2", "h3", "h4") and isinstance(b[1], str) else b for b in c["blocks"]]
+        c["n"] = i
     img_map = export_images(z, rels, chapters)
     for d in ("guide",):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
-    pages = {"/": home_page(chapters), "/install.html": install_page(), "/faq.html": faq_page(), "/compare.html": compare_page()}
+    pages = {"/": home_page(chapters), "/install.html": install_page(), "/faq.html": faq_page(), "/compare.html": compare_page(), "/plugins.html": plugins_page()}
     pages.update(guide_pages(chapters, img_map))
     for p, t in pages.items():
         write(p, t)

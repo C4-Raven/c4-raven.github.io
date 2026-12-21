@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ATAK plugins by C4 Raven</title>
+<meta name="description" content="Download free, TAK.gov-signed ATAK plugins by C4 Raven: FPV Streamer for drone video and CROW Remote Clear for lost devices.">
+<link rel="canonical" href="https://c4-raven.github.io/plugins.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Free ATAK plugins by C4 Raven">
+<meta property="og:description" content="Download free, TAK.gov-signed ATAK plugins by C4 Raven: FPV Streamer for drone video and CROW Remote Clear for lost devices.">
+<meta property="og:url" content="https://c4-raven.github.io/plugins.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html" aria-current=page>Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<h1>ATAK plugins</h1>
+<p class="lede">Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app.</p>
+<div id="plugin-list">
+<section class="plugin" id="crowremoteclear">
+<h2>CROW Remote Clear <span class="small">1.0 (r9)</span></h2>
+<p>Lets your Raven administrator clear ATAK&#x27;s data on a lost or stolen device.</p>
+<ul><li>Runs ATAK&#x27;s own Clear Content when the Raven server tells it to</li><li>Only acts on a signed command from your own server, for this device only; it ignores everything else</li><li>Shows whether it is armed and the result of the last command</li><li>Raven can also push it to enrolled devices as a plugin update</li></ul>
+<div class="table-wrap"><table>
+<tr><th>Needs</th><td>ATAK-CIV 5.5.1 and newer</td></tr>
+<tr><th>Works with</th><td>Raven servers</td></tr>
+<tr><th>Signed by</th><td>TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app</td></tr>
+</table></div>
+
+<p class="cta"><a class="btn primary" href="/downloads/ATAK-Plugin-CROWRemoteClear-1.0-r9-5.5.1-civ-release.apk" download>Download CROW Remote Clear (49 KB)</a></p>
+
+</section>
+<section class="plugin" id="fpvstreamer">
+<h2>FPV Streamer <span class="small">2.3 (r23)</span></h2>
+<p>Stream your FPV drone&#x27;s video from ATAK to your team, and put the drone on the map.</p>
+<ul><li>Video from analog 5.8 GHz receivers and HDMI capture sticks (USB video), and DJI FPV Goggles V1 and V2 over USB</li><li>Publishes to the TAK server ATAK is connected to, or to any RTSP, RTMP or SRT address you enter</li><li>Reads drone telemetry (MAVLink, CRSF, MSP, LTM, S.Port, GHST) to show the drone, its camera direction and its trail on the map</li><li>Pulls network video too: RTSP and RTP over UDP</li></ul>
+<div class="table-wrap"><table>
+<tr><th>Needs</th><td>ATAK-CIV 5.5.1 and newer</td></tr>
+<tr><th>Works with</th><td>Any TAK server, or a custom RTSP, RTMP or SRT address</td></tr>
+<tr><th>Signed by</th><td>TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app</td></tr>
+</table></div>
+<div class="callout"><p>Known issue in 2.3: the built-in Test video source can close ATAK on some phones. Real cameras are not affected. Fixed in the next version, which is waiting for TAK.gov signing.</p></div>
+<p class="cta"><a class="btn primary" href="/downloads/ATAK-Plugin-FPVStreamer-2.3-r23-5.5.1-civ-release.apk" download>Download FPV Streamer (2.9 MB)</a></p>
+
+</section></div>
+<h2 id="install">Installing a plugin</h2>
+<ol>
+<li>Download the APK on the Android phone that runs ATAK. If you download it on a computer, copy it to the phone.</li>
+<li>Open the file and install it. Android may ask you to allow installs from your browser or file manager.</li>
+<li>Open ATAK. It asks whether to load the new plugin: choose <strong>OK</strong>. You can also load it later from the <strong>Plugins</strong> tool.</li>
+<li>The plugin's icon appears in ATAK's toolbar menu.</li>
+</ol>
+<p>On a Raven server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.</p>
+<p>Questions or problems: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+<script src="/plugins.js" defer></script>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>
