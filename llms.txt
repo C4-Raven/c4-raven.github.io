@@ -19,7 +19,7 @@ Key facts:
 - [Install Raven](https://c4-raven.github.io/install.html): requirements and install options
 - [Plugins](https://c4-raven.github.io/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ](https://c4-raven.github.io/faq.html)
-- [How Raven compares](https://c4-raven.github.io/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
+- [How Raven compares](https://c4-raven.github.io/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
 
 ## User guide
 - [Getting Started](https://c4-raven.github.io/guide/getting-started.html): C4 Raven&#x27;s web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected…

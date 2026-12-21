@@ -620,7 +620,144 @@ def faq_page():
                 f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld])
 
 
+TAKGH = "https://github.com/TAK-Product-Center/Server/blob/main/src"
+OTSGH = "https://github.com/brian7704/OpenTAKServer"
+OTSDOC = "https://docs.opentakserver.io"
+FTSDOC = "https://freetakteam.github.io/FreeTAKServer-User-Docs"
+
+# Sources for every non-Raven cell, keyed so footnotes and rows can point at them.
+COMPARE_SOURCES = [
+    ("TAK Server Configuration Guide 5.7 (March 2026)", f"{TAKGH}/docs/TAK_Server_Configuration_Guide.pdf"),
+    ("TAK Server Federation Hub README", f"{TAKGH}/docs/README_fedhub.md"),
+    ("TAK Server source: Video Feed Manager", f"{TAKGH}/takserver-core/src/main/webapp/Marti/VideoManager.jsp"),
+    ("TAK Server source: Mission Manager", f"{TAKGH}/takserver-core/src/main/webapp/Marti/MissionManager.html"),
+    ("TAK Server source: client certificates page (Revoke, Show Revoked)", f"{TAKGH}/takserver-core/src/main/webapp/Marti/clientcerts/partials/clientCertificates.html"),
+    ("OpenTAKServer documentation", f"{OTSDOC}/"),
+    ("OpenTAKServer README", OTSGH),
+    ("OpenTAKServer 1.8.0 release notes: initial federation support", f"{OTSGH}/releases/tag/1.8.0"),
+    ("OpenTAKServer installer", f"{OTSDOC}/installation/installation.html"),
+    ("OpenTAKServer authentication", f"{OTSDOC}/authentication.html"),
+    ("OpenTAKServer certificate enrollment", f"{OTSDOC}/certificate_enrollment.html"),
+    ("OpenTAKServer releases (PyPI source packages only)", f"{OTSGH}/releases"),
+    ("FreeTAKServer documentation", f"{FTSDOC}/"),
+    ("FreeTAKServer Web Administration manual", f"{FTSDOC}/administration/Web_Admin/"),
+    ("FreeTAKServer feature comparison (2022)", f"{FTSDOC}/About/FeaturesCompared/"),
+    ("FreeTAKServer README", "https://github.com/FreeTAKTeam/FreeTakServer"),
+    ("FreeTAKServer releases (latest 2.2.1, May 2024)", "https://github.com/FreeTAKTeam/FreeTakServer/releases"),
+]
+
+# Each row: (feature, Raven, TAK Server, OpenTAKServer, FreeTAKServer).
+# A cell is "y", "n", "?", "na", ("p", note), ("y", note) or ("n", note).
+COMPARE_ROWS = [
+    ("Install and updates", [
+        ("One-command install", "y", ("p", "Install the .rpm or .deb package, then finish in the web Setup Wizard."), "y", ("y", "ZeroTouch installer (Ansible).")),
+        ("Ubuntu", ("y", "24.04, 25.10 and 26.04."), ("y", "Ubuntu 22."), "y", ("y", "22.04.")),
+        ("Rocky, Alma or RHEL 9", ("y", "One-command install, or an online or offline bundle."), ("y", ".rpm package."), "?", "?"),
+        (".deb package", "y", "y", ("n", "Installs from PyPI; no .deb or .rpm is published."), ("n", "Installs with pip; no .deb or .rpm is published.")),
+        ("Containers (Docker or Podman)", "y", ("y", "Docker, plus hardened images on TAK.gov and IronBank."), ("p", "A Dockerfile is in the repo; the docs call the official image in development."), "y"),
+        ("Offline bundle for networks with no internet", "y", "?", "?", "?"),
+        ("Installs on top of an existing TAK Server", "y", "na", "?", "?"),
+        ("Documented upgrades", ("y", "Updater: run the same command again."), "y", "y", "y"),
+    ]),
+    ("Web console", [
+        ("Web admin console", "y", "y", "y", "y"),
+        ("Server health dashboard", ("y", "Keeps the last hour of CPU, memory, disk and network history."), ("y", "Metrics dashboard."), "?", ("y", "CPU, RAM, disk and recent errors.")),
+        ("Live map in the browser", ("y", "Can be switched off for closed networks."), ("y", "WebTAK."), "y", ("y", "WebMap.")),
+        ("Users managed in the browser", ("y", "With a live online dot."), ("y", "User Management UI (file-based users)."), "y", "y"),
+        ("Groups", ("y", "With a visual Who Can See Whom view."), "y", "y", ("p", "Each user has a group; editing group permissions is listed as future work.")),
+        ("Network page: radio networks, gateways, TAK and ICMP ping, disconnect", "y", "?", "?", "?"),
+        ("Scheduled jobs, admin actions and error log in the browser", "y", "?", "?", "?"),
+    ]),
+    ("Devices and enrollment", [
+        ("Built-in certificate authority and enrollment", "y", ("y", "CA made with scripts; Certificate Enrollment for clients."), "y", ("p", "A certificate is made with each new user and sent as a data package.")),
+        ("QR-code enrollment", "y", "?", ("p", "ATAK only, and it needs a domain name with a trusted certificate."), ("p", "QR codes share a data package's link.")),
+        ("QR enrollment over a VPN or by IP address (no domain)", "y", "?", ("n", "The docs say QR enrollment needs a domain name with a trusted certificate."), "?"),
+        ("iTAK connection package", "y", "?", "?", ("y", "Certificate data packages for ATAK, iTAK and WinTAK.")),
+        ("Device profiles", "y", "y", "y", "?"),
+        ("ATAK plugin update server", "y", "?", "y", "?"),
+        ("Download official plugins from a linked TAK.gov account", "y", "?", "y", "?"),
+        ("Remote Clear: wipe a lost ATAK device", ("y", "With the free CROW Remote Clear plugin."), "?", "?", "?"),
+    ]),
+    ("Maps and data", [
+        ("Data packages", "y", "y", "y", "y"),
+        ("Data Sync (missions)", "y", ("y", "Mission Manager."), "y", ("p", "The Web Admin manual says Mission/Data Sync is not yet functional.")),
+        ("KML export", ("y", "Per mission."), "?", "?", ("y", "KML generation.")),
+        ("Alerts and CASEVAC page", "y", "?", "y", "?"),
+        ("Data retention settings", "y", ("y", "Data Retention Tool."), "y", "?"),
+    ]),
+    ("Video", [
+        ("Video feeds shared with devices", "y", ("y", "Video Feed Manager."), "y", "y"),
+        ("Built-in video server", ("y", "MediaMTX: RTSP, RTMP and SRT."), "?", ("y", "MediaMTX."), ("p", "MediaMTX installed separately as a third-party server; feeds are added by hand.")),
+        ("Watch streams in the browser", ("y", "Low latency (WebRTC) or reliable (HLS)."), "?", "y", "?"),
+        ("Record streams", "y", "?", "y", "?"),
+    ]),
+    ("Federation", [
+        ("Federation with other servers", ("y", "Raven and TAK Servers, through Federation Hub."), "y", ("p", "Initial federation support since 1.8.0, per its release notes; its docs still list federation as planned."), ("y", "FreeTAKServer and other TAK servers.")),
+        ("Federation Hub", ("y", "The installer sets up the TAK.gov Federation Hub for you."), ("y", "Federation Hub (beta), with its own web UI."), "?", "?"),
+        ("Federation set up from the web console", ("y", "Guided connect wizard for Raven and TAK Server partners."), ("y", "Federation pages in the Admin UI."), "?", "y"),
+        ("Choose which groups are shared", "y", ("y", "Federated group mapping."), "?", "?"),
+        ("Users routing: choose partners per user", "y", ("p", "Documented per group (federated group mapping), not per user."), "?", "?"),
+        ("Partner servers on a connection map", "y", "?", "?", "?"),
+    ]),
+    ("Security and administration", [
+        ("Two-factor sign-in to the web console", "y", "?", ("y", "Authenticator app or email."), "?"),
+        ("Login lockout and Cloudflare Turnstile", "y", "?", "?", "?"),
+        ("New users must set their own password", "y", "?", "?", "?"),
+        ("Read-only admin role, per-area access, IP and secret redaction", "y", "?", "?", "?"),
+        ("Revoke certificates in the web console", ("y", "With a reason and an audit note."), "y", "?", ("p", "Deleting the user invalidates the certificate.")),
+        ("Audit log of admin actions", "y", "?", "?", "?"),
+        ("Security audit page with findings", "y", "?", "?", "?"),
+    ]),
+    ("Clients and plugins", [
+        ("TAKX and CloudTAK sign-in", "y", "?", ("y", "CloudTAK and TAKX are listed."), "?"),
+        ("Free TAK.gov-signed ATAK plugins from the same team", ("y", "CROW Remote Clear and FPV Streamer."), "?", "?", "?"),
+    ]),
+]
+
+COMPARE_CLIENTS = (
+    "ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK, PyTAK",
+    "ATAK, WinTAK, WebTAK",
+    "ATAK, WinTAK, iTAK, TAKAware, TAKX, CloudTAK, PyTAK",
+    "ATAK, WinTAK, iTAK",
+)
+
+COMPARE_MARKS = {
+    "y": ('<span class="mk y" title="Yes">✓</span>', "Yes"),
+    "p": ('<span class="mk p" title="Partly">partial</span>', "Partly"),
+    "n": ('<span class="mk n" title="No">–</span>', "No"),
+    "?": ('<span class="mk q" title="Not documented">?</span>', "Not documented"),
+    "na": ('<span class="mk na" title="Not applicable">n/a</span>', "Not applicable"),
+}
+
+
+def compare_tables():
+    notes = []
+
+    def cell(c):
+        kind, note = (c, None) if isinstance(c, str) else c
+        mark = COMPARE_MARKS[kind][0]
+        if note:
+            notes.append(note)
+            n = len(notes)
+            mark += f'<sup><a href="#n{n}" id="r{n}">{n}</a></sup>'
+        return f"<td>{mark}</td>"
+
+    head = '<tr><th scope="col">Feature</th><th scope="col">Raven</th><th scope="col">TAK Server</th><th scope="col">OpenTAKServer</th><th scope="col">FreeTAKServer</th></tr>'
+    out = []
+    for section, rows in COMPARE_ROWS:
+        body = "".join(f'<tr><th scope="row">{esc(f)}</th>{"".join(cell(c) for c in cs)}</tr>' for f, *cs in rows)
+        if section == "Clients and plugins":
+            body = ('<tr><th scope="row">Clients named in its docs</th>'
+                    + "".join(f'<td class="txt">{esc(t)}</td>' for t in COMPARE_CLIENTS) + "</tr>") + body
+        out.append(f'<h3>{esc(section)}</h3>\n<div class="table-wrap"><table class="compare grid">{head}{body}</table></div>')
+    foot = "".join(f'<li id="n{i}">{esc(t)} <a href="#r{i}" aria-label="Back to the table">↩</a></li>' for i, t in enumerate(notes, 1))
+    return "\n".join(out), foot
+
+
 def compare_page():
+    tables, notes = compare_tables()
+    legend = " · ".join(f"{m} {esc(t)}" for m, t in COMPARE_MARKS.values())
+    sources = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for t, u in COMPARE_SOURCES)
     content = f"""
 <h1>How Raven compares</h1>
 <p class="lede">There are several TAK servers you can run yourself. Here is where Raven fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.</p>
@@ -631,15 +768,49 @@ def compare_page():
 <tr><th>Licence</th><td>GPL-3.0-or-later</td><td>GPL-3.0 source on GitHub; release packages from TAK.gov</td><td>GPL-3.0</td><td>EPL-2.0</td></tr>
 <tr><th>Written in</th><td>Python</td><td>Java</td><td>Python</td><td>Python</td></tr>
 <tr><th>Get it from</th><td><a href="{SETUP}">GitHub</a>, one-command install</td><td><a href="https://tak.gov">TAK.gov</a> (account required)</td><td><a href="https://github.com/brian7704/OpenTAKServer">GitHub</a></td><td><a href="https://github.com/FreeTAKTeam/FreeTakServer">GitHub</a></td></tr>
+<tr><th>Latest release</th><td>2.5.29 (December 2026)</td><td>5.7 (March 2026)</td><td>1.8.4 (December 2026)</td><td>2.2.1 (May 2024)</td></tr>
 </table></div>
+
+<h2>Feature by feature</h2>
+<p>Each mark comes from the project's own documentation, release notes or source code; links are under <a href="#sources">Sources</a>. "Not documented" means we could not find it in their docs, not that it is missing: tell us if we got one wrong.</p>
+<p class="legend">{legend}</p>
+{tables}
+
+<h3>Notes</h3>
+<ol class="notes small">{notes}</ol>
+
+<h2>Only in Raven</h2>
+<p>None of the other three document these:</p>
+<ul>
+<li><strong>Users routing</strong>: choose, for each user, which federation partners receive their data.</li>
+<li><strong>The Network page</strong>: radio networks and gateways on a map, TAK and ICMP ping to a device, disconnect, and federation partners.</li>
+<li><strong>Remote Clear</strong> for lost ATAK devices, queued until the device next connects.</li>
+<li><strong>Offline bundles</strong> for Ubuntu and Rocky / RHEL 9, including one for Federation Hub.</li>
+<li><strong>QR-code enrollment over a VPN or by IP address</strong>, with no domain name.</li>
+<li><strong>Read-only admins</strong> with per-area access, who never see IP addresses or secrets.</li>
+<li>A <strong>security audit</strong> page, an <strong>admin actions</strong> log and certificate revocation with a reason.</li>
+<li>Installing <strong>on top of an existing TAK Server</strong> to add Raven's web console and extras.</li>
+</ul>
+
+<h2>Where the others go further</h2>
+<ul>
+<li><strong>Raspberry Pi and ARM</strong>: TAK Server, OpenTAKServer and FreeTAKServer all document it. Raven runs on amd64 / x86_64; arm64 is untested.</li>
+<li><strong>Windows</strong>: FreeTAKServer installs on Windows; TAK Server and OpenTAKServer run in WSL.</li>
+<li><strong>Scale and accreditation</strong>: TAK Server has a two-server install for more than 500 users, and hardened containers on IronBank.</li>
+<li><strong>WebTAK</strong>: TAK Server ships a full TAK client in the browser.</li>
+<li><strong>LDAP / Active Directory</strong> sign-in is documented for TAK Server and OpenTAKServer, and <strong>OAuth2</strong> for TAK Server.</li>
+<li><strong>ExCheck</strong> checklists: TAK Server and FreeTAKServer.</li>
+<li><strong>Other languages</strong>: OpenTAKServer's web UI is translated into many languages; Raven is English only.</li>
+<li><strong>Mumble</strong> voice sign-in and <strong>Meshtastic</strong>: OpenTAKServer documents both.</li>
+</ul>
 
 <h2>Choose Raven if you want</h2>
 <ul>
-<li>A free server that installs on Ubuntu with <strong>one command</strong>, or <strong>completely offline</strong> from a bundle.</li>
-<li>Everything in a <strong>web console</strong>: users, groups, certificates, data packages, device profiles, plugins, video and federation, with no config files to edit.</li>
+<li>A free server that installs on Ubuntu or Rocky / RHEL 9 with <strong>one command</strong>, or <strong>completely offline</strong> from a bundle.</li>
+<li>Everything in a <strong>web console</strong>: users, groups, certificates, data packages, device profiles, plugins, video, the radio network and federation, with no config files to edit.</li>
 <li><strong>QR-code enrollment</strong>, including for devices that reach the server over a VPN or by IP address.</li>
 <li><strong>Security tooling</strong>: two-factor login, certificate revocation with a reason and audit note, read-only admins, a security audit with findings, and Remote Clear for lost ATAK devices.</li>
-<li><strong>Federation</strong> with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard.</li>
+<li><strong>Federation</strong> with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.</li>
 <li>Someone to call: C4 Raven offers <a href="{SITE}">hosting, integration and training</a>.</li>
 </ul>
 
@@ -649,10 +820,13 @@ def compare_page():
 <h2>About OpenTAKServer</h2>
 <p>Raven is built on OpenTAKServer, and we're grateful to its authors. Raven adds its own installer, offline bundles, web console, security features, Federation Hub management and more on top.</p>
 
+<h2 id="sources">Sources</h2>
+<ul class="small">{sources}</ul>
+
 <p class="small">Facts checked {TODAY}. Something out of date? Email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 """
-    return page("/compare.html", "Raven vs TAK Server, OpenTAKServer and FreeTAKServer",
-                "How the free Raven TAK server compares with TAK Server, OpenTAKServer and FreeTAKServer: licence, language, install and features.",
+    return page("/compare.html", "Raven vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison",
+                "Feature-by-feature comparison of the free Raven TAK server with TAK Server, OpenTAKServer and FreeTAKServer: install, web console, enrollment, video, federation, security and clients, with sources.",
                 content)
 
 
@@ -746,7 +920,7 @@ Key facts:
 - [Install Raven]({BASE}/install.html): requirements and install options
 - [Plugins]({BASE}/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ]({BASE}/faq.html)
-- [How Raven compares]({BASE}/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
+- [How Raven compares]({BASE}/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
 
 ## User guide
 {guide}
