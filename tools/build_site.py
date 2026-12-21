@@ -670,7 +670,7 @@ COMPARE_ROWS = [
     ]),
     ("Devices and enrollment", [
         ("Built-in certificate authority and enrollment", "y", ("y", "CA made with scripts; Certificate Enrollment for clients."), "y", ("p", "A certificate is made with each new user and sent as a data package.")),
-        ("QR-code enrollment", "y", "?", ("p", "ATAK only, and it needs a domain name with a trusted certificate."), ("p", "QR codes share a data package's link.")),
+        ("QR-code enrollment", "y", "?", ("p", "ATAK and iTAK, but it needs a domain name with a trusted certificate."), ("p", "QR codes share a data package's link.")),
         ("QR enrollment over a VPN or by IP address (no domain)", "y", "?", ("n", "The docs say QR enrollment needs a domain name with a trusted certificate."), "?"),
         ("iTAK connection package", "y", "?", "?", ("y", "Certificate data packages for ATAK, iTAK and WinTAK.")),
         ("Device profiles", "y", "y", "y", "?"),
@@ -710,7 +710,6 @@ COMPARE_ROWS = [
     ]),
     ("Clients and plugins", [
         ("TAKX and CloudTAK sign-in", "y", "?", ("y", "CloudTAK and TAKX are listed."), "?"),
-        ("Free TAK.gov-signed ATAK plugins from the same team", ("y", "CROW Remote Clear and FPV Streamer."), "?", "?", "?"),
     ]),
 ]
 
@@ -788,7 +787,7 @@ def compare_page():
 <li><strong>Offline bundles</strong> for Ubuntu and Rocky / RHEL 9, including one for Federation Hub.</li>
 <li><strong>QR-code enrollment over a VPN or by IP address</strong>, with no domain name.</li>
 <li><strong>Read-only admins</strong> with per-area access, who never see IP addresses or secrets.</li>
-<li>A <strong>security audit</strong> page, an <strong>admin actions</strong> log and certificate revocation with a reason.</li>
+<li>A <strong>security audit</strong> page with findings, and certificate revocation with a reason and audit note.</li>
 <li>Installing <strong>on top of an existing TAK Server</strong> to add Raven's web console and extras.</li>
 </ul>
 
@@ -798,10 +797,9 @@ def compare_page():
 <li><strong>Windows</strong>: FreeTAKServer installs on Windows; TAK Server and OpenTAKServer run in WSL.</li>
 <li><strong>Scale and accreditation</strong>: TAK Server has a two-server install for more than 500 users, and hardened containers on IronBank.</li>
 <li><strong>WebTAK</strong>: TAK Server ships a full TAK client in the browser.</li>
-<li><strong>LDAP / Active Directory</strong> sign-in is documented for TAK Server and OpenTAKServer, and <strong>OAuth2</strong> for TAK Server.</li>
 <li><strong>ExCheck</strong> checklists: TAK Server and FreeTAKServer.</li>
 <li><strong>Other languages</strong>: OpenTAKServer's web UI is translated into many languages; Raven is English only.</li>
-<li><strong>Mumble</strong> voice sign-in and <strong>Meshtastic</strong>: OpenTAKServer documents both.</li>
+<li><strong>Meshtastic</strong>: OpenTAKServer documents a Meshtastic integration.</li>
 </ul>
 
 <h2>Choose Raven if you want</h2>
