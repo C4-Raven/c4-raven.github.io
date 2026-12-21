@@ -39,7 +39,10 @@ BLUR = {
     "shot9.png": [(920, 170, 1640, 450)],
 }
 
-esc = html.escape
+def esc(text):
+    """HTML-escape text once. Text read from the Word guide arrives already escaped
+    (&#x27;, &quot;, &amp;), so unescape it first or it shows up as &amp;#x27; on the page."""
+    return html.escape(html.unescape(text))
 
 
 # --------------------------------------------------------------------------
@@ -176,6 +179,7 @@ def chapters_from(blocks):
 
 
 def slugify(t):
+    t = re.sub(r"['\u2019\"\u201c\u201d]", "", html.unescape(t))
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
