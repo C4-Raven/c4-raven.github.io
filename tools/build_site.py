@@ -35,8 +35,8 @@ SITE = "https://www.c4raven.net"
 # Images we blur before publishing (enrollment QR codes, even demo ones),
 # as (left, top, right, bottom) boxes in the original 2560x1280 screenshots.
 BLUR = {
-    "shot8.png": [(985, 465, 1575, 1050)],
-    "shot9.png": [(970, 180, 1595, 380)],
+    "shot8.png": [(930, 690, 1630, 1280)],
+    "shot9.png": [(920, 170, 1640, 450)],
 }
 
 esc = html.escape
@@ -286,7 +286,7 @@ NAV = [
 ]
 
 # Guide chapters that are not published on the site (features taken out of Raven)
-SKIP_CHAPTERS = {"meshtastic"}
+SKIP_CHAPTERS = set()
 
 # Plugin text lives in /plugins.json, the APKs in /downloads/ (see plugins_from_folder)
 
@@ -399,7 +399,7 @@ def home_page(chapters):
   <div class="cta"><a class="btn primary" href="/install.html">Install Raven</a><a class="btn" href="/guide/">Read the user guide</a></div>
 </section>
 
-<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: online devices, CPU, memory, disk, uptime and message traffic" width="1600" height="800"></figure>
+<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800"></figure>
 
 <h2>What is Raven?</h2>
 <p><strong>Raven is open-source TAK server software made by <a href="{SITE}">C4 Raven</a>.</strong> A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.</p>
