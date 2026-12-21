@@ -411,7 +411,7 @@ def home_page(chapters):
 <h2>Install in one command</h2>
 <p>On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
-<p>The installer asks a few questions, then prints the address to sign in at. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
+<p>The installer asks a few questions, then prints the address to sign in at. Sign in with username <code>Admin</code> and password <code>password</code>, and set your own. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
 
 <h2>Need help running it?</h2>
 <p>C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. <a href="{SITE}">Contact C4 Raven</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>. Community help is on <a href="{DISCORD}">Discord</a>.</p>
@@ -445,7 +445,8 @@ def install_page():
 
 <h2 id="ubuntu">Ubuntu (recommended)</h2>
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
-<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at. The first administrator sets a new password at first sign-in.</p>
+<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at.</p>
+<p><strong>First sign-in:</strong> username <code>Admin</code>, password <code>password</code>. Raven makes you set your own password straight away.</p>
 
 <h2 id="deb">Ubuntu, .deb package</h2>
 <p>Download the latest <code>c4raven-server_*_all.deb</code> from <a href="{SETUP}/releases">Releases</a>, then:</p>
@@ -483,7 +484,7 @@ sudo ./install.sh</code></pre>
         "step": [
             {"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."},
             {"@type": "HowToStep", "text": f"Run: {INSTALL_CMD}"},
-            {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints and set a new administrator password."},
+            {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints as Admin with the password password, and set your own."},
         ],
     }
     return page("/install.html", "Install Raven, the free TAK server, on Ubuntu",

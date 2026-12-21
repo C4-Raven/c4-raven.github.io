@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install the Raven TAK server on Ubuntu", "tool": [{"@type": "HowToTool", "name": "Ubuntu 24.04, 25.10 or 26.04 server"}], "step": [{"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."}, {"@type": "HowToStep", "text": "Run: curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash"}, {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints and set a new administrator password."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install the Raven TAK server on Ubuntu", "tool": [{"@type": "HowToTool", "name": "Ubuntu 24.04, 25.10 or 26.04 server"}], "step": [{"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."}, {"@type": "HowToStep", "text": "Run: curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash"}, {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints as Admin with the password password, and set your own."}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,8 @@
 
 <h2 id="ubuntu">Ubuntu (recommended)</h2>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash</code></pre>
-<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at. The first administrator sets a new password at first sign-in.</p>
+<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at.</p>
+<p><strong>First sign-in:</strong> username <code>Admin</code>, password <code>password</code>. Raven makes you set your own password straight away.</p>
 
 <h2 id="deb">Ubuntu, .deb package</h2>
 <p>Download the latest <code>c4raven-server_*_all.deb</code> from <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases</a>, then:</p>
