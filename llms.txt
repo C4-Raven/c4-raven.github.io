@@ -8,6 +8,7 @@ Key facts:
 - QR-code device enrollment, including over a VPN or bare IP address
 - Two-factor login, built-in certificate authority, certificate revocation, read-only admins, security audit
 - Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugins
+- Dashboard with the last hour of CPU, memory, disk and network history; a live online dot on the Users page
 - Video streaming (RTSP, RTMP, SRT) with browser playback and recording
 - Federation with Raven servers and TAK Servers through Federation Hub
 - Can run on top of an existing TAK Server
@@ -16,6 +17,7 @@ Key facts:
 ## Start here
 - [Raven home](https://c4-raven.github.io/): what Raven is and its features
 - [Install Raven](https://c4-raven.github.io/install.html): requirements and install options
+- [Plugins](https://c4-raven.github.io/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ](https://c4-raven.github.io/faq.html)
 - [How Raven compares](https://c4-raven.github.io/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
 

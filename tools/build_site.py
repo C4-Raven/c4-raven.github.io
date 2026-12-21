@@ -382,7 +382,7 @@ FEATURES = [
     ("One-scan onboarding", "Enroll ATAK and WinTAK with a QR code, including devices that reach the server by a VPN or bare IP address."),
     ("Secure by default", "Two-factor login with an authenticator app, a built-in certificate authority, certificate revocation, login lockout, read-only admins and a full audit trail."),
     ("Groups that mean it", "Groups decide who sees whom, with a visual Who Can See Whom editor. Data packages never leak between groups."),
-    ("Device management", "Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices."),
+    ("Device management", "Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices. A dot shows who is online, and the dashboard keeps an hour of server history."),
     ("Video built in", "Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up."),
     ("Federation", "Link to other Raven servers and to TAK Servers through Federation Hub, managed from the web console."),
 ]
@@ -420,6 +420,7 @@ def home_page(chapters):
 <ul class="link-list">
   <li><a href="/guide/">User guide</a>: every page of the web console, step by step</li>
   <li><a href="/compare.html">How Raven compares</a> with TAK Server, OpenTAKServer and FreeTAKServer</li>
+  <li><a href="/plugins.html">Free ATAK plugins</a>: FPV Streamer and CROW Remote Clear, signed by TAK.gov</li>
   <li><a href="/faq.html">Frequently asked questions</a></li>
   <li><a href="{GITHUB}">Source code on GitHub</a></li>
 </ul>
@@ -436,7 +437,7 @@ def install_page():
 
 <h2 id="requirements">Requirements</h2>
 <div class="table-wrap"><table>
-<tr><th>System</th><td>A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64). Rocky, Alma and RHEL 9 and arm64 are untested.</td></tr>
+<tr><th>System</th><td>A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64), or Rocky, Alma or RHEL 9 (x86_64). arm64 is untested.</td></tr>
 <tr><th>Disk</th><td>At least 20 GB free. The install takes about 4 to 5 GB; the rest is room for video recordings, data packages and the database.</td></tr>
 <tr><th>Memory</th><td>4 GB recommended.</td></tr>
 <tr><th>User</th><td>A normal user with sudo, not root.</td></tr>
@@ -498,7 +499,7 @@ FAQ = [
     ("Which apps can connect to Raven?",
      "ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK, over TCP, TLS or UDP."),
     ("Do I need a TAK.gov account?",
-     "No. Raven installs from GitHub. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins."),
+     "No. Raven installs from GitHub. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account."),
     ("Can Raven run without internet?",
      'Yes. The <a href="/install.html#offline">offline bundle</a> installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers.'),
     ("Can Raven work with an existing TAK Server?",
@@ -506,7 +507,9 @@ FAQ = [
     ("How do devices connect?",
      'An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a>.'),
     ("What happens if a device is lost?",
-     'Revoke its certificate from the Users page: the device is disconnected straight away and can\'t enroll again. With the Remote Clear plugin, an admin can also wipe ATAK content on the device. See <a href="/guide/administration.html#revoking-certificates">Revoking certificates</a>.'),
+     'Revoke its certificate from the Users page: the device is disconnected straight away and can\'t enroll again. With the <a href="/plugins.html">Remote Clear plugin</a>, an admin can also wipe ATAK content on the device. See <a href="/guide/administration.html#revoking-certificates">Revoking certificates</a>.'),
+    ("Where do I get the plugins?",
+     'C4 Raven\'s ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the <a href="/plugins.html">Plugins page</a>. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and Raven can serve plugin updates to your devices.'),
     ("Does Raven support video?",
      "Yes. Cameras, drones, encoders and TAK ICU publish over RTSP, RTMP or SRT. Streams play in the browser and in TAK clients, and can be recorded."),
     ("What does Raven cost?",
@@ -606,7 +609,7 @@ def faq_page():
           "mainEntity": [{"@type": "Question", "name": q,
                           "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in FAQ]}
     return page("/faq.html", "Raven TAK server FAQ",
-                "Answers about Raven, the free self-hosted TAK server: cost, supported apps, offline use, TAK.gov, existing TAK Servers, lost devices and video.",
+                "Answers about Raven, the free self-hosted TAK server: cost, supported apps, offline use, TAK.gov, existing TAK Servers, lost devices, plugins and video.",
                 f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld])
 
 
@@ -725,6 +728,7 @@ Key facts:
 - QR-code device enrollment, including over a VPN or bare IP address
 - Two-factor login, built-in certificate authority, certificate revocation, read-only admins, security audit
 - Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugins
+- Dashboard with the last hour of CPU, memory, disk and network history; a live online dot on the Users page
 - Video streaming (RTSP, RTMP, SRT) with browser playback and recording
 - Federation with Raven servers and TAK Servers through Federation Hub
 - Can run on top of an existing TAK Server
@@ -733,6 +737,7 @@ Key facts:
 ## Start here
 - [Raven home]({BASE}/): what Raven is and its features
 - [Install Raven]({BASE}/install.html): requirements and install options
+- [Plugins]({BASE}/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ]({BASE}/faq.html)
 - [How Raven compares]({BASE}/compare.html) with TAK Server, OpenTAKServer and FreeTAKServer
 
