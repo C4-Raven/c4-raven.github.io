@@ -509,6 +509,8 @@ FAQ = [
      'An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a>.'),
     ("What happens if a device is lost?",
      'Revoke its certificate from the Users page: the device is disconnected straight away and can\'t enroll again. With the <a href="/plugins.html">Remote Clear plugin</a>, an admin can also wipe ATAK content on the device. See <a href="/guide/administration.html#revoking-certificates">Revoking certificates</a>.'),
+    ("A new user can't sign in to the website, TAKX or CloudTAK. Why?",
+     'They must change their password in the web UI first. Every account an administrator adds is flagged to pick its own password: the user signs in to the server\'s web page with the password they were given and sets a new one. Until they do, the website only offers the Change Password page and TAKX and CloudTAK sign-in are refused with a "You must change your password" message. ATAK, iTAK and WinTAK enroll and work straight away; a device that saved the first password may need the new one once it changes. See <a href="/guide/administration.html#users">Users</a>.'),
     ("Where do I get the plugins?",
      'C4 Raven\'s ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the <a href="/plugins.html">Plugins page</a>. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and Raven can serve plugin updates to your devices.'),
     ("Does Raven support video?",

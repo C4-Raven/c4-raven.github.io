@@ -49,12 +49,14 @@
 </li></ul>
 <figure><a href="/img/guide/shot57.webp"><img src="/img/guide/shot57.webp" alt="Federated accounts shown: each has a Federated from badge with its partner server, and a green dot while that server keeps relaying it." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 22. Federated accounts shown: each has a Federated from badge with its partner server, and a green dot while that server keeps relaying it.</figcaption></figure>
 <figure><a href="/img/guide/shot21.webp"><img src="/img/guide/shot21.webp" alt="The Add User dialog with username, password, confirmation and role." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 23. The Add User dialog with username, password, confirmation and role.</figcaption></figure>
+<p><strong>Important: a new user must change their password in the web UI</strong></p>
+<p>Every account you add starts with the password you typed, and the server flags it to be changed. The user must sign in to this server&#x27;s web UI (https://&lt;server address&gt;) with that password and set their own on the Change Password page before they can use the website, TAKX or CloudTAK. Until they do, the server refuses the rest of the website and TAKX and CloudTAK sign-in with a “You must change your password” message (HTTP 403). ATAK, iTAK and WinTAK enroll and work straight away with the password you gave them; a device that saved it may need the new one once the user changes it.</p>
 <p>Columns: <strong>Username</strong>, <strong>Filters</strong>, <strong>Callsign</strong>, <strong>Role</strong>, <strong>Active</strong> (switching it off stops the account signing in and disconnects its devices; its certificates stay valid, so switching it back on restores access), <strong>Website Access</strong> (dashboard only; TAK devices are unaffected), <strong>Last IP</strong> and <strong>Actions</strong>.</p>
 <p>The <strong>Manage groups</strong> button in each row opens the user&#x27;s group memberships. Pick groups in <strong>Tx (send)</strong> or <strong>Rx (receive)</strong> and press <strong>Add</strong>; each membership shows its direction and has a <strong>Remove</strong> button.</p>
 <figure><a href="/img/guide/shot22.webp"><img src="/img/guide/shot22.webp" alt="Manage Groups for a user: Tx and Rx group pickers and the user&amp;#x27;s memberships, including a &amp;quot;Link:&amp;quot; group from the Who Can See Whom diagram." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 24. Manage Groups for a user: Tx and Rx group pickers and the user&#x27;s memberships, including a &quot;Link:&quot; group from the Who Can See Whom diagram.</figcaption></figure>
 <p>The ⋮ actions menu in each row has:</p>
-<ul><li><strong>Force password reset</strong>: the user must set a new password next time they sign in.
-</li><li><strong>Issue temporary password</strong>: shows a one-time password to hand over directly; the user sets their own straight after signing in.
+<ul><li><strong>Force password reset</strong>: the user must set a new password next time they sign in. Until they do, the website, TAKX and CloudTAK are refused for them; ATAK, iTAK and WinTAK keep working.
+</li><li><strong>Issue temporary password</strong>: shows a one-time password to hand over directly; the user sets their own straight after signing in. It replaces their current password, so a device that saved the old one may need the new one.
 </li><li><strong>Enroll device</strong>: issues a certificate by QR code or package (10.3).
 </li><li><strong>Certificates</strong>: lists the user&#x27;s certificates and revokes them (10.4).
 </li><li><strong>Send file</strong>: pushes a file to every TAK device the user is signed in on.
@@ -63,7 +65,7 @@
 </li></ul>
 <figure><a href="/img/guide/shot23.webp"><img src="/img/guide/shot23.webp" alt="A user&amp;#x27;s ⋮ actions menu: Force password reset, Issue temporary password, Enroll device, Certificates, Send file, Delete user and Remote clear content." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Figure 25. A user&#x27;s ⋮ actions menu: Force password reset, Issue temporary password, Enroll device, Certificates, Send file, Delete user and Remote clear content.</figcaption></figure>
 <h2 id="enrolling-users-and-devices">10.3 Enrolling users and devices</h2>
-<ol><li>Create the account with <strong>Add User</strong> (or use an existing one).
+<ol><li>Create the account with <strong>Add User</strong> (or use an existing one). Ask the user to sign in to the web UI and set their own password (see the note in 10.2); their device can enroll before or after, but one that saved the old password may need the new one.
 </li><li>Add it to the right groups with <strong>Manage groups</strong>, or rely on the default group and any auto-join groups.
 </li><li>Open the user&#x27;s ⋮ actions menu and choose <strong>Enroll device</strong>.
 </li><li>Optionally set <strong>Certificate valid for (days)</strong>. Leave it empty for the server default; the value is remembered for that user.
