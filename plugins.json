@@ -16,12 +16,12 @@
     "summary": "Stream your FPV drone's video from ATAK to your team, and put the drone on the map.",
     "features": [
       "Video from analog 5.8 GHz receivers and HDMI capture sticks (USB video), and DJI FPV Goggles V1 and V2 over USB",
+      "Parrot ANAFI drones, and MPEG-TS video with KLV (STANAG 4609 / MISB 0601) metadata over UDP, multicast or RTSP",
       "Publishes to the TAK server ATAK is connected to, or to any RTSP, RTMP or SRT address you enter",
-      "Reads drone telemetry (MAVLink, CRSF, MSP, LTM, S.Port, GHST) to show the drone, its camera direction and its trail on the map",
-      "Pulls network video too: RTSP and RTP over UDP"
+      "Shows the drone, where its camera is looking and its trail on the map, from MAVLink, CRSF, MSP, LTM, S.Port or GHST telemetry, or from the video's own metadata"
     ],
     "works_with": "Any TAK server, or a custom RTSP, RTMP or SRT address",
-    "note": "Known issue in 2.3: the built-in Test video source can close ATAK on some phones. Real cameras are not affected. Fixed in the next version, which is waiting for TAK.gov signing."
+    "note": ""
   },
   "_help": "Text for /plugins.html, one entry per plugin, keyed by the name in its APK file name (ATAK-Plugin-<key>-<version>-<rev>-<atak>-civ-release.apk). The APK itself goes in /downloads/."
 }
