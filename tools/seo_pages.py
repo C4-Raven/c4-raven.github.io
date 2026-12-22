@@ -49,7 +49,7 @@ TOPICS = [
         "body": f"""
 <h2 id="what-you-need">What you need</h2>
 <ul>
-<li>A server with a fresh Ubuntu 24.04, 25.10 or 26.04 (amd64), or Rocky, Alma or RHEL 9 (x86_64). Ubuntu is the tested platform.</li>
+<li>A server with a fresh Ubuntu 24.04, 25.10 or 26.04 (amd64), or Rocky, Alma or RHEL 9 (x86_64). Both are tested in every release; arm64 is untested.</li>
 <li>At least 20 GB free disk and 4 GB of memory. The offline install itself takes about 2 to 2.5 GB.</li>
 <li>A normal user with sudo, not root.</li>
 <li>The Raven server bundle for your system from the <a href="{RELEASES}">Releases page</a>. The name says which system it is for: <code>noble</code> = Ubuntu 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04, <code>el9</code> = Rocky / Alma / RHEL 9.</li>
