@@ -498,22 +498,25 @@ Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV a
 
 Download CROW Remote Clear (49 KB)
 
-## FPV Streamer 2.4 (r24)
+## FPV Streamer 2.5 (r25)
 
 Stream your FPV drone's video from ATAK to your team, and put the drone on the map.
 
 - Video from analog 5.8 GHz receivers and HDMI capture sticks (USB video), and DJI FPV Goggles V1 and V2 over USB
 - Parrot ANAFI drones, and MPEG-TS video with KLV (STANAG 4609 / MISB 0601) metadata over UDP, multicast or RTSP
 - Publishes to the TAK server ATAK is connected to, or to any RTSP, RTMP or SRT address you enter
+- New in 2.5: sends the video over a radio network (MPU5, Silvus, Doodle or any IP radio) by multicast, with no internet or server; it can run alongside the TAK server, so the radio keeps the video if mobile coverage drops
 - Shows the drone, where its camera is looking and its trail on the map, from MAVLink, CRSF, MSP, LTM, S.Port or GHST telemetry, or from the video's own metadata
 
 Needs | ATAK-CIV 5.5.1 and newer |
 
-Works with | Any TAK server, or a custom RTSP, RTMP or SRT address |
+Works with | Any TAK server, a custom RTSP, RTMP or SRT address, or a radio network with no server (multicast) |
 
 Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app |
 
 Download FPV Streamer (3.0 MB)
+
+Older versions: 2.4 (r24)
 
 ## Installing a plugin
 
