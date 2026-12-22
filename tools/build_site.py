@@ -52,6 +52,18 @@ BLUR = {
     "shot9.png": [(920, 170, 1640, 450)],
 }
 
+# Guide sentences about features taken out of Raven since the Word guide was
+# written (email: sign-up, reset links and email 2FA went in 2.5.2). Applied to
+# the rendered chapter HTML until the Word guide itself is updated.
+TEXT_FIXES = [
+    (" If your server has email turned on, you will also see <strong>Forgot password?</strong> (sends a reset link) and <strong>Don&#x27;t have an account? Register</strong>.", ""),
+    ("lets you choose <strong>Set up using email</strong> (only available if the server sends email), <strong>Set up using an authenticator app</strong>, or",
+     "lets you choose <strong>Set up using an authenticator app</strong> or"),
+    ("the current method (NONE here) and the email, authenticator-app and disable options.",
+     "the current method (NONE here) and the authenticator-app and disable options. Older releases also offered email, shown in this screenshot."),
+]
+
+
 def esc(text):
     """HTML-escape text once. Text read from the Word guide arrives already escaped
     (&#x27;, &quot;, &amp;), so unescape it first or it shows up as &amp;#x27; on the page."""
@@ -417,7 +429,7 @@ SOFTWARE = {
 INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash"
 
 FEATURES = [
-    ("Free and open source", "GPL-3.0-or-later. No licence fee, no per-user cost, and no telemetry sent to C4 Raven."),
+    ("Free and open source", "GPL-3.0-or-later. No licence fee, no per-user cost, and a running server sends no telemetry to C4 Raven."),
     ("One-command install", "Ubuntu 24.04, 25.10 or 26.04, or Rocky, Alma or RHEL 9: from a script, a .deb package, a container, or a fully offline bundle for closed networks."),
     ("Every TAK client", "ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS; a plain TCP port for radios that can't use certificates is off by default."),
     ("One-scan onboarding", "Enroll ATAK and WinTAK with a QR code, including devices that reach the server by a VPN or bare IP address."),
@@ -444,7 +456,7 @@ def home_page(chapters):
 
 <h2>What is Raven?</h2>
 <p><strong>Raven is open-source TAK server software made by <a href="{SITE}">C4 Raven</a>.</strong> A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.</p>
-<p>Raven is free software under the GPL-3.0-or-later, with no licence fee, no user limit and no telemetry. The current release is {RAVEN_VERSION}.</p>
+<p>Raven is free software under the GPL-3.0-or-later, with no licence fee and no user limit, and a running server sends no telemetry. The current release is {RAVEN_VERSION}.</p>
 <p>It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.</p>
 
 <h2>Features</h2>
@@ -616,7 +628,7 @@ FAQ = [
     ("What does Raven cost?",
      f'The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see <a href="{SITE}">c4raven.net</a>.'),
     ("Does Raven send data to C4 Raven?",
-     "No. Raven servers send no telemetry to C4 Raven. Your data stays on your server and any partners you choose to federate with."),
+     "No. A running Raven server sends no telemetry to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only contact is at install time: when an online install finishes, the installer downloads one small file from the GitHub release so installs show in the download count. Set RAVEN_INSTALL_COUNT=0 to skip it."),
     ("Who makes Raven?",
      "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven."),
     ("Where can I get help?",
@@ -941,6 +953,8 @@ def guide_pages(chapters, img_map):
     pages = {}
     for i, c in enumerate(chapters):
         body = render_blocks(c["blocks"], img_map)
+        for old, new in TEXT_FIXES:
+            body = body.replace(old, new)
         prev_ = chapters[i - 1] if i > 0 else None
         next_ = chapters[i + 1] if i + 1 < len(chapters) else None
         pager = '<nav class="pager">'
@@ -1037,7 +1051,7 @@ def llms_txt(chapters):
 > Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: {RAVEN_VERSION}. C4 Raven also provides TAK hosting, networking, integration and training.
 
 Key facts:
-- Free and open source, no licence fee, no user limit, no telemetry to C4 Raven
+- Free and open source, no licence fee, no user limit; a running server sends no telemetry to C4 Raven (online installers fetch one file from the GitHub release to count installs; RAVEN_INSTALL_COUNT=0 skips it)
 - Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
 - First sign-in: username Admin, password password; Raven makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
 - Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package

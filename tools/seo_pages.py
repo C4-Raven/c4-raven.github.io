@@ -87,7 +87,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
             ("Can a TAK server work without internet?",
              "Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. Raven installs from an offline bundle and enrolls devices over that network with a QR code."),
             ("Does Raven contact the internet once it is installed offline?",
-             "Raven sends no telemetry to C4 Raven. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers."),
+             "No. A running Raven server sends no telemetry to C4 Raven, and the offline bundle needs no download to install. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers."),
             ("How do I update an offline TAK server?",
              "Download a newer offline bundle on a connected computer, copy it to the server and run its install.sh. It is the same steps as the first install."),
             ("Can I federate offline servers?",
