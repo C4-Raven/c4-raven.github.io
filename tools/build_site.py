@@ -52,16 +52,9 @@ BLUR = {
     "shot9.png": [(920, 170, 1640, 450)],
 }
 
-# Guide sentences about features taken out of Raven since the Word guide was
-# written (email: sign-up, reset links and email 2FA went in 2.5.2). Applied to
-# the rendered chapter HTML until the Word guide itself is updated.
-TEXT_FIXES = [
-    (" If your server has email turned on, you will also see <strong>Forgot password?</strong> (sends a reset link) and <strong>Don&#x27;t have an account? Register</strong>.", ""),
-    ("lets you choose <strong>Set up using email</strong> (only available if the server sends email), <strong>Set up using an authenticator app</strong>, or",
-     "lets you choose <strong>Set up using an authenticator app</strong> or"),
-    ("the current method (NONE here) and the email, authenticator-app and disable options.",
-     "the current method (NONE here) and the authenticator-app and disable options. Older releases also offered email, shown in this screenshot."),
-]
+# Guide sentences to patch in the rendered chapter HTML, as (old, new) pairs.
+# Empty now: the Word guide itself was updated for the email removal (2.5.2).
+TEXT_FIXES = []
 
 
 def esc(text):

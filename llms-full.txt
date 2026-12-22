@@ -1111,14 +1111,14 @@ A new server: when the installer finishes it prints Sign in with: Username: Admi
 
 Figure 2. The Change Password page every new account sees at its first sign-in, including Admin on a new server: Password, New Password and Retype Password.
 
-If your server requires two-factor authentication (2FA) and you have not set it up yet, the sign-in page shows a QR code and a text key straight away. Scan the QR code with an authenticator app (or type the key in), then enter the 6-digit code the app shows and press Submit. From then on you enter a fresh 6-digit code after your password every time you sign in.
+Two-factor authentication (2FA) is optional and uses an authenticator app. If 2FA is required for your account and you have not set it up yet, the sign-in page shows a QR code and a text key straight away. Scan the QR code with an authenticator app (or type the key in), then enter the 6-digit code the app shows and press Submit. From then on you enter a fresh 6-digit code after your password every time you sign in.
 
 Tip
 Any standard authenticator app works (Google Authenticator, Microsoft Authenticator, Authy, 1Password and similar). Set it up on a phone you keep with you; if you lose it, an administrator has to help you back in.
 
 You can review or change your 2FA method at any time with the 2FA button at the top right of every page. The Two-factor authentication page shows Current 2FA method enabled for this account and lets you choose Set up using an authenticator app or Disable two factor authentication where your server allows it.
 
-Figure 3. The Two-factor authentication page: the current method (NONE here) and the authenticator-app and disable options. Older releases also offered email, shown in this screenshot.
+Figure 3. The Two-factor authentication page: the current method (NONE here) and the authenticator-app and disable options. 2FA is optional and uses an authenticator app; the email option in this older screenshot was removed in Raven 2.5.2.
 
 ## 1.3 Finding your way around
 
@@ -1363,7 +1363,7 @@ C4 Raven builds security into every layer you touch: how you sign in, who receiv
 
 ## 9.1 Your sign-in
 
-- Use a strong password of your own and keep 2FA set up (section 1.2).
+- Use a strong password of your own, and set up 2FA with an authenticator app for extra protection (optional, section 1.2).
 
 - Lost your authenticator app or phone? Contact your administrator. They can issue a temporary password from the Users page and get you set up again.
 
