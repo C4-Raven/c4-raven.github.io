@@ -39,7 +39,7 @@ RAVEN_VERSION = "2.5.29"
 # Search engine verification. Paste the token from Google Search Console
 # ("HTML tag" method, the content="..." value) or Bing Webmaster Tools
 # (msvalidate.01) here and rebuild; page() puts the meta tag on every page.
-GOOGLE_SITE_VERIFICATION = ""
+GOOGLE_SITE_VERIFICATION = "Tzs27QfzOOztG1S99x7uwRLlguTxMCxSsEuFVi-kEFE"
 BING_SITE_VERIFICATION = ""
 # IndexNow key (https://www.indexnow.org): main() writes /<key>.txt holding it,
 # so Bing, Yandex and others accept pings for this site. Public by design.
