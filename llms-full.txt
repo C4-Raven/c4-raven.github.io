@@ -1,0 +1,1948 @@
+# Raven TAK Server (C4 Raven): full documentation
+
+Every page of https://c4-raven.github.io as plain text. Short version: https://c4-raven.github.io/llms.txt
+
+
+---
+
+URL: https://c4-raven.github.io/
+Title: Raven: free, open-source, self-hosted TAK server | C4 Raven
+
+Free · Open source · Self-hosted
+
+# Raven by C4 Raven: the free, self-hosted TAK server
+
+Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.
+
+Install Raven · Read the user guide
+
+## What is Raven?
+
+Raven is open-source TAK server software made by C4 Raven. A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.
+
+Raven is free software under the GPL-3.0-or-later, with no licence fee, no user limit and no telemetry. The current release is 2.5.29.
+
+It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.
+
+## Features
+
+### Free and open source
+GPL-3.0-or-later. No licence fee, no per-user cost, and no telemetry sent to C4 Raven.
+
+### One-command install
+Ubuntu 24.04, 25.10 or 26.04, or Rocky, Alma or RHEL 9: from a script, a .deb package, a container, or a fully offline bundle for closed networks.
+
+### Every TAK client
+ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS; a plain TCP port for radios that can't use certificates is off by default.
+
+### One-scan onboarding
+Enroll ATAK and WinTAK with a QR code, including devices that reach the server by a VPN or bare IP address.
+
+### Secure by default
+Optional two-factor login with an authenticator app, a built-in certificate authority, certificate revocation, login lockout, read-only admins and a full audit trail.
+
+### Groups that mean it
+Groups decide who sees whom, with a visual Who Can See Whom editor. Data packages never leak between groups.
+
+### Device management
+Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices. A dot shows who is online, and the dashboard keeps an hour of server history.
+
+### Video built in
+Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up.
+
+### Federation
+Link to other Raven servers and to TAK Servers through Federation Hub, managed from the web console.
+
+## Install in one command
+
+On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash
+
+On Rocky, Alma or RHEL 9, see TAK server on Rocky Linux. In a container, see Docker or Podman.
+
+The installer asks a few questions, then prints the address to sign in at. Sign in with username Admin and password password, and set your own. Full install options, including the offline bundle and installing on top of an existing TAK Server.
+
+## Need help running it?
+
+C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. Contact C4 Raven or email support@c4raven.net. Community help is on Discord.
+
+## How-to guides
+
+- Install a free TAK server on Ubuntu, step by step
+
+- Connect ATAK, iTAK and WinTAK: Quick Connect, QR codes and connection packages
+
+- Offline and air-gapped TAK server
+
+- TAK server federation with Federation Hub
+
+- TAK server on Rocky Linux, AlmaLinux and RHEL 9
+
+- TAK server in Docker or Podman
+
+- Free TAK server options
+
+## Learn more
+
+- User guide: every page of the web console, step by step
+
+- How Raven compares with TAK Server, OpenTAKServer and FreeTAKServer
+
+- Free ATAK plugins: FPV Streamer and CROW Remote Clear, signed by TAK.gov
+
+- Frequently asked questions
+
+- Source code on GitHub
+
+---
+
+URL: https://c4-raven.github.io/install.html
+Title: Install a free TAK server on Ubuntu, step by step | C4 Raven
+
+# How to install a free TAK server on Ubuntu
+
+Raven, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.
+
+## Requirements
+
+System | A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64), or Rocky, Alma or RHEL 9 (x86_64). arm64 is untested. |
+
+Disk | At least 20 GB free. The install takes about 4 to 5 GB; the rest is room for video recordings, data packages and the database. |
+
+Memory | 4 GB recommended. |
+
+User | A normal user with sudo, not root. |
+
+## Ubuntu, step by step (recommended)
+
+- Get a server. A fresh Ubuntu 24.04, 25.10 or 26.04 machine: a cloud server, a virtual machine or a mini PC. Sign in as a normal user with sudo.
+
+- Optional: point a domain at it. With a domain name, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. Without one, devices enroll by QR code over a VPN or by IP address.
+
+- Run the installer:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash
+
+- Answer its questions: the domain name, Cloudflare Turnstile, whether to turn on the web map, and whether to open the unencrypted device port 8088 (only for radios that can't use certificates). It opens the firewall ports it needs, then prints the address to sign in at.
+
+- Sign in at that address with username Admin and password password. Raven makes you set your own password straight away.
+
+- Add users on the Users page. Each new user signs in to the web console once and sets their own password.
+
+- Connect devices: see Connect devices below.
+
+If the install stops, run the same command again: it picks up where it stopped.
+
+## Ubuntu, .deb package
+
+Download the latest c4raven-server_*_all.deb from Releases, then:
+
+sudo apt install ./c4raven-server_*_all.deb
+
+On Ubuntu 24.04, install Node.js 22 first (how).
+
+## Rocky, Alma or RHEL 9
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash
+
+Details, offline install and VM notes: TAK server on Rocky Linux, AlmaLinux and RHEL 9.
+
+## Docker or Podman
+
+Raven runs as one container. See TAK server in Docker or Podman.
+
+## No internet on the server
+
+Download the offline bundle for your Ubuntu release from Releases (noble = 24.04, questing = 25.10, resolute = 26.04), copy it to the server, then:
+
+tar -xf c4raven-server-offline_<version>_<release>_amd64.tar
+cd c4raven-server-offline_<version>_<release>_amd64
+sudo ./install.sh
+
+More, including Federation Hub with no internet: Offline and air-gapped TAK server.
+
+## On top of an existing TAK Server
+
+Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See the setup instructions.
+
+## Connect devices
+
+- With a domain name: in ATAK use Quick Connect with the domain, username and password, or scan the enrollment QR code from the web console.
+
+- Over a VPN or by IP address: scan the Connect over VPN / IP QR code with ATAK. iTAK and WinTAK import a connection package from the same window.
+
+Step by step: Connect ATAK, iTAK and WinTAK, Connecting a TAK device and Enrolling users and devices.
+
+## Federation Hub
+
+To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download takserver-fed-hub_<version>_all.deb from TAK.gov into ~/Downloads before you run the installer. A separate Federation Hub installer is also available. Connecting partners: TAK server federation.
+
+## Ports
+
+The installer opens these in ufw or firewalld. A cloud firewall or router port forward you open yourself.
+
+Port | Used for |
+
+80, 443 (TCP) | Web console |
+
+8089 (TCP) | ATAK, iTAK and WinTAK devices, encrypted (TLS with a client certificate) |
+
+8443 (TCP) | Marti API (data packages, missions, plugin updates), client certificate |
+
+8446 (TCP) | Certificate enrollment |
+
+8080 (TCP) | Onboarding over a VPN or by IP address (the Connect over VPN QR code) |
+
+8554, 8322, 1935, 1936 (TCP) | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189, 8890 (UDP) | Video: WebRTC, SRT |
+
+9100 to 9102 (TCP) | Federation Hub, only when it is installed (partners connect on 9102) |
+
+8088 (TCP) | Unencrypted devices such as some radios and gateways. Off by default: it has no encryption and no authentication |
+
+## Update
+
+cd ~/c4raven-updater && git pull --ff-only && ./update.sh
+
+The updater backs up the database, data, web console and nginx config first, and is safe to run again.
+
+Everything else, including troubleshooting, is in the setup repository on GitHub. Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/faq.html
+Title: TAK server FAQ: free, self-hosted C4 Raven
+
+# Frequently asked questions
+
+## Is there a free TAK server I can host myself?
+Yes. Raven by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with one command.
+
+## What is a TAK server?
+A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet.
+
+## Which apps can connect to Raven?
+ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS on port 8089. See Connecting ATAK, iTAK and WinTAK.
+
+## Do I need a TAK.gov account?
+No. Raven installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account.
+
+## What ports does a TAK server use?
+On Raven: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the install page.
+
+## Can iTAK connect to a free TAK server?
+Yes. iTAK connects to Raven by importing a connection package from the web console with Upload Server Package. See iTAK.
+
+## How many users can Raven handle?
+Raven has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended.
+
+## Do I need a domain name?
+No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses Raven's own certificate authority. With a domain, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. See Connecting devices.
+
+## Does Raven run on Rocky Linux, RHEL or in Docker?
+Yes. Raven installs on Rocky, Alma and RHEL 9 with one command (Rocky / RHEL 9), and runs as one container under Docker or root Podman (Docker / Podman). Ubuntu is the platform it is tested on most.
+
+## Does Raven run on a Raspberry Pi?
+Raven runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested.
+
+## Is two-factor authentication required?
+No. Two-factor sign-in to the web console with an authenticator app is optional; each user can turn it on.
+
+## Does Raven include WebTAK?
+No. Raven's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client.
+
+## Can Raven run without internet?
+Yes. The offline bundle installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers. See Offline and air-gapped TAK server.
+
+## Can Raven work with an existing TAK Server?
+Yes, two ways: Raven can run on top of an existing TAK Server to add its web console, and it can federate with TAK Servers through Federation Hub.
+
+## How do devices connect?
+An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See Connecting a TAK device.
+
+## What happens if a device is lost?
+Revoke its certificate from the Users page: the device is disconnected straight away and can't enroll again. With the Remote Clear plugin, an admin can also wipe ATAK content on the device. See Revoking certificates.
+
+## A new user can't sign in to the website, TAKX or CloudTAK. Why?
+They must change their password in the web UI first. Every account an administrator adds is flagged to pick its own password: the user signs in to the server's web page with the password they were given and sets a new one. Until they do, the website only offers the Change Password page and TAKX and CloudTAK sign-in are refused with a "You must change your password" message. ATAK, iTAK and WinTAK enroll and work straight away; a device that saved the first password may need the new one once it changes. See Users.
+
+## Where do I get the plugins?
+C4 Raven's ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the Plugins page. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and Raven can serve plugin updates to your devices.
+
+## Does Raven support video?
+Yes. Cameras, drones, encoders and TAK ICU publish over RTSP, RTMP or SRT. Streams play in the browser and in TAK clients, and can be recorded.
+
+## What does Raven cost?
+The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see c4raven.net.
+
+## Does Raven send data to C4 Raven?
+No. Raven servers send no telemetry to C4 Raven. Your data stays on your server and any partners you choose to federate with.
+
+## Who makes Raven?
+C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven.
+
+## Where can I get help?
+Join the C4 Raven Discord or email support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/compare.html
+Title: Raven vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison | C4 Raven
+
+# How Raven compares
+
+There are several TAK servers you can run yourself. Here is where Raven fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.
+
+| Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+
+Made by | C4 Raven | TAK Product Center | Brian Wallen and contributors | FreeTAKTeam |
+
+Licence | GPL-3.0-or-later | GPL-3.0 source on GitHub; release packages from TAK.gov | GPL-3.0 | EPL-2.0 |
+
+Written in | Python | Java | Python | Python |
+
+Get it from | GitHub, one-command install | TAK.gov (account required) | GitHub | GitHub |
+
+Latest release | 2.5.29 (December 2026) | 5.7 (March 2026) | 1.8.4 (December 2026) | 2.2.1 (May 2024) |
+
+## Feature by feature
+
+Each mark comes from the project's own documentation, release notes or source code; links are under Sources. "Not documented" means we could not find it in their docs, not that it is missing: tell us if we got one wrong.
+
+✓ Yes · partial Partly · – No · ? Not documented · n/a Not applicable
+
+### Install and updates
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+One-command install | ✓ | partialpackage + web wizard | ✓ | ✓ZeroTouch |
+Ubuntu | ✓24.04–26.04 | ✓22.04 | ✓ | ✓22.04 |
+Rocky, Alma or RHEL 9 | ✓ | ✓.rpm | ? | ? |
+.deb package | ✓ | ✓ | –PyPI only | –pip only |
+Containers (Docker or Podman) | ✓ | ✓incl. IronBank | partialimage in development | ✓ |
+Offline bundle for networks with no internet | ✓ | ? | ? | ? |
+Installs on top of an existing TAK Server | ✓ | n/a | ? | ? |
+Documented upgrades | ✓ | ✓ | ✓ | ✓ |
+
+### Web console
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Web admin console | ✓ | ✓ | ✓ | ✓ |
+Server health dashboard | ✓1-hour history | ✓ | ? | ✓ |
+Live map in the browser | ✓optional | ✓WebTAK | ✓ | ✓WebMap |
+Users managed in the browser | ✓online status | ✓ | ✓ | ✓ |
+Groups | ✓Who Can See Whom view | ✓ | ✓ | partialone group per user |
+Network page: radio networks, gateways, TAK and ICMP ping, disconnect | ✓ | ? | ? | ? |
+Scheduled jobs, admin actions and error log in the browser | ✓ | ? | ? | ? |
+
+### Devices and enrollment
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Built-in certificate authority and enrollment | ✓ | ✓CA via scripts | ✓ | partialcert per user, as a package |
+QR-code enrollment | ✓ | ? | partialneeds a domain | partialpackage links only |
+QR enrollment over a VPN or by IP address (no domain) | ✓ | ? | –needs a domain | ? |
+iTAK connection package | ✓ | ? | ? | ✓ |
+Device profiles | ✓ | ✓ | ✓ | ? |
+ATAK plugin update server | ✓ | ? | ✓ | ? |
+Download official plugins from a linked TAK.gov account | ✓ | ? | ✓ | ? |
+Remote Clear: wipe a lost ATAK device | ✓free plugin | ? | ? | ? |
+
+### Maps and data
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Data packages | ✓ | ✓ | ✓ | ✓ |
+Data Sync (missions) | ✓ | ✓ | ✓ | partialnot yet functional |
+KML export | ✓per mission | ? | ? | ✓ |
+Alerts and CASEVAC page | ✓ | ? | ✓ | ? |
+Data retention settings | ✓ | ✓ | ✓ | ? |
+
+### Video
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Video feeds shared with devices | ✓ | ✓ | ✓ | ✓ |
+Built-in video server | ✓RTSP, RTMP, SRT | ? | ✓ | partialseparate install |
+Watch streams in the browser | ✓WebRTC or HLS | ? | ✓ | ? |
+Record streams | ✓ | ? | ✓ | ? |
+
+### Federation
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Federation with other servers | ✓ | ✓ | partialinitial, since 1.8.0 | ✓ |
+Federation Hub | ✓installed for you | ✓beta | ? | ? |
+Federation set up from the web console | ✓guided wizard | ✓ | ? | ✓ |
+Choose which groups are shared | ✓ | ✓ | ? | ? |
+Users routing: choose partners per user | ✓ | partialper group only | ? | ? |
+Partner servers on a connection map | ✓ | ? | ? | ? |
+
+### Security and administration
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Two-factor sign-in to the web console | ✓ | ? | ✓app or email | ? |
+Login lockout and Cloudflare Turnstile | ✓ | ? | ? | ? |
+New users must set their own password | ✓ | ? | ? | ? |
+Read-only admin role, per-area access, IP and secret redaction | ✓ | ? | ? | ? |
+Revoke certificates in the web console | ✓with reason | ✓ | ? | partialby deleting the user |
+Audit log of admin actions | ✓ | ? | ? | ? |
+Security audit page with findings | ✓ | ? | ? | ? |
+
+### Clients and plugins
+
+Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Clients named in its docs | ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK, PyTAK | ATAK, WinTAK, WebTAK | ATAK, WinTAK, iTAK, TAKAware, TAKX, CloudTAK, PyTAK | ATAK, WinTAK, iTAK |
+TAKX and CloudTAK sign-in | ✓ | ? | ✓ | ? |
+
+## Only in Raven
+
+None of the other three document these:
+
+- Users routing: choose, for each user, which federation partners receive their data.
+
+- The Network page: radio networks and gateways on a map, TAK and ICMP ping to a device, disconnect, and federation partners.
+
+- Remote Clear for lost ATAK devices, queued until the device next connects.
+
+- Offline bundles for Ubuntu and Rocky / RHEL 9, including one for Federation Hub.
+
+- QR-code enrollment over a VPN or by IP address, with no domain name.
+
+- Read-only admins with per-area access, who never see IP addresses or secrets.
+
+- A security audit page with findings, and certificate revocation with a reason and audit note.
+
+- Installing on top of an existing TAK Server to add Raven's web console and extras.
+
+## Where the others go further
+
+- Raspberry Pi and ARM: TAK Server, OpenTAKServer and FreeTAKServer all document it. Raven runs on amd64 / x86_64; arm64 is untested.
+
+- Windows: FreeTAKServer installs on Windows; TAK Server and OpenTAKServer run in WSL.
+
+- Scale and accreditation: TAK Server has a two-server install for more than 500 users, and hardened containers on IronBank.
+
+- WebTAK: TAK Server ships a full TAK client in the browser.
+
+- ExCheck checklists: TAK Server and FreeTAKServer.
+
+- Other languages: OpenTAKServer's web UI is translated into many languages; Raven is English only.
+
+- Meshtastic: OpenTAKServer documents a Meshtastic integration.
+
+## Choose Raven if you want
+
+- A free server that installs on Ubuntu or Rocky / RHEL 9 with one command, or completely offline from a bundle.
+
+- Everything in a web console: users, groups, certificates, data packages, device profiles, plugins, video, the radio network and federation, with no config files to edit.
+
+- QR-code enrollment, including for devices that reach the server over a VPN or by IP address.
+
+- Security tooling: two-factor login, certificate revocation with a reason and audit note, read-only admins, a security audit with findings, and Remote Clear for lost ATAK devices.
+
+- Federation with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.
+
+- Someone to call: C4 Raven offers hosting, integration and training.
+
+## Consider TAK Server if
+
+Your organisation requires the official server from the TAK Product Center. Raven can also run on top of an existing TAK Server to add its web console, and Raven and TAK Server can federate with each other.
+
+## About OpenTAKServer
+
+Raven is built on OpenTAKServer, and we're grateful to its authors. Raven adds its own installer, offline bundles, web console, security features, Federation Hub management and more on top.
+
+## Sources
+
+- TAK Server Configuration Guide 5.7 (March 2026)
+- TAK Server Federation Hub README
+- TAK Server source: Video Feed Manager
+- TAK Server source: Mission Manager
+- TAK Server source: client certificates page (Revoke, Show Revoked)
+- OpenTAKServer documentation
+- OpenTAKServer README
+- OpenTAKServer 1.8.0 release notes: initial federation support
+- OpenTAKServer installer
+- OpenTAKServer authentication
+- OpenTAKServer certificate enrollment
+- OpenTAKServer releases (PyPI source packages only)
+- FreeTAKServer documentation
+- FreeTAKServer Web Administration manual
+- FreeTAKServer feature comparison (2022)
+- FreeTAKServer README
+- FreeTAKServer releases (latest 2.2.1, May 2024)
+
+Facts checked 2026-12-22. Something out of date? Email support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/plugins.html
+Title: Free ATAK plugins by C4 Raven
+
+# ATAK plugins
+
+Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app.
+
+## CROW Remote Clear 1.0 (r9)
+
+Lets your Raven administrator clear ATAK's data on a lost or stolen device.
+
+- Runs ATAK's own Clear Content when the Raven server tells it to
+- Only acts on a signed command from your own server, for this device only; it ignores everything else
+- Shows whether it is armed and the result of the last command
+- Raven can also push it to enrolled devices as a plugin update
+
+Needs | ATAK-CIV 5.5.1 and newer |
+
+Works with | Raven servers |
+
+Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app |
+
+Download CROW Remote Clear (49 KB)
+
+## FPV Streamer 2.4 (r24)
+
+Stream your FPV drone's video from ATAK to your team, and put the drone on the map.
+
+- Video from analog 5.8 GHz receivers and HDMI capture sticks (USB video), and DJI FPV Goggles V1 and V2 over USB
+- Parrot ANAFI drones, and MPEG-TS video with KLV (STANAG 4609 / MISB 0601) metadata over UDP, multicast or RTSP
+- Publishes to the TAK server ATAK is connected to, or to any RTSP, RTMP or SRT address you enter
+- Shows the drone, where its camera is looking and its trail on the map, from MAVLink, CRSF, MSP, LTM, S.Port or GHST telemetry, or from the video's own metadata
+
+Needs | ATAK-CIV 5.5.1 and newer |
+
+Works with | Any TAK server, or a custom RTSP, RTMP or SRT address |
+
+Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app |
+
+Download FPV Streamer (3.0 MB)
+
+## Installing a plugin
+
+- Download the APK on the Android phone that runs ATAK. If you download it on a computer, copy it to the phone.
+
+- Open the file and install it. Android may ask you to allow installs from your browser or file manager.
+
+- Open ATAK. It asks whether to load the new plugin: choose OK. You can also load it later from the Plugins tool.
+
+- The plugin's icon appears in ATAK's toolbar menu.
+
+On a Raven server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.
+
+Questions or problems: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/offline-tak-server.html
+Title: Offline, air-gapped TAK server install | C4 Raven
+
+Raven · How-to
+
+# Offline and air-gapped TAK server
+
+Yes, you can run a TAK server with no internet at all. Raven, the free TAK server by C4 Raven, has an offline bundle: one file that holds the server and everything it needs. Download it on a connected computer, copy it to the server, and run one command. Devices then enroll over your own network with a QR code, and the web map can be turned off so no browser contacts a public map server.
+
+## What you need
+
+- A server with a fresh Ubuntu 24.04, 25.10 or 26.04 (amd64), or Rocky, Alma or RHEL 9 (x86_64). Ubuntu is the tested platform.
+
+- At least 20 GB free disk and 4 GB of memory. The offline install itself takes about 2 to 2.5 GB.
+
+- A normal user with sudo, not root.
+
+- The Raven server bundle for your system from the Releases page. The name says which system it is for: noble = Ubuntu 24.04, questing = 25.10, resolute = 26.04, el9 = Rocky / Alma / RHEL 9.
+
+## Step by step
+
+- On a computer with internet, download c4raven-server-offline_<version>_<system>.tar from the Releases page.
+
+- Copy it to ~/Downloads on the offline server (USB drive, internal file share, whatever your network allows).
+
+- Unpack it and run its installer. For Ubuntu 24.04:
+
+cd ~/Downloads && tar -xf c4raven-server-offline_*_noble_amd64.tar
+cd c4raven-server-offline_*_noble_amd64 && sudo ./install.sh
+On Rocky / RHEL 9 use the el9_x86_64 file the same way.
+
+- Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with RAVEN_MAP_ENABLE in config.yml.
+
+- Open the address it prints and sign in as Admin with the password password. Raven makes you set your own password straight away.
+
+## Connecting devices with no internet
+
+With no internet there is no Let's Encrypt certificate, so devices reach the server by its IP address or a local name. Raven handles this with its own certificate authority: in the web console, scan the Connect over VPN / IP QR code with ATAK. It downloads a small connection package from port 8080 and enrolls the device with Raven's CA, so the IP address needs no publicly trusted certificate. iTAK and WinTAK import the same connection package. See Connecting ATAK, iTAK and WinTAK.
+
+## Federation Hub offline
+
+To link the offline server to other TAK servers on the same closed network, you need two more files in ~/Downloads next to the Raven bundle:
+
+- The Federation Hub bundle, federation-hub-offline_<version>_<system>.tar, from the same Releases page. It installs only what the hub needs.
+
+- Federation Hub itself, from your TAK.gov account: takserver-fed-hub_<version>_all.deb on Ubuntu, or the .rpm or Docker .zip on Rocky. It is licensed by TAK.gov, so Raven can't ship it.
+
+The offline installer then asks whether to set up Federation Hub. More in TAK server federation.
+
+## Offline in a container
+
+Prefer Podman or Docker? The Releases page also has a ready-made container image, c4raven-server-container_<version>_x86_64.tar, that loads with no internet. See TAK server in Docker or Podman.
+
+## Updates
+
+A server installed from the offline bundle is updated with a newer offline bundle: copy it across and run its install.sh the same way.
+
+## Questions
+
+### Can a TAK server work without internet?
+Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. Raven installs from an offline bundle and enrolls devices over that network with a QR code.
+
+### Does Raven contact the internet once it is installed offline?
+Raven sends no telemetry to C4 Raven. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers.
+
+### How do I update an offline TAK server?
+Download a newer offline bundle on a connected computer, copy it to the server and run its install.sh. It is the same steps as the first install.
+
+### Can I federate offline servers?
+Yes, if the servers can reach each other on your network. Install Federation Hub from the offline Federation Hub bundle plus the Federation Hub file from TAK.gov.
+
+## Related
+
+- Install Raven
+- TAK server federation
+- User guide: Connecting a TAK device
+
+More how-to pages:
+
+- TAK server federation (Federation Hub)
+- Connect ATAK, iTAK and WinTAK
+- TAK server on Rocky Linux / RHEL 9
+- TAK server in Docker / Podman
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/tak-server-federation.html
+Title: TAK server federation with Federation Hub | C4 Raven
+
+Raven · How-to
+
+# TAK server federation with Federation Hub
+
+Federation lets devices on two TAK servers see each other: positions, markers and chat. Raven federates through TAK Server Federation Hub, which links servers in a hub-and-spoke layout instead of each server connecting to every other. The Raven installer sets Federation Hub up for you, and the Federation Hub page in the web console walks you through connecting a partner: swap CA certificates, decide which one side connects, and choose which users share.
+
+## What Raven can federate with
+
+- Another Raven server with its own Federation Hub (recommended).
+
+- A TAK Server that runs its own TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server. Raven does not link to a TAK Server without a hub.
+
+## 1. Install Federation Hub
+
+Federation Hub is licensed software from TAK.gov, so you need a TAK.gov account to download it. Download takserver-fed-hub_<version>_all.deb (on Rocky / RHEL 9 the .rpm; on either, the Federation Hub Docker .zip also works) and put it in ~/Downloads before you run the Raven installer. The installer finds it and sets the hub up as its last step. Already installed Raven? Run install-fedhub.sh from the updater. No internet? See Federation Hub offline.
+
+## 2. Before you connect
+
+- Open the federation port on the server that is dialled: 9102/tcp, on both a Raven hub and a TAK Federation Hub. The Raven installer opens 9100 to 9102 in ufw or firewalld. A cloud firewall or router port forward you open yourself.
+
+- Use the exact host name. Each hub's certificate is issued for exactly one name or IP address, shown on the Federation Hub page under Partners connect to. Another DNS name for the same machine, or the IP instead of the name, fails the certificate check.
+
+- Agree who connects. One side dials, the other waits. Never both: the hub drops the duplicate connection and the link keeps dropping. Pick the side that can get through the other's firewall.
+
+## 3. Connect a server
+
+- In the web console, open Federation Hub and click Connect a server.
+
+- Choose the server type: Raven or TAK Server.
+
+- Swap certificates: click Download instructions for the other admin and send them the zip. It holds the steps and your CA file. Upload the CA file they send back, and name the partner.
+
+- Who connects: choose We connect to them (type their hub's address, port 9102, and click Test reachability) or They connect to us (give them the address Raven shows, exactly as shown).
+
+- What to share: leave it on Everything. This server's Groups page still decides what leaves it.
+
+- Click Connect. Raven adds the partner to the hub's active policy straight away; other partners stay connected.
+
+## 4. Choose who shares: Users routing
+
+Since Raven 2.5.27, only users you route to a partner share with it. Open Federation Hub > Users routing, tick users on the left and click Add selected on the partner's card. Those users' devices send to that partner and receive what it sends. A partner with no routed users shares nothing either way. Routes are per user, so every TAK device the user signs in on is shared.
+
+## If data does not flow
+
+- No users routed to the partner: route them on Users routing.
+
+- Both sides dialling: the partner card warns "Both servers are dialling each other". Remove the partner and connect again with one side waiting.
+
+- Wrong host name: connect to the exact name under Partners connect to.
+
+- Port 9102 closed on the side being dialled.
+
+The Federation Hub page has a Check connection button that runs every check and names the fix. Full detail: Connecting C4 Raven servers with Federation Hub and Connect Raven to a TAK Server.
+
+## Questions
+
+### What is TAK Federation Hub?
+TAK Server Federation Hub, from the TAK Product Center, manages federation in a hub-and-spoke layout: TAK servers connect to the hub instead of directly to each other. Raven installs and manages it for you.
+
+### Do I need a TAK.gov account for federation?
+Yes, to download Federation Hub, which is licensed by TAK.gov. Raven itself needs no TAK.gov account.
+
+### Can a free TAK server federate with an official TAK Server?
+Yes. Raven federates with a TAK Server that runs TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server.
+
+### What port does TAK federation use?
+Raven's hub and TAK Federation Hub accept partners on 9102/tcp. The Raven installer opens 9100 to 9102 when Federation Hub is installed.
+
+### Why do both servers show connected but no devices appear?
+In Raven 2.5.27 and later, only users routed to a partner share with it. Route users on the Federation Hub page's Users routing tab.
+
+## Related
+
+- User guide: Federation Hub page
+- How Raven compares
+- Install Federation Hub
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- Connect ATAK, iTAK and WinTAK
+- TAK server on Rocky Linux / RHEL 9
+- TAK server in Docker / Podman
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/connect-atak-itak-wintak.html
+Title: Connect ATAK, iTAK and WinTAK to a TAK server | C4 Raven
+
+Raven · How-to
+
+# Connect ATAK, iTAK and WinTAK to a TAK server
+
+TAK devices connect to a Raven server over TLS on port 8089 with a certificate from the server. Raven issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.
+
+## First: a user account
+
+An administrator adds the user on the Users page. The new user signs in to the web console once and sets their own password. Until they do, TAKX and CloudTAK sign-in is refused; ATAK, iTAK and WinTAK enroll and work straight away. See Users.
+
+## ATAK with a domain name: Quick Connect
+
+If the installer was given a domain name and got a Let's Encrypt certificate for it:
+
+- In ATAK, add a server with Quick Connect.
+
+- Type the domain, for example tak.example.org, and the user's username and password.
+
+- ATAK enrolls for its certificate on port 8446 and connects on 8089.
+
+Quick Connect only works with the domain name, not with an IP address.
+
+## ATAK over a VPN or by IP address: one QR scan
+
+- Sign in to the web console and open the Connect over VPN / IP QR code.
+
+- Scan it with ATAK, and enter the username and password once.
+
+ATAK downloads a small connection package over plain HTTP on port 8080. It contains the server's own CA certificate and enrolls with that CA as the only one ATAK trusts for this server, so a bare IP address needs no publicly trusted certificate. This is how servers on VPNs, radio networks and closed networks onboard devices.
+
+## iTAK (iPhone and iPad)
+
+Download the connection package from the same window and import it in iTAK with Upload Server Package.
+
+## WinTAK (Windows)
+
+Download the connection package and import it in WinTAK as a data package.
+
+## TAKX and CloudTAK
+
+They sign in with the user's username and password, after the user has changed the first password in the web console.
+
+## Ports to open
+
+The Raven installer opens these in ufw or firewalld. A cloud firewall or router you open yourself.
+
+Port | Used for |
+
+80, 443 (TCP) | Web console |
+
+8089 (TCP) | ATAK, iTAK and WinTAK devices, encrypted (TLS with a client certificate) |
+
+8443 (TCP) | Marti API (data packages, missions, plugin updates), client certificate |
+
+8446 (TCP) | Certificate enrollment |
+
+8080 (TCP) | Onboarding over a VPN or by IP address (the Connect over VPN QR code) |
+
+8554, 8322, 1935, 1936 (TCP) | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189, 8890 (UDP) | Video: WebRTC, SRT |
+
+9100 to 9102 (TCP) | Federation Hub, only when it is installed (partners connect on 9102) |
+
+8088 (TCP) | Unencrypted devices such as some radios and gateways. Off by default: it has no encryption and no authentication |
+
+## A lost device
+
+Revoke its certificate on the Users page: the device is disconnected straight away and can't enroll again. With the free CROW Remote Clear plugin, an admin can also wipe ATAK content on the device. See Revoking certificates.
+
+## Questions
+
+### Can iTAK connect to a free TAK server?
+Yes. iTAK connects to Raven by importing the connection package from the web console with Upload Server Package.
+
+### Do I need a domain name for a TAK server?
+No. Without a domain, ATAK scans Raven's Connect over VPN / IP QR code and enrolls with the server's own certificate authority. A domain lets ATAK use Quick Connect instead.
+
+### Why does ATAK Quick Connect fail with an IP address?
+Quick Connect needs the domain name that the server's Let's Encrypt certificate was issued for. For an IP address, use the Connect over VPN / IP QR code.
+
+### What port does ATAK connect to?
+8089 (TLS). Enrollment uses 8446, the VPN / IP QR code uses 8080, and data packages and missions use 8443.
+
+### Which TAK apps work with Raven?
+ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK.
+
+## Related
+
+- User guide: Connecting a TAK device
+- User guide: Enrolling users and devices
+- FAQ
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- TAK server federation (Federation Hub)
+- TAK server on Rocky Linux / RHEL 9
+- TAK server in Docker / Podman
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/tak-server-rocky-linux.html
+Title: TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven
+
+Raven · How-to
+
+# TAK server on Rocky Linux, AlmaLinux and RHEL 9
+
+Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still Raven's main tested platform, so treat your first Rocky server as a trial run.
+
+## Install
+
+As a normal user who can run sudo (it asks for your password):
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash
+
+It finds the latest release, downloads c4raven-server-online_<version>_el9.tar.gz, checks its sha256 against the release's SHA256SUMS, and runs its installer. That checks the machine before changing anything, asks up to six questions, adds the package repositories, installs the c4raven-server package, sets the server up and checks that it works. If it stops, fix what it names and run it again.
+
+Then sign in as Admin with the password password and set your own.
+
+Without questions, for scripted installs:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | RAVEN_DOMAIN=tak.example.org bash -s -- --yes
+
+## No internet
+
+Download c4raven-server-offline_<version>_el9_x86_64.tar from the Releases page, copy it to the server, then:
+
+tar -xf c4raven-server-offline_*_el9_x86_64.tar
+cd c4raven-server-offline_*_el9_x86_64 && sudo ./install.sh
+
+More in Offline and air-gapped TAK server.
+
+## Federation Hub on Rocky
+
+Put the Federation Hub .rpm (or its Docker .zip) from your TAK.gov account in ~/Downloads first. The Rocky installer asks whether to install it. Already installed? Run bash /usr/local/lib/c4raven-updater/install-fedhub.sh. See TAK server federation.
+
+## Running Rocky 9 in a VM
+
+Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least x86-64-v2-AES (the default); kvm64 and qemu64 stop with "CPU does not support x86-64-v2". Raven's container image has no such requirement.
+
+## Update
+
+Run the same install command again. It installs a newer release when there is one, and otherwise brings the code up to date.
+
+## Prefer Podman?
+
+Raven also runs as one container under root Podman on Rocky 9 (sudo dnf install podman). See TAK server in Docker or Podman.
+
+Full notes: Rocky / Alma / RHEL 9 in the setup repository.
+
+## Questions
+
+### Does the TAK server run on RHEL 9?
+Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most.
+
+### Does Raven run on Ubuntu 22.04 or Debian 12?
+No. Raven needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9.
+
+### Does it run on ARM or a Raspberry Pi?
+Raven runs on amd64 / x86_64. arm64 is untested.
+
+## Related
+
+- Install Raven
+- TAK server in Docker or Podman
+- Offline TAK server
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- TAK server federation (Federation Hub)
+- Connect ATAK, iTAK and WinTAK
+- TAK server in Docker / Podman
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/tak-server-docker.html
+Title: TAK server in Docker or Podman | C4 Raven
+
+Raven · How-to
+
+# TAK server in Docker or Podman
+
+Raven runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.
+
+## Build and start
+
+On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: sudo dnf install podman), from a checkout of the setup repository:
+
+sudo packaging/docker/build-server-image.sh
+sudo packaging/docker/run-server.sh
+
+The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as Admin with the password password; you set your own password first.
+
+With Podman, run both scripts as root: Raven uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.
+
+## Ready-made image, also with no internet
+
+Download c4raven-server-container_<version>_x86_64.tar from the Releases page, copy it to the machine, and there:
+
+tar -xf c4raven-server-container_*_x86_64.tar
+cd c4raven-server-container_*/
+sudo ./run-server.sh c4raven-server-image.tar.gz
+
+An image saved by Podman loads in Docker and the other way round.
+
+## Ports
+
+Podman and Docker open the published ports in firewalld themselves.
+
+Port | Used for |
+
+80, 443 | Web console |
+
+8089 | ATAK, WinTAK and iTAK devices (TLS) |
+
+8443 | Marti API (client certificate) |
+
+8446 | Certificate enrollment |
+
+8080 | Onboarding over a VPN |
+
+8554, 8322, 1935, 1936 | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189/udp, 8890/udp | Video: WebRTC, SRT |
+
+8088 | Unencrypted devices; only with RAVEN_ENABLE_TCP_STREAMING_PORT=True |
+
+## Data, backups and upgrades
+
+Everything to keep is in the volume c4raven-data: the database, config.yml, the certificate authority, uploads and recordings. The image contains no password or key; they are made on first start, in the volume.
+
+To upgrade, build or copy the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume. To back up, stop the container and export the volume:
+
+sudo podman stop c4raven
+sudo podman volume export c4raven-data -o raven-data.tar
+sudo podman start c4raven
+
+With Docker, replace podman with docker.
+
+## Limits
+
+- No Let's Encrypt inside the container: the web console uses Raven's own certificate. For a public certificate, put a reverse proxy in front.
+
+- Federation Hub is not in this image. For federation, install Raven on the host instead (Ubuntu or Rocky).
+
+- The VPN onboarding page shows the container's own address; type the server's address instead.
+
+The image runs on any 64-bit x86 processor, so a VM does not need its processor type set to host.
+
+## Next to a TAK Server in containers
+
+Already run TAK Server in Docker or Podman? A second image, c4raven-tak, adds Raven's web console and extras beside it. Full detail: Raven in containers.
+
+## Questions
+
+### Is there a Docker image for a free TAK server?
+Yes. Raven builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.
+
+### Does Raven support rootless Podman?
+No. Run Raven's container scripts as root, because Raven uses ports 80 and 443 and root's containers can start at boot.
+
+### How do I upgrade the Raven container?
+Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled.
+
+## Related
+
+- Install Raven
+- Rocky Linux / RHEL 9
+- Offline TAK server
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- TAK server federation (Federation Hub)
+- Connect ATAK, iTAK and WinTAK
+- TAK server on Rocky Linux / RHEL 9
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/free-tak-server.html
+Title: Free TAK server options compared | C4 Raven
+
+Raven · How-to
+
+# Free TAK server options
+
+Yes, there are free TAK servers you can host yourself. The official TAK Server from the TAK Product Center has GPL-3.0 source on GitHub, with release packages from TAK.gov for account holders. The open-source alternatives install without a TAK.gov account: Raven by C4 Raven (GPL-3.0-or-later), OpenTAKServer (GPL-3.0) and FreeTAKServer (EPL-2.0). All of them work with ATAK, iTAK and WinTAK.
+
+## The options
+
+Server | Made by | Licence | Get it from |
+
+Raven | C4 Raven | GPL-3.0-or-later | GitHub, one-command install |
+
+TAK Server | TAK Product Center | GPL-3.0 source on GitHub | Release packages from TAK.gov (account required) |
+
+OpenTAKServer | Brian Wallen and contributors | GPL-3.0 | GitHub |
+
+FreeTAKServer | FreeTAKTeam | EPL-2.0 | GitHub |
+
+## Raven
+
+Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. Raven is built on OpenTAKServer. It can also run on top of an existing TAK Server.
+
+## TAK Server
+
+The official server from the TAK Product Center, written in Java. Organisations that must run the official server use it. Its documentation covers large deployments (a two-server install for more than 500 users), hardened containers on IronBank, Federation Hub, and WebTAK, a full TAK client in the browser.
+
+## OpenTAKServer
+
+An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven is built on it.
+
+## FreeTAKServer
+
+An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip, with a ZeroTouch installer, and also on Windows.
+
+## How to choose
+
+- You must run the official server: TAK Server. Raven can still add its web console on top, or federate with it.
+
+- Raspberry Pi, ARM or Windows: OpenTAKServer or FreeTAKServer document those; Raven runs on amd64 / x86_64.
+
+- No TAK.gov account, a closed network, or everything in a web console: Raven.
+
+Feature by feature, with a source for every mark: How Raven compares.
+
+## Questions
+
+### Is TAK Server free?
+TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. Raven, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.
+
+### What is the best free TAK server?
+It depends on your needs. Raven suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.
+
+### Can I switch between TAK servers later?
+Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. Raven can federate with TAK Servers, so both can run side by side.
+
+## Related
+
+- How Raven compares
+- Install Raven
+- FAQ
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- TAK server federation (Federation Hub)
+- Connect ATAK, iTAK and WinTAK
+- TAK server on Rocky Linux / RHEL 9
+- TAK server in Docker / Podman
+
+Questions: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/guide/getting-started.html
+Title: Getting Started: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 1
+
+# Getting Started
+C4 Raven's web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices, data packages, Data Sync feeds, video, users, groups, device profiles and federation with other servers. Nothing in this guide needs you to log in to the server itself.
+
+Open the dashboard at your organization's C4 Raven address (for example tak.example.com) and sign in with the username and password your administrator gave you. On a brand-new server the first account is Admin with the password password, and you must change that password as soon as you sign in (section 1.2).
+
+Figure 1. The sign-in page in dark theme, with the first administrator's username Admin typed in: Username and Password, Remember me, the Login button and the theme toggle at the top right.
+
+## 1.1 Signing in
+
+Enter your Username and Password and press Login (or just press Enter). Tick Remember me to stay signed in on that browser. Some servers also show a short human-verification check under the button; complete it before signing in.
+
+- Forgot your password? Contact your administrator. Admins can reset any password in a few seconds (see 10.2). If your server has email turned on, you will also see Forgot password? (sends a reset link) and Don't have an account? Register.
+
+Too many wrong passwords
+After 10 failed sign-ins within 15 minutes the account is locked for 15 minutes. Wait it out, or ask an administrator to issue you a temporary password.
+
+## 1.2 First sign-in: password and two-factor authentication
+
+Accounts created by an administrator always start with a one-time password. The first time you sign in you are taken straight to a page to choose your own password before you can do anything else. The same happens whenever an admin uses Force password reset or gives you a temporary password.
+
+A new server: when the installer finishes it prints Sign in with: Username: Admin, Password: password. Open the server's address, sign in with those, and you go straight to Change Password. Enter password under Password, choose a New Password of at least 9 characters, type it again under Retype Password and press Change Password. No other page opens until you do. Change it as soon as the install finishes: until then anyone who can reach the server could sign in with the default password.
+
+Figure 2. The Change Password page every new account sees at its first sign-in, including Admin on a new server: Password, New Password and Retype Password.
+
+If your server requires two-factor authentication (2FA) and you have not set it up yet, the sign-in page shows a QR code and a text key straight away. Scan the QR code with an authenticator app (or type the key in), then enter the 6-digit code the app shows and press Submit. From then on you enter a fresh 6-digit code after your password every time you sign in.
+
+Tip
+Any standard authenticator app works (Google Authenticator, Microsoft Authenticator, Authy, 1Password and similar). Set it up on a phone you keep with you; if you lose it, an administrator has to help you back in.
+
+You can review or change your 2FA method at any time with the 2FA button at the top right of every page. The Two-factor authentication page shows Current 2FA method enabled for this account and lets you choose Set up using email (only available if the server sends email), Set up using an authenticator app, or Disable two factor authentication where your server allows it.
+
+Figure 3. The Two-factor authentication page: the current method (NONE here) and the email, authenticator-app and disable options.
+
+## 1.3 Finding your way around
+
+- The side menu on the left has two parts. General (Dashboard, Map, EUDs, Data Packages, Video Streams, Video Recordings, Data Sync) is there for everyone. Admin appears only for administrators, and as Admin (read-only) for read-only admins (see 10.1).
+
+- The menu button (three lines) next to the C4 RAVEN logo hides or shows the side menu. On a phone the side menu opens from this button.
+
+- 2FA and Log Out are always at the top right.
+
+- Your username is shown at the bottom of the side menu, with Admin or Read-only admin under it if you have one of those roles.
+
+## 1.4 Light and dark theme
+
+The dashboard has a dark theme and a light theme. Use the Dark Mode switch at the bottom of the side menu, or the sun/moon button on the sign-in page. Your choice is remembered in that browser.
+
+Figure 4. The sign-in page in light theme.Dashboard →
+
+---
+
+URL: https://c4-raven.github.io/guide/dashboard.html
+Title: Dashboard: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 2
+
+# Dashboard
+Dashboard is the first page after signing in. Its title is Server Status, with the server's host name underneath. At the top right are the number of EUDs online and a green Live dot (a red Server not responding if the browser loses contact with the server).
+
+- Resource usage: four cards for CPU, Memory, Disk and Network, each with its value now and a chart of the last hour. Dashed lines mark High (75%) and Critical (90%); a card turns amber or red when its value crosses them, and CPU also shows its Peak for the hour. Memory shows used and total memory, Disk the free space, and Network the download and upload speed. Recording for says how long the server has been collecting this history. The server keeps the hour itself, so the charts are full as soon as you open the page, even after signing in again.
+
+- Message traffic: messages Received and Sent per minute with their totals, open Connections (SSL and TCP), Data in / out, the Parser queue (with parse errors) and Dropped messages (with failed device sign-ins), and a chart of the last hour. Under the chart are data package uploads and downloads, Active video streams and the database size. If part of the server stops reporting, the heading says Not reporting: and names it.
+
+- Server details: the server and UI versions, Running since (when the server started and how long it has been up), the operating system, kernel, architecture, host name, and when the machine last booted.
+
+Figure 5. The Dashboard (Server Status): EUDs online, the Live dot and the four Resource usage cards (CPU, Memory, Disk and Network), each with an hour of history.
+
+Figure 6. Further down the Dashboard: Message traffic with its hour-long chart, and Server details.← Getting Started · Live Map →
+
+---
+
+URL: https://c4-raven.github.io/guide/live-map.html
+Title: Live Map: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 3
+
+# Live Map
+Map shows the live picture: the last known position of each device, markers, CasEvac requests, camera views and range and bearing lines sent by TAK clients. It updates as new reports arrive.
+
+Figure 7. The live map with labelled devices, markers and a CasEvac request, and the zoom, full-screen, filter and layer controls.
+
+## 3.1 Layers and display options
+
+- Layer switcher: choose a base map (OSM, Google Streets, Google Hybrid, Google Terrain, ESRI World Imagery, ESRI World Topo, CARTO Positron or CARTO Dark Matter) and add overlays such as Weather, Google Roads or Google Street View coverage.
+
+- Map display: change Icon size, turn Show names on or off, and choose what to show: users (Online and Offline), markers by affiliation (Friendly, Hostile, Neutral, Unknown, Other), Casevac, Camera views and Range & bearing lines. Reset puts everything back.
+
+- The full-screen button fills the screen with the map.
+
+## 3.2 Details of an item
+
+Click any device or marker to open a side panel with its Details and Position. For a marker, Delete Marker removes it; the server only allows this for an administrator or the owner of the device that sent it.
+
+Note
+The web map shows every device and live map item on the server to anyone who is signed in. Groups (section 10.6) control what TAK devices exchange with each other, not what the web map shows.
+
+## 3.3 "Map turned off"
+
+Some sites do not allow browsers to fetch map tiles from public map servers. On those servers the administrator turns the web map off: the Map item disappears from the side menu, and opening the map address shows a Map turned off notice instead. In that state your browser does not contact any public map tile server. TAK devices are not affected; only the web map is switched off. An administrator turns it back on with the RAVEN_MAP_ENABLE setting in the server's config.yml.
+
+Figure 8. The "Map turned off" notice. The side menu has no Map entry.← Dashboard · EUDs (Connected Devices) →
+
+---
+
+URL: https://c4-raven.github.io/guide/euds.html
+Title: EUDs (Connected Devices): Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 4
+
+# EUDs (Connected Devices)
+EUDs (End User Devices) lists every TAK client that has connected to this server: Callsign, Status (Connected or Disconnected), Device, Platform, Version, Username, UID and Last Event Time. The table refreshes every few seconds.
+
+The status reflects the live connection, not just whether the device has ever checked in. A device that drops off without signing out (lost signal, app killed) shows as disconnected within about a minute.
+
+Devices that arrive from a partner server through federation are marked Federated from with the partner's name.
+
+Figure 9. The EUDs page: connected devices with device, platform, version, username and last event time.← Live Map · Connecting a TAK Device →
+
+---
+
+URL: https://c4-raven.github.io/guide/connecting-a-tak-device.html
+Title: Connecting a TAK Device: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 5
+
+# Connecting a TAK Device
+Devices (ATAK, WinTAK and iTAK) get onto the server with a certificate issued for your account. Your administrator starts this from the Users page (section 10.3) and gives you one of the following. Treat each of them like a password: anyone holding it can connect as you.
+
+### Enrollment QR code (ATAK and WinTAK)
+
+The quickest way. The administrator shows or sends you a QR code; scan it in ATAK or WinTAK. The app adds the server and enrolls automatically; no typing is needed. This works when the server has a proper domain name (such as tak.example.com).
+
+Figure 10. The Enroll window on the Connect by domain tab, with the enrollment QR code and the Regenerate button.
+
+### VPN / IP QR code (ATAK)
+
+For devices that reach the server by IP address, for example over a VPN, without a domain name.
+
+- Connect the phone to the VPN first.
+
+- Scan the QR code with ATAK 5.1 or later and confirm the import. If you are reading the link on the phone itself, tap Open in ATAK instead.
+
+- ATAK asks once for a username and password: enter your C4 Raven sign-in.
+
+- ATAK then registers and connects automatically.
+
+The link expires after 24 hours unless your administrator set a different expiry.
+
+Figure 11. Below the VPN / IP QR code: the server address and expiry, Open in ATAK, Download connection package (iTAK / WinTAK), the numbered steps and the credential warning.
+
+### Connection package (iTAK and WinTAK)
+
+For iTAK, the administrator downloads a connection package for you. In iTAK use Upload Server Package; in WinTAK, import it as a data package. The package points at the server's VPN/IP address, so the device must be on the VPN to use it.
+
+### Certificate package (.zip)
+
+A data package holding the server's trust certificate, your personal certificate and a manifest. Import it in ATAK or WinTAK. It contains your private key, so delete it from shared places (email, chat, downloads) once it is imported.
+
+After enrolling
+Any data packages, plugins and device profiles your administrator has set to install on enrollment arrive automatically. If a device is lost or replaced, tell your administrator so its certificate can be revoked (section 10.4).← EUDs (Connected Devices) · Data Packages and Data Sync →
+
+---
+
+URL: https://c4-raven.github.io/guide/data-packages-and-data-sync.html
+Title: Data Packages and Data Sync: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 6
+
+# Data Packages and Data Sync
+
+## 6.1 Data Packages
+
+Data Packages lists files shared with TAK clients: File Name, Visibility (Public, or Private to its sender and recipients), Groups, Size, Uploaded by, Upload Time, and two switches, Install on Enrollment and Install on Connection.
+
+- Upload Data Package shares a new file with TAK clients.
+
+- Each row has Download, a QR Code that ATAK can scan to import the package, and Delete. You can delete packages you uploaded; administrators can delete any.
+
+- Administrators can limit a package to particular groups and switch on automatic installation. Private packages and certificate (configuration) packages cannot be installed automatically.
+
+Figure 12. The Data Packages page with visibility, groups and the Install on Enrollment / Install on Connection switches.
+
+## 6.2 Data Sync (missions)
+
+Data Sync lists the shared feeds of files, map items and layers that ATAK devices subscribe to through ATAK's Data Sync tool. A feed can be created here with Create feed or from ATAK.
+
+- The table shows each feed's Name, Description, owner callsign, Tool, Default role, Access (Open, or password protected) and when it was created.
+
+- Create feed / Edit feed: set the Name, Description, the Groups whose members can see and subscribe to it, the Default role new subscribers get (Subscriber, Owner or Read Only), the Creator (the callsign of the device that owns the feed) and an optional Password devices must enter to subscribe.
+
+- QR Code: ATAK scans it to subscribe to the feed.
+
+- Invite a device: sends a feed invitation to a connected device by callsign.
+
+- Delete feed is for administrators only; subscribed devices stop syncing it.
+
+Figure 13. The Data Sync page listing shared feeds, with the Create feed button.
+
+Click a feed's name to open it in detail. The Overview tab shows a Details card (GUID, tool, owner, created, default role and groups) and a Subscribers card. The other tabs are Files, Map items, Layers, External data & data feeds and Change log (every change, newest first). From there you can Export KML or Download archive.
+
+Figure 14. A feed's detail page (Op Riverwatch) on the Overview tab: details, subscribers, Export KML and Download archive.← Connecting a TAK Device · Video →
+
+---
+
+URL: https://c4-raven.github.io/guide/video.html
+Title: Video: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 7
+
+# Video
+
+## 7.1 Publishing a stream
+
+There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a real C4 Raven username and password. As soon as it starts publishing, the stream appears on the Video Streams page (titled Streaming) with a thumbnail.
+
+- The first account to publish to a path owns that stream. After that only the owner or an administrator can publish to it, except that an idle stream can be taken over by the next publisher (useful with TAK ICU, where every phone uses the same path by default).
+
+- Add Video registers a stream yourself: give it a Path and, optionally, a Source URL (such as an RTSP camera) for the server to pull from, then press Add Video Stream.
+
+Figure 15. The Add Video dialog with the Path and Source fields.
+
+## 7.2 Watching: Low Latency or Reliable
+
+Press the play button on a stream's card to open the player at the top of the page. A toggle chooses how it plays:
+
+- Low Latency (default): close to real time, best when the delay matters. It needs a direct video connection, which some restrictive networks block.
+
+- Reliable: a few seconds or more behind live, but works on almost any network because it travels over the same connection as the dashboard. If Low Latency won't play, switch to Reliable.
+
+Each stream card shows a Live or Offline badge, the owner and source, and these controls: the Record switch (turns recording on or off), the link button (Copy Link for the RTSP Link, WebRTC Link or HLS Link) and Delete (owner or administrator).
+
+Figure 16. The Streaming page: stream cards with Live / Offline badges, play button, Record switch, link and delete buttons.
+
+## 7.3 Video Recordings
+
+When Record is on, the server records the stream. Video Recordings lists every recording with Recording, Status (In Progress or Complete), Start Time, End Time, Duration, File Size, Resolution, Video and Audio, with Watch, Download and Delete. Until a stream has been recorded, the page says No recordings yet.
+
+Figure 17. The Video Recordings page.
+
+## 7.4 If a stream won't play
+
+- Try the other playback mode first. The two depend on different things working on your network, so one often works when the other doesn't.
+
+- If the encoder can't connect, check it is using an active C4 Raven account and the exact address and port for its protocol, which your administrator can give you.
+
+- TAK clients (ATAK, WinTAK) watch streams over RTSP and need no password on the device. If the browser works but a TAK client doesn't, or the other way round, tell your administrator which one, because the fix is different.
+
+- If nobody outside your local network can ever play video, that is usually a firewall or router setting on the server side; pass it on to your administrator.
+← Data Packages and Data Sync · Alerts and CasEvac →
+
+---
+
+URL: https://c4-raven.github.io/guide/alerts-and-casevac.html
+Title: Alerts and CasEvac: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 8
+
+# Alerts and CasEvac
+When a TAK user raises an alert (for example an emergency or 911 alert), every open dashboard plays a sound and shows a red pop-up naming the alert type and the callsign. When the alert is cancelled, a green pop-up follows. CasEvac requests appear on the live map (turn Casevac on in Map display).
+
+There is also a CasEvac list, not shown in the side menu, at the dashboard address followed by /casevac. It lists every CasEvac request with its sender and 9-line details, and old ones can be deleted there. The table is wide, so scroll sideways to see every column.
+
+Figure 18. The CasEvac list (opened at /casevac) with one request from ALPHA-1.← Video · Security and Privacy →
+
+---
+
+URL: https://c4-raven.github.io/guide/security-and-privacy.html
+Title: Security and Privacy: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 9
+
+# Security and Privacy
+C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains what to expect and what to do if something looks wrong.
+
+## 9.1 Your sign-in
+
+- Use a strong password of your own and keep 2FA set up (section 1.2).
+
+- Lost your authenticator app or phone? Contact your administrator. They can issue a temporary password from the Users page and get you set up again.
+
+- An administrator can switch off Website Access for an account. That account can no longer use the dashboard, but its TAK devices keep working.
+
+## 9.2 Who can see your position and messages
+
+What your device sends (position, chat, markers, files) reaches other TAK devices only through groups (section 10.6): named groups an administrator adds you to, or a direct link drawn in the Who Can See Whom diagram. New accounts start in a default group (__ANON__) shared with other accounts in it. If you can't see someone you expect to, or someone can see you unexpectedly, ask your administrator to check group membership.
+
+Anyone signed in to the web dashboard can see every device on the web map and the EUDs page (sections 3 and 4).
+
+## 9.3 Encrypted connections
+
+The web dashboard, device streaming connections and enrollment are encrypted with TLS. Some radio gateways and video protocols use plain connections by design; your administrator decides which ones are open on your server.
+
+## 9.4 Certificates and lost devices
+
+Each enrolled device holds a certificate issued for your account. Treat enrollment QR codes and certificate packages like a password. If a device is lost, stolen or handed on, tell your administrator straight away: they revoke its certificate, which disconnects the device and stops it enrolling again (section 10.4).
+
+## 9.5 Data shared with partner organizations
+
+If your server federates with another TAK deployment (section 10.12) and an administrator has routed your account to that partner, your positions, chat and other data are shared with that partner's server, and you receive what it sends. Once your data reaches a partner it is subject to their retention and visibility rules. Ask your administrator which partners your account shares with if you are unsure.
+
+## 9.6 If something looks wrong
+
+A device you don't recognize on the EUDs page, a stream you can't identify, or any sign of access you didn't expect: report it to your administrator straight away rather than waiting to see if it goes away.← Alerts and CasEvac · Administration →
+
+---
+
+URL: https://c4-raven.github.io/guide/administration.html
+Title: Administration: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 10
+
+# Administration
+The pages in this part appear under Admin in the side menu. Full administrators see all of them and can change everything. Read-only admins see only the pages switched on for them, and every button that would change something is greyed out.
+
+## 10.1 Roles and read-only admins
+
+Every account has one of three roles, set in the Role column of the Users page:
+
+- User: the General pages only.
+
+- Administrator: every admin page, with full control.
+
+- Read-only admin: can open the admin pages switched on for them, but can never change anything and never sees IP addresses. Buttons stay visible but greyed out, with the tip "Read-only access: only a full administrator can change this", and pages show a notice saying so.
+
+A read-only admin sees Admin (read-only) in the side menu, with only the pages switched on for them. Last IP shows "hidden".
+
+Figure 19. The Users page seen by a read-only admin: the read-only notice, greyed-out role pickers and switches, disabled Add User and Manage Filters, and hidden IP addresses.
+
+When you set an account to Read-only admin, an eye button appears next to its role. It opens Admin pages for that user, with one switch per page (Users, Groups, Network, Server Requests, Plugins, Device Profiles, Link TAK.gov Account, Federation Hub, Supporting Documents) and All on / All off. Press Save; the change reaches an open session without signing in again. Opening a page that is switched off shows "You don't have access to this page" with Back to the dashboard.
+
+Figure 20. Admin pages for a read-only admin: one switch per admin page, with All on, All off and Save.
+
+Some things stay with full administrators even when the page is switched on: the Security Audit tab, the Advanced Federation Hub tools and the TAK.gov plugin list. A read-only admin can open a user's Certificates list but cannot revoke anything.
+
+## 10.2 Users
+
+Users lists every account; scroll down to load more. A green dot before a username means the user is online now, with a TAK device connected. A federated account is online while its partner server keeps relaying it (heard in the last 10 minutes).
+
+Figure 21. The Users page: user filter, Manage Filters, Show federated accounts, the green online dots, and the Role, Active and Website Access columns.
+
+Toolbar:
+
+- Add User: enter a Username, Password, Confirm Password and Role. The user must choose a new password at first sign-in.
+
+- Remote Clear plugin: downloads the C4 Raven Remote Clear plugin for ATAK, needed for Remote clear content (10.5).
+
+- Filters: pick a filter to narrow the list. Manage Filters creates and deletes filters, and the Filters column tags users with them. Filters only organize this list; they don't affect what devices see.
+
+- Show federated accounts: shows the accounts created for users arriving from partner servers (hidden by default). Each one has a Federated from badge naming the partner server it comes from, for example FEDERATED FROM COUNTY TAK.
+
+Figure 22. Federated accounts shown: each has a Federated from badge with its partner server, and a green dot while that server keeps relaying it.
+
+Figure 23. The Add User dialog with username, password, confirmation and role.
+
+Important: a new user must change their password in the web UI
+
+Every account you add starts with the password you typed, and the server flags it to be changed. The user must sign in to this server's web UI (https://<server address>) with that password and set their own on the Change Password page before they can use the website, TAKX or CloudTAK. Until they do, the server refuses the rest of the website and TAKX and CloudTAK sign-in with a “You must change your password” message (HTTP 403). ATAK, iTAK and WinTAK enroll and work straight away with the password you gave them; a device that saved it may need the new one once the user changes it.
+
+Columns: Username, Filters, Callsign, Role, Active (switching it off stops the account signing in and disconnects its devices; its certificates stay valid, so switching it back on restores access), Website Access (dashboard only; TAK devices are unaffected), Last IP and Actions.
+
+The Manage groups button in each row opens the user's group memberships. Pick groups in Tx (send) or Rx (receive) and press Add; each membership shows its direction and has a Remove button.
+
+Figure 24. Manage Groups for a user: Tx and Rx group pickers and the user's memberships, including a "Link:" group from the Who Can See Whom diagram.
+
+The ⋮ actions menu in each row has:
+
+- Force password reset: the user must set a new password next time they sign in. Until they do, the website, TAKX and CloudTAK are refused for them; ATAK, iTAK and WinTAK keep working.
+
+- Issue temporary password: shows a one-time password to hand over directly; the user sets their own straight after signing in. It replaces their current password, so a device that saved the old one may need the new one.
+
+- Enroll device: issues a certificate by QR code or package (10.3).
+
+- Certificates: lists the user's certificates and revokes them (10.4).
+
+- Send file: pushes a file to every TAK device the user is signed in on.
+
+- Delete user: removes the account after confirmation (you can't delete yourself).
+
+- Remote clear content: wipes ATAK content on the user's devices (10.5).
+
+Figure 25. A user's ⋮ actions menu: Force password reset, Issue temporary password, Enroll device, Certificates, Send file, Delete user and Remote clear content.
+
+## 10.3 Enrolling users and devices
+
+- Create the account with Add User (or use an existing one). Ask the user to sign in to the web UI and set their own password (see the note in 10.2); their device can enroll before or after, but one that saved the old password may need the new one.
+
+- Add it to the right groups with Manage groups, or rely on the default group and any auto-join groups.
+
+- Open the user's ⋮ actions menu and choose Enroll device.
+
+- Optionally set Certificate valid for (days). Leave it empty for the server default; the value is remembered for that user.
+
+- Choose the method:
+
+- Auto-enroll (QR code) → Connect by domain: press Generate and let the user scan the QR code in ATAK or WinTAK (Figure 10). It adds the server and enrolls automatically. Regenerate replaces the previous code.
+
+- Auto-enroll (QR code) → Connect over VPN / IP: for devices without a domain name. Pick the Server address the phone will use (the list offers the server's VPN and LAN addresses; you can type a NAT or port-forward address), optionally an Expiration Date (24 hours by default), then Generate. You can copy the link or use Open in ATAK on the phone itself, and Download connection package (iTAK / WinTAK) for those apps (Figure 11). The user enters their C4 Raven username and password once in ATAK.
+
+- Certificate package (.zip) → Generate & download: a data package with the truststore, the user's certificate and a manifest, to import in ATAK or WinTAK.
+
+Figure 26. The Certificate package (.zip) option: certificate lifetime, what the zip holds, and Generate & download.
+
+Getting it to the user safely
+Every QR code and package acts as a credential. Show the QR code in person where you can. Otherwise send it over a channel you trust, don't post it in group chats, and regenerate it if it may have leaked. If you only want to push an ordinary file to an enrolled device, use Send file.
+
+To make every new device receive the same files and settings, mark data packages or plugins Install on Enrollment and set up Device Profiles (10.10).
+
+## 10.4 Revoking certificates
+
+Open the user's ⋮ actions menu → Certificates. The window lists every certificate issued to the user: Device, Serial, Expires and Status (Valid, Expired or Revoked).
+
+Figure 27. Certificates for a user: one valid device certificate with its Revoke button, plus Revoke by serial number and Revoke all certificates.
+
+- Revoke on a row revokes one certificate. Revoke all certificates revokes every one. Revoke by serial number handles a certificate not in the list, for example one read off the device.
+
+- When you revoke, choose a Reason (Device lost or stolen, Device replaced, User left the unit, No longer needed, Other) and add an optional Note for the security audit log.
+
+- Tick Also reset the user's password if credentials saved on the device may be compromised. The password is replaced with a random one, so the user needs a temporary password from you to sign in again.
+
+Figure 28. The Revoke certificate? confirmation: reason, optional note for the audit log, and Also reset the user's password.
+
+What happens:
+
+- The device using the certificate is disconnected straight away, and the certificate is rejected from then on. The serial is added to the server's certificate revocation list (CRL).
+
+- The device is blocked from enrolling for a new certificate, so a lost phone can't simply re-enroll with saved credentials. Once it is back in trusted hands, use Allow to enroll again.
+
+- The account stays active, so the user can enroll a replacement device straight away.
+
+- Revoking cannot be undone. To cut off the person rather than a device, switch off Active on the Users page.
+
+## 10.5 Remote clear content
+
+Remote clear content wipes ATAK content on a user's devices: for a lost device, or at the end of an operation. It only works on ATAK for Android with the C4 Raven Remote Clear plugin installed (download it with the Remote Clear plugin button).
+
+- Tick Also clear downloaded maps & imagery to remove those too.
+
+- Queue: deliver on each device's next connection stores the command for offline devices. Without it, only devices online now are wiped.
+
+- Confirm with I understand this is irreversible and wipes the device., type the device callsign, and press Wipe device.
+
+## 10.6 Groups
+
+Groups decide who sends to and receives from whom. There is no separate contacts list: what one TAK device receives from another is controlled here.
+
+The page shows tiles for Groups, Members, Auto-join and Locked, and a table with each group's Name, Members, Policies and Created date, with Manage members, Edit and Delete in the Actions column.
+
+Figure 29. The Groups page: Groups, Members, Auto-join and Locked tiles and the groups table.
+
+- Add Group / Edit: set the Name and Description, and the policies:
+
+- Default access for new members: Send & receive, Send only or Receive only.
+
+- Auto-join new users: new accounts join the group automatically, with the default access. When editing a group, Add all current users now adds everyone who already has an account.
+
+- Default membership duration: new memberships expire after this many days (empty = no expiry).
+
+- Locked: a locked group can't be deleted and its members can't be changed until it is unlocked. Auto-join and expiry still apply.
+
+- Manage members opens two tabs. Members adds or removes people, sets each one's access, and sets or removes a membership expiry. Who Can See Whom is a diagram of the members (see below).
+
+- Delete: everyone in the group loses access to it straight away. The default group __ANON__ can't be deleted, and a locked group must be unlocked first.
+
+Figure 30. The Add Group dialog: details and policies (default access, auto-join, membership duration and Locked).
+
+On the Members tab, search for a person under Add member, choose their Access and an optional Expires date, and add them. Each member is listed with their access and expiry and a delete button.
+
+Figure 31. The Members tab for __ANON__: Add member with Access and Expires, and the member list.
+
+### Who Can See Whom
+
+The map shows how the group's members share data. Each member is a card with a person icon and a coloured dot with the number of links (blue: has a two-way link, orange: one-way only). A two-way link is a blue curve with an arrow at both ends: both users send position, chat and other permitted TAK data to each other. A one-way link is a dashed orange curve with the arrow at the user who receives.
+
+- Connect two users: choose Two-Way or One-Way, click one user, then click the other. While you are drawing, the map says "Now click another user to connect"; click the first user again, click the × beside the message, or press Escape to stop.
+
+- Remove a link: click it on the map, or use the delete button next to it in the Links list.
+
+- Rearrange: drag a card. Use the zoom buttons and Fit to view at the bottom right; the legend is at the bottom left.
+
+- Point at a user to pick out their links; the others fade.
+
+- Show group-inherited (with the number of such connections) adds thin grey lines for connections that come from a shared group. These can't be removed here: change the group's members instead.
+
+Under the map, Links lists every link with what it means in plain words (for example "delta4 receives charlie3's permitted TAK data… but charlie3 does not receive delta4's") and a Two-way or One-way badge.
+
+Each link you draw creates a small group that appears on the users' devices as "Link: alice and bob". These link groups don't appear in the Groups table.
+
+Figure 32. The Who Can See Whom tab for Brisbane Ops: user cards with their link counts, three two-way links (blue), the legend, the zoom and fit buttons, and the Links list below.
+
+Figure 33. The same tab with Show 12 group-inherited switched on: thin grey lines are connections that come from sharing Brisbane Ops.
+
+The default group
+Every new account is placed in __ANON__, so new users can see each other without an admin linking them first. Group names are visible on users' devices, so choose names that make sense in the field.
+
+## 10.7 Network
+
+Network shows every device that has reached this server in the last 24 hours, grouped by the radio network it comes from, and how recently each one was heard. It refreshes every 10 seconds. (The old address, the dashboard address followed by /radio-network, opens the same page.)
+
+The tiles at the top count Devices online (split into radios, gateways, relayed devices and phones), Stale (last heard 1–10 minutes ago), Lost (not heard for over 10 minutes) and Networks.
+
+Figure 34. The top of the Network page: the health tiles and the Networks table with two radio networks, MPU5 Alpha and Silvus Bravo.
+
+### Radio networks
+
+A radio network is an address range your IP radios hand out (MPU5, Silvus, TrellisWare, Harris and so on). Any device that connects from inside a range is grouped under that network, even a phone using a certificate. Add radio network takes a Name, an address range (such as 10.20.0.0/16, or a single address) and an optional radio type. The table shows each network's range, radio type and how many of its devices are live, stale and lost, with buttons to show only its devices, ping them all, edit it and delete it. Changes apply straight away; nobody is disconnected.
+
+- When ranges overlap, the narrower one wins. Relayed devices follow their gateway's network. Devices on the plain radio port (8088) that are outside every range show as Radio port, no matching network; everything else is grouped under Internet & cellular.
+
+### Devices: map and table
+
+Devices shows the devices as a Map or a Table. Search by callsign, user, network or IP address, and filter by health, kind (radio, gateway, relayed or phone) and network.
+
+On the map, This Raven is in the middle, with a box for each radio network and one for Internet & cellular. Each device is a card with its callsign, when it was last heard and its platform. A gateway, such as a radio gateway carrying DMR radios, is joined to the devices it relays, each with when it was last heard. Lines are drawn only where there is a hop: server to network, gateway to relayed device. A solid green line means live, a dashed amber line stale and a dotted red line lost, and the pill on each line counts the devices in each state. Badges mark a device that keeps reconnecting (Flapping) or a battery under 20%.
+
+Large networks stay readable: a big network collapses to counts, a box shows at most 24 cards with a searchable +N more for the rest, and cards turn into dots when you zoom out. Drag to pan, use Ctrl or ⌘ + scroll to zoom, and use the zoom and fit buttons at the bottom right.
+
+The Table lists the same devices with Callsign (platform and user), Kind, Network, IP address, Last heard, Battery, message rate, how long each has been connected and its reconnects in the last hour. Click a column heading to sort.
+
+Figure 35. The Network page's device table: a gateway (ECHO-5) with three relayed DMR radios, radios on two networks, and phones on Internet & cellular.
+
+### Device details, ping and disconnect
+
+Click a device to open its details: how it connects (certificate on TLS port 8089, or the plain radio port), its network, IP address, when it was last heard, how long it has been connected, reconnects in the last hour and message rate, then its platform, user, battery and position. Routed to partners shows the partner servers its user shares with (see Users routing in section 10.12). A gateway also lists its Relayed devices and when each was last heard.
+
+Under Reachability check, choose TAK ping (the server pings the device over its own TAK connection, or its gateway's, and times the reply; it works over any link) or ICMP ping (three ordinary pings to the device's last address), then press Ping. Ping all in a network checks every device in it, one at a time. Copy IP copies the address. Disconnect closes the device's connection; for a gateway, its relayed devices drop off with it. Most devices reconnect on their own.
+
+- Every ping uses airtime, so on narrow radio links keep checks occasional. Each device can be pinged once every 15 seconds, and every ping and disconnect is recorded in the audit log.
+
+Figure 36. The details of gateway ECHO-5: its connection, the partner it is routed to, its three relayed DMR radios, and the TAK ping / ICMP ping, Ping all, Copy IP and Disconnect actions.
+
+### Federation on the map
+
+Switch on Federation to add the partner servers from Federation Hub to the map. Each partner is a connection from This Raven, with its status (Connected or Waiting to connect) and the users heard from it in the last 24 hours.
+
+Figure 37. The Network map with Federation on: two radio networks (one with a gateway relaying three DMR radios), Internet & cellular devices, and the partner servers Raven North, County TAK and State TAK with their users.
+
+A read-only admin with the Network page switched on can look but not change anything: networks can't be edited, devices can't be pinged or disconnected, and IP addresses and ranges show as Hidden.
+
+## 10.8 Server Requests
+
+Server Requests has five tabs: Scheduled Jobs, Security Audit, Admin Actions, Error Log and Data Retention.
+
+Scheduled Jobs lists the background tasks the server runs on a timer, each with its schedule, a description and its next run. Run now runs a job once straight away, the schedule button chooses when it runs (once, every N minutes, hourly, daily or weekly), and the on/off switch pauses or resumes it.
+
+Figure 38. The Scheduled Jobs tab: each job with its schedule, next run, Run now, schedule button and on/off switch.
+
+Security Audit (full administrators only) starts with a period picker, Refresh, Events .csv and Download .txt, and summary tiles for web logins, failed logins, enrollments by type, active users, revoked certificates and findings.
+
+Figure 39. The Security Audit tab: period picker, download buttons and summary tiles.
+
+Below the tiles are Findings (things worth a look, worst first), a Users table (last web login, logins, 2FA status, devices and certificates) and Events (logins, enrollments and certificate changes), which you can filter by period, category and search.
+
+Figure 40. Security Audit findings ranked HIGH, MEDIUM, LOW and INFO, followed by the Users table.
+
+Admin Actions records every change made through the web or the API, showing who did it, from where, and whether it worked. Passwords, tokens and keys are never recorded. Filter by period, dates, actor, action, outcome or text, and download as .csv or .txt.
+
+Figure 41. The Admin Actions tab: filters and the list of recorded actions with who, from where and the result.
+
+Error Log shows server warnings and errors. Choose Errors or Warnings+, pick a source, search, and turn on Live to keep it updating (checked every 5 seconds). Each entry can Show traceback; Download .txt saves the log.
+
+Figure 42. The Error Log tab with the Errors filter, Warnings+, source picker, search, Live switch and two error entries.
+
+Data Retention sets how long the server keeps each kind of data: Forever, or Keep for a number of days. The tab shows when the next purge runs. Save changes, or Purge now to delete older data straight away. Purges are permanent, including files on disk.
+
+Figure 43. The Data Retention tab: time to the next purge, Purge now, Save changes, and the retention cards.
+
+## 10.9 Plugins
+
+Plugins lists the ATAK plugin and app APKs this server offers to devices through its plugin update repository: Name, Version (with revision code), ATAK Version and Platform (with OS requirement), with Install on Enrollment and Install on Connection switches. Refresh reloads the list.
+
+- Upload Plugin: choose the Plugin Type, the Plugin File (.apk), a Description, an Icon and the ATAK Version it was built for, so only compatible devices see it.
+
+- Delete plugin: devices are no longer offered it; copies already installed stay on the device.
+
+Figure 44. The Plugins page with one plugin, its install switches, and the Refresh and Upload Plugin buttons.
+
+## 10.10 Device Profiles
+
+A profile is a named set of ATAK settings (team colour, map units, server options and so on) plus any files to go with them, which the server pushes to devices so nobody has to set up each phone by hand.
+
+- New profile opens a five-step wizard: Basics (name, description and the Enabled switch), Settings (search the known list with Add settings, add a custom setting, or Import from ATAK file), Files (map sources, imagery, .pref files and so on), Who (everyone on this server, or particular groups, users or devices) and When (When a device is enrolled, Every time ATAK connects, or Only when a tool asks for it). Create profile saves it.
+
+- You can also start from a template under Or start from a template (Team defaults, Map defaults or Location reporting) with Use this template.
+
+- Each profile card has an Enabled switch (pause without deleting), Edit, View, Duplicate, Export as .pref file and Delete.
+
+- When profiles disagree, the most specific one wins: device beats user, user beats group, group beats everyone.
+
+- Preview what a device gets: pick a user or device to see exactly which settings, files, data packages and plugins it would receive, and from which profile.
+
+- Also sent to devices lists the data packages and plugins marked to install on enrollment or connection, with Manage links to their pages.
+
+Figure 45. Device Profiles templates (Team defaults, Map defaults, Location reporting) and the Also sent to devices section.
+
+Settings sent on every connection overwrite whatever the user changed on their device each time you save the profile, so use Every time ATAK connects only for things that must stay the same.
+
+Figure 46. The New profile wizard on step 1, Basics, for a profile named Field team defaults.
+
+## 10.11 Link TAK.gov Account
+
+Links the server to a TAK.gov account so you can fetch official plugins without downloading them by hand. Sign in to TAK.gov in another browser tab before you start.
+
+- Get a one-time code: press Get a code.
+
+- Approve this server on TAK.gov: open the TAK.gov device page (the link is shown on the page) and type in the code. It stays valid for 3 minutes.
+
+- Finish linking: once TAK.gov has accepted the code, come back and press Finish linking. If TAK.gov hasn't accepted it yet, the page says "Account not linked yet"; enter the code there and press Finish linking again.
+
+Figure 47. The Link TAK.gov Account page before linking: Connect this server to TAK.gov, and step 1, Get a one-time code.
+
+Once linked, choose a product and an ATAK version to see the plugins TAK.gov offers for them. The product list shows only what the linked account can use: the CIV products (ATAK-CIV, WinTAK-CIV and TAKX-CIV) always, and products tied to a Foreign Military Sales (FMS) case, such as ATAK-AUS or ATAK-MNWG, only when the account really has access to them. All Plugins lists the plugins of every product in one table, each plugin once. Download Plugin adds a plugin to the server's Plugins page. Unlink Account disconnects the TAK.gov account; plugins already downloaded stay on the server.
+
+Figure 48. The Link TAK.gov Account page once linked: the product and ATAK version pickers, the plugin table with Download Plugin, and Unlink Account.
+
+## 10.12 Federation Hub
+
+Federation shares devices, chat and map data with other TAK servers: another C4 Raven, or a TAK Server that runs its own TAK Federation Hub. Raven does not link to a TAK Server without a Federation Hub. The Federation Hub page manages this with your normal admin sign-in; no special browser certificate is needed. The top of the page explains the three ideas: 1. Trust, 2. Connect and 3. Share.
+
+### Servers without a hub
+
+New C4 Raven installations don't have a Federation Hub and don't contact one. On such a server this page shows The Federation Hub is down with the message "Federation Hub is not set up on this server", and Connect a server is disabled. Nothing is wrong: federation simply isn't installed. The page keeps retrying every 10 seconds, so it fills in by itself once your administrator installs a hub.
+
+Figure 49. The Federation Hub page on a server with no hub set up.
+
+### Status and partners
+
+The status strip at the top shows the Hub (and its Active policy), This hub's certificate (its name, with a download button for Download our CA), the address Partners connect to, and This Raven's bridge (the link that carries this server's own traffic through the hub). Problems appear as coloured warnings; some have a Repair button.
+
+Each partner has a card. Its icon shows the partner type, Raven or TAK Server (point at the icon to see the name). The card shows its status (Connected, Waiting, Turned off or Needs attention), who dials whom (They dial us, or We dial with the address), what is shared each way (We send, We accept) and messages Sent and Received. The switch pauses or resumes the partner. The card buttons are Check connection (a list of checks with Run again), Edit, and the More actions menu with Reconnect, Instructions for the other admin and Remove. If both servers dial each other, the card shows a red warning and a Stop connecting to them button. A card labelled TAK Server (direct link) is an older partner made when Raven could link straight to a TAK Server without a hub; it keeps working, but new direct links can't be made.
+
+Figure 50. A server with a hub: hub reachable, bridge connected, the Partners and Users routing tabs, and three partner cards: Raven North and County TAK connected, State TAK waiting.
+
+### The Connection map
+
+Below the partner cards, the Connection map draws the policy the hub is enforcing right now (Hide map / Show map folds it away). It is a picture only; to change the policy by hand, use the policy editor under Advanced.
+
+- This Raven sits in the middle, highlighted and labelled This Raven. Each partner is a card around it with an icon for its type and a status dot: green Connected, amber Waiting, red Down. The line under the name says Raven or TAK Server.
+
+- Curved arrows show which way data is allowed to flow. A solid green arrow means data flows and both ends are connected right now; a dashed arrow means it is allowed, but the servers are not connected now. An arrow with a Filtered pill only lets some groups through.
+
+- The legend is at the bottom left; zoom in, zoom out and Fit to view are at the bottom right.
+
+- Point at a server to pick out its links; the others fade.
+
+- Links under the map lists each link with what it carries, for example All groups · both ways, or → All groups and ← Allowed only when the two directions differ.
+
+No certificate fingerprints appear on the map: servers are shown by name.
+
+Figure 51. The Connection map: This Raven in the middle, a Raven and two TAK Server partners with status dots, green arrows where data flows, a dashed Filtered arrow to a partner that is waiting, the legend, the zoom and fit buttons, and the Links list.
+
+### Users routing
+
+Users routing decides who shares with each partner server, and it is the only way to share. Users routing is the tab next to Partners. Only the users you add to a partner send their positions, chat and other data to it, and only they receive what it sends. A partner with no routed users shares nothing either way. Routes are per user, so every TAK device a routed user signs in on shares; devices that aren't linked to a user, such as radios on the plain radio port, are never shared.
+
+After upgrading from 2.5.26 or earlier: federation stops until you route users. The old Fed group no longer federates, so open Users routing and add the users who should share with each partner.
+
+- Local users on the left lists every account, with a badge for each partner it is routed to. Search, or show All users, the users in a Filter, Routed or Not routed users.
+
+- Tick users (or Select all), then press Add selected on a partner's card. To add the same users to several partners at once, use Add to servers… in the selection bar.
+
+- Each partner card shows the partner's type, Sharing with the number of routed users (or Nothing shared), its connection status and the routed users. The × next to a user stops them sharing with that partner; the ⋯ menu removes everyone.
+
+- The first user added to a partner asks you to confirm Start sharing, and removing the last one asks you to confirm Stop sharing. The line above the lists says how many partners are sharing and how many users are routed.
+
+Figure 52. The Users routing tab: local users with a badge for each partner they are routed to, and a card per partner: County TAK sharing four users, Raven North three, and State TAK with nothing shared.
+
+### Connecting a new partner
+
+Press Connect a server. The wizard has five steps, and you and the other admin each do your part.
+
+- Server type: choose Raven (recommended; another C4 Raven server with its own Federation Hub) or TAK Server (a TAK Server with its own TAK Federation Hub; Raven links to their hub, which passes data on to their TAK Server). Each card says What the other admin will do.
+
+- Swap certificates: under Give them our certificate, press Download instructions for the other admin and send the zip to the other admin (it holds the steps and our CA file). Then under Their CA certificate upload the CA file they send you; Raven shows its Subject and when it expires. Set a Partner name.
+
+- Who connects: agree with the other admin which ONE side dials, then choose We connect to them (enter Their address, exactly as in their certificate and without http://, and Port, usually 9102, and use Test reachability) or They connect to us. If both sides dial, the hub keeps dropping the duplicate connection.
+
+- What to share: what we send them is chosen per user on the Users routing tab, and nothing is shared with a new partner until you route users to it. Here you only choose What we accept from them: keep Everything (recommended) unless you must limit it to certain groups. Let servers under their certificate authority talk to each other is only for several servers that share one CA.
+
+- Review & connect: shows exactly what will change on the hub. Connect saves and activates it, then runs checks until the link is up. Download instructions for the other admin gives them steps that match your choices. Then open Users routing and add the users who should share with the new partner.
+
+Figure 53. The Connect a server wizard on step 1, Server type, with Raven selected.
+
+Figure 54. Step 1 with TAK Server selected. There is no follow-up question: the TAK Server must run TAK Federation Hub.
+
+### Connecting to a TAK Server
+
+A TAK Server partner federates through its own TAK Federation Hub. Your hub links to their hub (port 9102 by default), and their hub passes the data on to their TAK Server. Nothing changes on their TAK Server itself: it stays connected to their own Federation Hub as it is now.
+
+Before you start: Federation Hub must be installed on your server and show as Reachable, and you and their admin must agree which ONE side dials. After connecting, route the users who should share with them on Users routing.
+
+What you do in Raven:
+
+- Federation Hub → Connect a server.
+
+- Server type: choose TAK Server. Click Next.
+
+- Swap certificates: click Download instructions for the other admin and send the zip to their admin. It saves federation-instructions.zip, which holds their steps with your address (federation-instructions.txt) and our CA file (federation-hub-ca.pem).
+
+- Under Their CA certificate, upload the CA file they send you: the CA that issued their Federation Hub's certificate (a .pem file). Upload the CA, not a server certificate: Raven warns "This is not a certificate authority" if you pick the wrong one. Type a Partner name, for example "County TAK". Click Next.
+
+- Who connects: choose what you agreed. They connect to us: give their admin your address exactly as shown. We connect to them: type their hub's address in Their address and leave Port at 9102 (their hub's federation v2 port). Click Test reachability; both lines should be green.
+
+- What to share: leave What we accept from them on Everything. Click Next.
+
+- Review & connect: click Download instructions for the other admin again and send this zip: its steps now match who connects. Click Connect. Raven then waits for the other side; that is normal, click Done. Then add the users who should share with them on Users routing.
+
+Figure 55. Step 2, Swap certificates, for a TAK Server partner: the address they connect to, the download buttons, the other admin's steps and their uploaded CA with its subject and expiry.
+
+Figure 56. Step 3, Who connects: We connect to them, the reminder for the other admin, their hub's address and port 9102, and Test reachability.
+
+Figure 57. Step 4, What to share: what we send them is chosen per user on Users routing; here you only set what the hub accepts from them.
+
+Figure 58. Step 5, Review & connect for a TAK Server partner: the list of changes on this hub, the instructions download and Connect.
+
+What their admin does, in their Federation Hub admin console (the instructions file lists these for them):
+
+- Open the Federation Hub admin console.
+
+- Add your CA file as a trusted CA.
+
+- Send you their hub's CA file.
+
+- The connection, matching what you chose: if they connect, add an outgoing connection to your address exactly as shown under Partners connect to, protocol v2, TLS on. If you connect, add nothing and keep port 9102 open to you.
+
+- In their hub's policy, link your CA and their TAK Server both ways, sharing all groups.
+
+- Save AND activate the policy.
+
+Figure 59. A policy in TAK Federation Hub's own console (their side, not Raven): CA groups with rules both ways.
+
+Important: nothing flows until the policy is saved AND activated
+Saving the hub policy without activating it changes nothing. The link can show Connected on both sides while no data arrives.
+Their admin does not upload your CA or add a connection on the TAK Server itself.
+
+Check it works: the partner's card should show Connected (Waiting means the other side hasn't finished, or nobody is dialling). Run Check connection and follow any red line. Then drop a marker on an ATAK device whose user is routed to that partner and ask the other admin whether it arrives; have them send one back. If the link comes up and drops again and again, both sides are connecting: keep one (Stop connecting to them on the card, or they remove their outgoing connection). If Test reachability fails, use port 9102 and their exact address and ask them to open the port. If you chose the wrong server type, use More actions → Remove on the card and connect again.
+
+### Advanced (full administrators)
+
+Show under Advanced opens every Federation Hub tool:
+
+- Connections: live connections, with Disconnect.
+
+- Metrics: broker totals and traffic per connection.
+
+- Certificates: trusted CAs, with Add CA, nickname, Download our CA and Remove CA.
+
+- Policy editor: the hub's stored policies (exactly one is active), with tables of nodes and rules and a Connection map in the same style as the one above. On this map you can drag nodes to arrange them (the layout saves straight away; Arrange around this server tidies them), click two nodes to draw a rule from the first to the second (Escape or the × cancels), and click a line to edit its rules. Federation Rules under the map lists every rule with a delete button. Edits are a draft until you press Save & apply. New policy starts one.
+
+- Tokens: Generate a token for a server that can't use certificates, or Revoke one.
+
+- Plugins: registered Federation Hub plugins and their routing (read-only).
+
+- Broker: broker settings (read-only), Restart broker and Restart bridge. The bridge restart pauses federated traffic for about 10 seconds, and works even when the bridge has stopped.
+
+- Admin access: Open native console opens the hub's own console, and Get admin certificate issues the certificate it needs. You confirm with a 6-digit authenticator-app code first, then download a .p12 certificate and see its import password. The certificate carries full admin rights over the hub, so use it only when the native console is really needed and don't share the file.
+
+Figure 60. The Advanced section on the Policy editor tab: the tab row (Connections, Metrics, Certificates, Policy editor, Tokens, Plugins, Broker, Admin access) and the stored policies.
+
+Figure 61. The policy editor's Connection map: drag nodes, click two nodes to draw a rule, click a line to edit it; the Federation Rules list with delete buttons is below.
+
+The Admin access tab is the only place to get a certificate for the hub's native console.
+
+Figure 62. The Admin access tab: Open native console and the Admin certificate card with Get admin certificate.
+
+## 10.13 Supporting Documents
+
+Supporting Documents holds reference documents for your team: File Name, Size, Uploaded By and Uploaded date, with download and delete buttons under Actions. Full administrators can Upload Document and Delete. Before each Download, the reader must confirm they understand the document is a working draft.
+
+Figure 63. The Supporting Documents page with two PDF documents and the Upload Document button.← Security and Privacy · Quick Reference →
+
+---
+
+URL: https://c4-raven.github.io/guide/quick-reference.html
+Title: Quick Reference: Raven TAK server user guide | C4 Raven
+
+User guide · Chapter 11
+
+# Quick Reference
+
+I need to… | Go to… |
+Check the server is healthy | Dashboard (Server Status) |
+See where units are right now | Map |
+Check whether a device is really online | EUDs (live Connected / Disconnected) |
+Switch between dark and light | Dark Mode switch at the bottom of the side menu |
+Set up or change my 2FA | 2FA button, top right |
+Create an account | Users → Add User |
+Reset someone's password | Users → ⋮ actions menu → Force password reset / Issue temporary password |
+Connect a new device | Users → ⋮ actions menu → Enroll device (QR code, VPN / IP, or .zip package) |
+Cut off a lost device | Users → ⋮ actions menu → Certificates → Revoke |
+Wipe a lost ATAK device | Users → ⋮ actions menu → Remote clear content |
+Stop someone using the dashboard only | Users → Website Access switch |
+Give someone view-only admin access | Users → Role → Read-only admin → eye button |
+Control who sees whom | Groups → Manage members → Members / Who Can See Whom |
+See every device and radio network, ping or disconnect one | Network |
+Send a file to someone's device | Users → ⋮ actions menu → Send file |
+Share a file with everyone or a group | Data Packages → Upload Data Package |
+Push the same ATAK settings to all devices | Device Profiles → New profile |
+Watch a live video feed | Video Streams → play button (Low Latency / Reliable) |
+Find a recorded video | Video Recordings |
+Review sign-ins, enrollments and admin changes | Server Requests → Security Audit / Admin Actions |
+Change how long data is kept | Server Requests → Data Retention |
+Connect a partner server | Federation Hub → Connect a server (Raven or TAK Server) |
+Choose who shares with a partner server | Federation Hub → Users routing |
+Connect to a TAK Server | Federation Hub → Connect a server → TAK Server (section 10.12) |
+Check a partner link | Federation Hub → partner card → Check connection |
+Understand who can see my data | Section 9, Security and Privacy | ← Administration
+
+---
+
+URL: https://c4-raven.github.io/guide/
+Title: Raven TAK server user guide | C4 Raven
+
+# Raven user guide
+
+How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a Raven TAK server, all from the web console.
+
+- Getting Started
+- Signing in
+- First sign-in: password and two-factor authentication
+- Finding your way around
+- Light and dark theme
+- Dashboard
+- Live Map
+- Layers and display options
+- Details of an item
+- "Map turned off"
+- EUDs (Connected Devices)
+- Connecting a TAK Device
+- Data Packages and Data Sync
+- Data Packages
+- Data Sync (missions)
+- Video
+- Publishing a stream
+- Watching: Low Latency or Reliable
+- Video Recordings
+- If a stream won't play
+- Alerts and CasEvac
+- Security and Privacy
+- Your sign-in
+- Who can see your position and messages
+- Encrypted connections
+- Certificates and lost devices
+- Data shared with partner organizations
+- If something looks wrong
+- Administration
+- Roles and read-only admins
+- Users
+- Enrolling users and devices
+- Revoking certificates
+- Remote clear content
+- Groups
+- Network
+- Server Requests
+- Plugins
+- Device Profiles
+- Link TAK.gov Account
+- Federation Hub
+- Supporting Documents
+- Quick Reference

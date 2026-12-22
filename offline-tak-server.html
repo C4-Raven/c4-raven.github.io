@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline, air-gapped TAK server install | C4 Raven</title>
+<meta name="description" content="Install a free TAK server with no internet: the C4 Raven offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.">
+<link rel="canonical" href="https://c4-raven.github.io/offline-tak-server.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Offline, air-gapped TAK server install | C4 Raven">
+<meta property="og:description" content="Install a free TAK server with no internet: the C4 Raven offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.">
+<meta property="og:url" content="https://c4-raven.github.io/offline-tak-server.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline, air-gapped TAK server install | C4 Raven">
+<meta name="twitter:description" content="Install a free TAK server with no internet: the C4 Raven offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.">
+<meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Offline / air-gapped TAK server", "item": "https://c4-raven.github.io/offline-tak-server.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a TAK server work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. Raven installs from an offline bundle and enrolls devices over that network with a QR code."}}, {"@type": "Question", "name": "Does Raven contact the internet once it is installed offline?", "acceptedAnswer": {"@type": "Answer", "text": "Raven sends no telemetry to C4 Raven. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers."}}, {"@type": "Question", "name": "How do I update an offline TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "Download a newer offline bundle on a connected computer, copy it to the server and run its install.sh. It is the same steps as the first install."}}, {"@type": "Question", "name": "Can I federate offline servers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the servers can reach each other on your network. Install Federation Hub from the offline Federation Hub bundle plus the Federation Hub file from TAK.gov."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<h1>Offline and air-gapped TAK server</h1>
+<p class="lede">Yes, you can run a TAK server with no internet at all. Raven, the free TAK server by C4 Raven, has an offline bundle: one file that holds the server and everything it needs. Download it on a connected computer, copy it to the server, and run one command. Devices then enroll over your own network with a QR code, and the web map can be turned off so no browser contacts a public map server.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A server with a fresh Ubuntu 24.04, 25.10 or 26.04 (amd64), or Rocky, Alma or RHEL 9 (x86_64). Ubuntu is the tested platform.</li>
+<li>At least 20 GB free disk and 4 GB of memory. The offline install itself takes about 2 to 2.5 GB.</li>
+<li>A normal user with sudo, not root.</li>
+<li>The Raven server bundle for your system from the <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases page</a>. The name says which system it is for: <code>noble</code> = Ubuntu 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04, <code>el9</code> = Rocky / Alma / RHEL 9.</li>
+</ul>
+
+<h2 id="steps">Step by step</h2>
+<ol>
+<li>On a computer with internet, download <code>c4raven-server-offline_&lt;version&gt;_&lt;system&gt;.tar</code> from the <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases page</a>.</li>
+<li>Copy it to <code>~/Downloads</code> on the offline server (USB drive, internal file share, whatever your network allows).</li>
+<li>Unpack it and run its installer. For Ubuntu 24.04:
+<pre><code>cd ~/Downloads &amp;&amp; tar -xf c4raven-server-offline_*_noble_amd64.tar
+cd c4raven-server-offline_*_noble_amd64 &amp;&amp; sudo ./install.sh</code></pre>
+On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
+<li>Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with <code>RAVEN_MAP_ENABLE</code> in <code>config.yml</code>.</li>
+<li>Open the address it prints and sign in as <code>Admin</code> with the password <code>password</code>. Raven makes you set your own password straight away.</li>
+</ol>
+
+<h2 id="devices">Connecting devices with no internet</h2>
+<p>With no internet there is no Let's Encrypt certificate, so devices reach the server by its IP address or a local name. Raven handles this with its own certificate authority: in the web console, scan the <strong>Connect over VPN / IP</strong> QR code with ATAK. It downloads a small connection package from port 8080 and enrolls the device with Raven's CA, so the IP address needs no publicly trusted certificate. iTAK and WinTAK import the same connection package. See <a href="/connect-atak-itak-wintak.html">Connecting ATAK, iTAK and WinTAK</a>.</p>
+
+<h2 id="federation-hub">Federation Hub offline</h2>
+<p>To link the offline server to other TAK servers on the same closed network, you need two more files in <code>~/Downloads</code> next to the Raven bundle:</p>
+<ul>
+<li>The Federation Hub bundle, <code>federation-hub-offline_&lt;version&gt;_&lt;system&gt;.tar</code>, from the same Releases page. It installs only what the hub needs.</li>
+<li>Federation Hub itself, from your <a href="https://tak.gov">TAK.gov</a> account: <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> on Ubuntu, or the <code>.rpm</code> or Docker <code>.zip</code> on Rocky. It is licensed by TAK.gov, so Raven can't ship it.</li>
+</ul>
+<p>The offline installer then asks whether to set up Federation Hub. More in <a href="/tak-server-federation.html">TAK server federation</a>.</p>
+
+<h2 id="containers">Offline in a container</h2>
+<p>Prefer Podman or Docker? The Releases page also has a ready-made container image, <code>c4raven-server-container_&lt;version&gt;_x86_64.tar</code>, that loads with no internet. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
+
+<h2 id="updates">Updates</h2>
+<p>A server installed from the offline bundle is updated with a newer offline bundle: copy it across and run its <code>install.sh</code> the same way.</p>
+
+<h2 id="faq">Questions</h2>
+<div class="qa"><h3>Can a TAK server work without internet?</h3><p>Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. Raven installs from an offline bundle and enrolls devices over that network with a QR code.</p><h3>Does Raven contact the internet once it is installed offline?</h3><p>Raven sends no telemetry to C4 Raven. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers.</p><h3>How do I update an offline TAK server?</h3><p>Download a newer offline bundle on a connected computer, copy it to the server and run its install.sh. It is the same steps as the first install.</p><h3>Can I federate offline servers?</h3><p>Yes, if the servers can reach each other on your network. Install Federation Hub from the offline Federation Hub bundle plus the Federation Hub file from TAK.gov.</p></div>
+<h2 id="related">Related</h2>
+<ul class="link-list"><li><a href="/install.html">Install Raven</a></li><li><a href="/tak-server-federation.html">TAK server federation</a></li><li><a href="/guide/connecting-a-tak-device.html">User guide: Connecting a TAK device</a></li></ul>
+<p class="small">More how-to pages:</p>
+<ul class="link-list small"><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/tak-server-docker.html">TAK server in Docker / Podman</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
+<p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

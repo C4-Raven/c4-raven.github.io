@@ -11,7 +11,10 @@ python3 tools/build_site.py path/to/C4-Raven-User-Guide.docx
 ```
 
 The guide chapters come from the Word user guide; the home, install, compare
-and FAQ pages are in `tools/build_site.py`. Needs Python 3 and Pillow.
+and FAQ pages are in `tools/build_site.py`, and the how-to pages (offline,
+federation, connecting devices, Rocky, Docker, free TAK server options) are in
+`tools/seo_pages.py`. Search engine verification tokens and the IndexNow key
+are constants at the top of `build_site.py`. Needs Python 3 and Pillow.
 
 ## Adding or updating an ATAK plugin
 

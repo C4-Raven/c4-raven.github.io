@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven</title>
+<meta name="description" content="Install the free C4 Raven TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.">
+<link rel="canonical" href="https://c4-raven.github.io/tak-server-rocky-linux.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven">
+<meta property="og:description" content="Install the free C4 Raven TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.">
+<meta property="og:url" content="https://c4-raven.github.io/tak-server-rocky-linux.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven">
+<meta name="twitter:description" content="Install the free C4 Raven TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.">
+<meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "TAK server on Rocky Linux / RHEL 9", "item": "https://c4-raven.github.io/tak-server-rocky-linux.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the TAK server run on RHEL 9?", "acceptedAnswer": {"@type": "Answer", "text": "Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most."}}, {"@type": "Question", "name": "Does Raven run on Ubuntu 22.04 or Debian 12?", "acceptedAnswer": {"@type": "Answer", "text": "No. Raven needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9."}}, {"@type": "Question", "name": "Does it run on ARM or a Raspberry Pi?", "acceptedAnswer": {"@type": "Answer", "text": "Raven runs on amd64 / x86_64. arm64 is untested."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<h1>TAK server on Rocky Linux, AlmaLinux and RHEL 9</h1>
+<p class="lede">Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still Raven&#x27;s main tested platform, so treat your first Rocky server as a trial run.</p>
+
+<h2 id="install">Install</h2>
+<p>As a normal user who can run sudo (it asks for your password):</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash</code></pre>
+<p>It finds the latest release, downloads <code>c4raven-server-online_&lt;version&gt;_el9.tar.gz</code>, checks its sha256 against the release's <code>SHA256SUMS</code>, and runs its installer. That checks the machine before changing anything, asks up to six questions, adds the package repositories, installs the <code>c4raven-server</code> package, sets the server up and checks that it works. If it stops, fix what it names and run it again.</p>
+<p>Then sign in as <code>Admin</code> with the password <code>password</code> and set your own.</p>
+<p>Without questions, for scripted installs:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | RAVEN_DOMAIN=tak.example.org bash -s -- --yes</code></pre>
+
+<h2 id="offline">No internet</h2>
+<p>Download <code>c4raven-server-offline_&lt;version&gt;_el9_x86_64.tar</code> from the <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases page</a>, copy it to the server, then:</p>
+<pre><code>tar -xf c4raven-server-offline_*_el9_x86_64.tar
+cd c4raven-server-offline_*_el9_x86_64 &amp;&amp; sudo ./install.sh</code></pre>
+<p>More in <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.</p>
+
+<h2 id="federation-hub">Federation Hub on Rocky</h2>
+<p>Put the Federation Hub <code>.rpm</code> (or its Docker <code>.zip</code>) from your TAK.gov account in <code>~/Downloads</code> first. The Rocky installer asks whether to install it. Already installed? Run <code>bash /usr/local/lib/c4raven-updater/install-fedhub.sh</code>. See <a href="/tak-server-federation.html">TAK server federation</a>.</p>
+
+<h2 id="vm">Running Rocky 9 in a VM</h2>
+<p>Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least <code>x86-64-v2-AES</code> (the default); <code>kvm64</code> and <code>qemu64</code> stop with "CPU does not support x86-64-v2". Raven's container image has no such requirement.</p>
+
+<h2 id="update">Update</h2>
+<p>Run the same install command again. It installs a newer release when there is one, and otherwise brings the code up to date.</p>
+
+<h2 id="containers">Prefer Podman?</h2>
+<p>Raven also runs as one container under root Podman on Rocky 9 (<code>sudo dnf install podman</code>). See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
+
+<p>Full notes: <a href="https://github.com/C4-Raven/c4raven-server-setup/blob/master/docs/rocky-el9.md">Rocky / Alma / RHEL 9</a> in the setup repository.</p>
+
+<h2 id="faq">Questions</h2>
+<div class="qa"><h3>Does the TAK server run on RHEL 9?</h3><p>Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most.</p><h3>Does Raven run on Ubuntu 22.04 or Debian 12?</h3><p>No. Raven needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9.</p><h3>Does it run on ARM or a Raspberry Pi?</h3><p>Raven runs on amd64 / x86_64. arm64 is untested.</p></div>
+<h2 id="related">Related</h2>
+<ul class="link-list"><li><a href="/install.html">Install Raven</a></li><li><a href="/tak-server-docker.html">TAK server in Docker or Podman</a></li><li><a href="/offline-tak-server.html">Offline TAK server</a></li></ul>
+<p class="small">More how-to pages:</p>
+<ul class="link-list small"><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-docker.html">TAK server in Docker / Podman</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
+<p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

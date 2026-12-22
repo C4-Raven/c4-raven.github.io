@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect ATAK, iTAK and WinTAK to a TAK server | C4 Raven</title>
+<meta name="description" content="Connect ATAK, iTAK, WinTAK, TAKX and CloudTAK to a free TAK server: Quick Connect, QR code enrollment over a VPN or IP, connection packages and ports.">
+<link rel="canonical" href="https://c4-raven.github.io/connect-atak-itak-wintak.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Connect ATAK, iTAK and WinTAK to a TAK server | C4 Raven">
+<meta property="og:description" content="Connect ATAK, iTAK, WinTAK, TAKX and CloudTAK to a free TAK server: Quick Connect, QR code enrollment over a VPN or IP, connection packages and ports.">
+<meta property="og:url" content="https://c4-raven.github.io/connect-atak-itak-wintak.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect ATAK, iTAK and WinTAK to a TAK server | C4 Raven">
+<meta name="twitter:description" content="Connect ATAK, iTAK, WinTAK, TAKX and CloudTAK to a free TAK server: Quick Connect, QR code enrollment over a VPN or IP, connection packages and ports.">
+<meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Connect ATAK, iTAK and WinTAK", "item": "https://c4-raven.github.io/connect-atak-itak-wintak.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can iTAK connect to a free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. iTAK connects to Raven by importing the connection package from the web console with Upload Server Package."}}, {"@type": "Question", "name": "Do I need a domain name for a TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Without a domain, ATAK scans Raven's Connect over VPN / IP QR code and enrolls with the server's own certificate authority. A domain lets ATAK use Quick Connect instead."}}, {"@type": "Question", "name": "Why does ATAK Quick Connect fail with an IP address?", "acceptedAnswer": {"@type": "Answer", "text": "Quick Connect needs the domain name that the server's Let's Encrypt certificate was issued for. For an IP address, use the Connect over VPN / IP QR code."}}, {"@type": "Question", "name": "What port does ATAK connect to?", "acceptedAnswer": {"@type": "Answer", "text": "8089 (TLS). Enrollment uses 8446, the VPN / IP QR code uses 8080, and data packages and missions use 8443."}}, {"@type": "Question", "name": "Which TAK apps work with Raven?", "acceptedAnswer": {"@type": "Answer", "text": "ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<h1>Connect ATAK, iTAK and WinTAK to a TAK server</h1>
+<p class="lede">TAK devices connect to a Raven server over TLS on port 8089 with a certificate from the server. Raven issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.</p>
+
+<h2 id="first">First: a user account</h2>
+<p>An administrator adds the user on the <strong>Users</strong> page. The new user signs in to the web console once and sets their own password. Until they do, TAKX and CloudTAK sign-in is refused; ATAK, iTAK and WinTAK enroll and work straight away. See <a href="/guide/administration.html#users">Users</a>.</p>
+
+<h2 id="atak-domain">ATAK with a domain name: Quick Connect</h2>
+<p>If the installer was given a domain name and got a Let's Encrypt certificate for it:</p>
+<ol>
+<li>In ATAK, add a server with <strong>Quick Connect</strong>.</li>
+<li>Type the domain, for example <code>tak.example.org</code>, and the user's username and password.</li>
+<li>ATAK enrolls for its certificate on port 8446 and connects on 8089.</li>
+</ol>
+<p>Quick Connect only works with the domain name, not with an IP address.</p>
+
+<h2 id="atak-qr">ATAK over a VPN or by IP address: one QR scan</h2>
+<ol>
+<li>Sign in to the web console and open the <strong>Connect over VPN / IP</strong> QR code.</li>
+<li>Scan it with ATAK, and enter the username and password once.</li>
+</ol>
+<p>ATAK downloads a small connection package over plain HTTP on port 8080. It contains the server's own CA certificate and enrolls with that CA as the only one ATAK trusts for this server, so a bare IP address needs no publicly trusted certificate. This is how servers on VPNs, radio networks and closed networks onboard devices.</p>
+
+<h2 id="itak">iTAK (iPhone and iPad)</h2>
+<p>Download the connection package from the same window and import it in iTAK with <strong>Upload Server Package</strong>.</p>
+
+<h2 id="wintak">WinTAK (Windows)</h2>
+<p>Download the connection package and import it in WinTAK as a data package.</p>
+
+<h2 id="takx-cloudtak">TAKX and CloudTAK</h2>
+<p>They sign in with the user's username and password, after the user has changed the first password in the web console.</p>
+
+<h2 id="ports">Ports to open</h2>
+<p>The Raven installer opens these in ufw or firewalld. A cloud firewall or router you open yourself.</p>
+<div class="table-wrap"><table>
+<tr><th scope="col">Port</th><th scope="col">Used for</th></tr>
+<tr><td>80, 443 (TCP)</td><td>Web console</td></tr>
+<tr><td>8089 (TCP)</td><td>ATAK, iTAK and WinTAK devices, encrypted (TLS with a client certificate)</td></tr>
+<tr><td>8443 (TCP)</td><td>Marti API (data packages, missions, plugin updates), client certificate</td></tr>
+<tr><td>8446 (TCP)</td><td>Certificate enrollment</td></tr>
+<tr><td>8080 (TCP)</td><td>Onboarding over a VPN or by IP address (the Connect over VPN QR code)</td></tr>
+<tr><td>8554, 8322, 1935, 1936 (TCP)</td><td>Video: RTSP, RTSPS, RTMP, RTMPS</td></tr>
+<tr><td>8189, 8890 (UDP)</td><td>Video: WebRTC, SRT</td></tr>
+<tr><td>9100 to 9102 (TCP)</td><td>Federation Hub, only when it is installed (partners connect on 9102)</td></tr>
+<tr><td>8088 (TCP)</td><td>Unencrypted devices such as some radios and gateways. Off by default: it has no encryption and no authentication</td></tr>
+</table></div>
+
+<h2 id="lost-device">A lost device</h2>
+<p>Revoke its certificate on the Users page: the device is disconnected straight away and can't enroll again. With the free <a href="/plugins.html">CROW Remote Clear plugin</a>, an admin can also wipe ATAK content on the device. See <a href="/guide/administration.html#revoking-certificates">Revoking certificates</a>.</p>
+
+<h2 id="faq">Questions</h2>
+<div class="qa"><h3>Can iTAK connect to a free TAK server?</h3><p>Yes. iTAK connects to Raven by importing the connection package from the web console with Upload Server Package.</p><h3>Do I need a domain name for a TAK server?</h3><p>No. Without a domain, ATAK scans Raven's Connect over VPN / IP QR code and enrolls with the server's own certificate authority. A domain lets ATAK use Quick Connect instead.</p><h3>Why does ATAK Quick Connect fail with an IP address?</h3><p>Quick Connect needs the domain name that the server's Let's Encrypt certificate was issued for. For an IP address, use the Connect over VPN / IP QR code.</p><h3>What port does ATAK connect to?</h3><p>8089 (TLS). Enrollment uses 8446, the VPN / IP QR code uses 8080, and data packages and missions use 8443.</p><h3>Which TAK apps work with Raven?</h3><p>ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK.</p></div>
+<h2 id="related">Related</h2>
+<ul class="link-list"><li><a href="/guide/connecting-a-tak-device.html">User guide: Connecting a TAK device</a></li><li><a href="/guide/administration.html#enrolling-users-and-devices">User guide: Enrolling users and devices</a></li><li><a href="/faq.html">FAQ</a></li></ul>
+<p class="small">More how-to pages:</p>
+<ul class="link-list small"><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/tak-server-docker.html">TAK server in Docker / Podman</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
+<p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

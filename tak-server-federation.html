@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAK server federation with Federation Hub | C4 Raven</title>
+<meta name="description" content="Federate TAK servers with Federation Hub: link a free C4 Raven server to Raven or TAK Server, swap CA certificates, open port 9102, choose who shares.">
+<link rel="canonical" href="https://c4-raven.github.io/tak-server-federation.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="TAK server federation with Federation Hub | C4 Raven">
+<meta property="og:description" content="Federate TAK servers with Federation Hub: link a free C4 Raven server to Raven or TAK Server, swap CA certificates, open port 9102, choose who shares.">
+<meta property="og:url" content="https://c4-raven.github.io/tak-server-federation.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TAK server federation with Federation Hub | C4 Raven">
+<meta name="twitter:description" content="Federate TAK servers with Federation Hub: link a free C4 Raven server to Raven or TAK Server, swap CA certificates, open port 9102, choose who shares.">
+<meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "TAK server federation (Federation Hub)", "item": "https://c4-raven.github.io/tak-server-federation.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is TAK Federation Hub?", "acceptedAnswer": {"@type": "Answer", "text": "TAK Server Federation Hub, from the TAK Product Center, manages federation in a hub-and-spoke layout: TAK servers connect to the hub instead of directly to each other. Raven installs and manages it for you."}}, {"@type": "Question", "name": "Do I need a TAK.gov account for federation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, to download Federation Hub, which is licensed by TAK.gov. Raven itself needs no TAK.gov account."}}, {"@type": "Question", "name": "Can a free TAK server federate with an official TAK Server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Raven federates with a TAK Server that runs TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server."}}, {"@type": "Question", "name": "What port does TAK federation use?", "acceptedAnswer": {"@type": "Answer", "text": "Raven's hub and TAK Federation Hub accept partners on 9102/tcp. The Raven installer opens 9100 to 9102 when Federation Hub is installed."}}, {"@type": "Question", "name": "Why do both servers show connected but no devices appear?", "acceptedAnswer": {"@type": "Answer", "text": "In Raven 2.5.27 and later, only users routed to a partner share with it. Route users on the Federation Hub page's Users routing tab."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<h1>TAK server federation with Federation Hub</h1>
+<p class="lede">Federation lets devices on two TAK servers see each other: positions, markers and chat. Raven federates through TAK Server Federation Hub, which links servers in a hub-and-spoke layout instead of each server connecting to every other. The Raven installer sets Federation Hub up for you, and the Federation Hub page in the web console walks you through connecting a partner: swap CA certificates, decide which one side connects, and choose which users share.</p>
+
+<h2 id="what-raven-federates-with">What Raven can federate with</h2>
+<ul>
+<li><strong>Another Raven server</strong> with its own Federation Hub (recommended).</li>
+<li><strong>A TAK Server</strong> that runs its own TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server. Raven does not link to a TAK Server without a hub.</li>
+</ul>
+
+<h2 id="install-hub">1. Install Federation Hub</h2>
+<p>Federation Hub is licensed software from <a href="https://tak.gov">TAK.gov</a>, so you need a TAK.gov account to download it. Download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> (on Rocky / RHEL 9 the <code>.rpm</code>; on either, the Federation Hub Docker <code>.zip</code> also works) and put it in <code>~/Downloads</code> <strong>before</strong> you run the Raven installer. The installer finds it and sets the hub up as its last step. Already installed Raven? Run <code>install-fedhub.sh</code> from the updater. No internet? See <a href="/offline-tak-server.html#federation-hub">Federation Hub offline</a>.</p>
+
+<h2 id="before">2. Before you connect</h2>
+<ul>
+<li><strong>Open the federation port</strong> on the server that is dialled: 9102/tcp, on both a Raven hub and a TAK Federation Hub. The Raven installer opens 9100 to 9102 in ufw or firewalld. A cloud firewall or router port forward you open yourself.</li>
+<li><strong>Use the exact host name.</strong> Each hub's certificate is issued for exactly one name or IP address, shown on the Federation Hub page under <strong>Partners connect to</strong>. Another DNS name for the same machine, or the IP instead of the name, fails the certificate check.</li>
+<li><strong>Agree who connects.</strong> One side dials, the other waits. Never both: the hub drops the duplicate connection and the link keeps dropping. Pick the side that can get through the other's firewall.</li>
+</ul>
+
+<h2 id="connect">3. Connect a server</h2>
+<ol>
+<li>In the web console, open <strong>Federation Hub</strong> and click <strong>Connect a server</strong>.</li>
+<li>Choose the server type: <strong>Raven</strong> or <strong>TAK Server</strong>.</li>
+<li><strong>Swap certificates:</strong> click <strong>Download instructions for the other admin</strong> and send them the zip. It holds the steps and your CA file. Upload the CA file they send back, and name the partner.</li>
+<li><strong>Who connects:</strong> choose <strong>We connect to them</strong> (type their hub's address, port 9102, and click <strong>Test reachability</strong>) or <strong>They connect to us</strong> (give them the address Raven shows, exactly as shown).</li>
+<li><strong>What to share:</strong> leave it on <strong>Everything</strong>. This server's Groups page still decides what leaves it.</li>
+<li>Click <strong>Connect</strong>. Raven adds the partner to the hub's active policy straight away; other partners stay connected.</li>
+</ol>
+
+<h2 id="users-routing">4. Choose who shares: Users routing</h2>
+<p>Since Raven 2.5.27, only users you route to a partner share with it. Open <strong>Federation Hub</strong> &gt; <strong>Users routing</strong>, tick users on the left and click <strong>Add selected</strong> on the partner's card. Those users' devices send to that partner and receive what it sends. A partner with no routed users shares nothing either way. Routes are per user, so every TAK device the user signs in on is shared.</p>
+
+<h2 id="troubleshooting">If data does not flow</h2>
+<ul>
+<li>No users routed to the partner: route them on <strong>Users routing</strong>.</li>
+<li>Both sides dialling: the partner card warns "Both servers are dialling each other". Remove the partner and connect again with one side waiting.</li>
+<li>Wrong host name: connect to the exact name under <strong>Partners connect to</strong>.</li>
+<li>Port 9102 closed on the side being dialled.</li>
+</ul>
+<p>The Federation Hub page has a <strong>Check connection</strong> button that runs every check and names the fix. Full detail: <a href="https://github.com/C4-Raven/c4raven-server-setup/blob/master/docs/federation.md">Connecting C4 Raven servers with Federation Hub</a> and <a href="https://github.com/C4-Raven/c4raven-server-setup/blob/master/docs/federation-tak-server.md">Connect Raven to a TAK Server</a>.</p>
+
+<h2 id="faq">Questions</h2>
+<div class="qa"><h3>What is TAK Federation Hub?</h3><p>TAK Server Federation Hub, from the TAK Product Center, manages federation in a hub-and-spoke layout: TAK servers connect to the hub instead of directly to each other. Raven installs and manages it for you.</p><h3>Do I need a TAK.gov account for federation?</h3><p>Yes, to download Federation Hub, which is licensed by TAK.gov. Raven itself needs no TAK.gov account.</p><h3>Can a free TAK server federate with an official TAK Server?</h3><p>Yes. Raven federates with a TAK Server that runs TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server.</p><h3>What port does TAK federation use?</h3><p>Raven's hub and TAK Federation Hub accept partners on 9102/tcp. The Raven installer opens 9100 to 9102 when Federation Hub is installed.</p><h3>Why do both servers show connected but no devices appear?</h3><p>In Raven 2.5.27 and later, only users routed to a partner share with it. Route users on the Federation Hub page's Users routing tab.</p></div>
+<h2 id="related">Related</h2>
+<ul class="link-list"><li><a href="/guide/administration.html#federation-hub">User guide: Federation Hub page</a></li><li><a href="/compare.html">How Raven compares</a></li><li><a href="/install.html#federation-hub">Install Federation Hub</a></li></ul>
+<p class="small">More how-to pages:</p>
+<ul class="link-list small"><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/tak-server-docker.html">TAK server in Docker / Podman</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
+<p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

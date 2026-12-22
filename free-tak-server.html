@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TAK server options compared | C4 Raven</title>
+<meta name="description" content="Is there a free TAK server? The options you can host yourself: C4 Raven, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.">
+<link rel="canonical" href="https://c4-raven.github.io/free-tak-server.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="C4 Raven">
+<meta property="og:title" content="Free TAK server options compared | C4 Raven">
+<meta property="og:description" content="Is there a free TAK server? The options you can host yourself: C4 Raven, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.">
+<meta property="og:url" content="https://c4-raven.github.io/free-tak-server.html">
+<meta property="og:image" content="https://c4-raven.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free TAK server options compared | C4 Raven">
+<meta name="twitter:description" content="Is there a free TAK server? The options you can host yourself: C4 Raven, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.">
+<meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free TAK server options", "item": "https://c4-raven.github.io/free-tak-server.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TAK Server free?", "acceptedAnswer": {"@type": "Answer", "text": "TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. Raven, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account."}}, {"@type": "Question", "name": "What is the best free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your needs. Raven suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources."}}, {"@type": "Question", "name": "Can I switch between TAK servers later?", "acceptedAnswer": {"@type": "Answer", "text": "Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. Raven can federate with TAK Servers, so both can run side by side."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+</header>
+<div class="layout">
+
+<main id="main">
+
+<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<h1>Free TAK server options</h1>
+<p class="lede">Yes, there are free TAK servers you can host yourself. The official TAK Server from the TAK Product Center has GPL-3.0 source on GitHub, with release packages from TAK.gov for account holders. The open-source alternatives install without a TAK.gov account: Raven by C4 Raven (GPL-3.0-or-later), OpenTAKServer (GPL-3.0) and FreeTAKServer (EPL-2.0). All of them work with ATAK, iTAK and WinTAK.</p>
+
+<h2 id="options">The options</h2>
+<div class="table-wrap"><table>
+<tr><th scope="col">Server</th><th scope="col">Made by</th><th scope="col">Licence</th><th scope="col">Get it from</th></tr>
+<tr><th scope="row">Raven</th><td>C4 Raven</td><td>GPL-3.0-or-later</td><td><a href="https://github.com/C4-Raven/c4raven-server-setup">GitHub</a>, one-command install</td></tr>
+<tr><th scope="row">TAK Server</th><td>TAK Product Center</td><td>GPL-3.0 source on GitHub</td><td>Release packages from <a href="https://tak.gov">TAK.gov</a> (account required)</td></tr>
+<tr><th scope="row">OpenTAKServer</th><td>Brian Wallen and contributors</td><td>GPL-3.0</td><td><a href="https://github.com/brian7704/OpenTAKServer">GitHub</a></td></tr>
+<tr><th scope="row">FreeTAKServer</th><td>FreeTAKTeam</td><td>EPL-2.0</td><td><a href="https://github.com/FreeTAKTeam/FreeTakServer">GitHub</a></td></tr>
+</table></div>
+
+<h2 id="raven">Raven</h2>
+<p>Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or <a href="/offline-tak-server.html">completely offline</a>. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and <a href="/tak-server-federation.html">federation through Federation Hub</a>. Raven is built on OpenTAKServer. It can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a>.</p>
+
+<h2 id="tak-server">TAK Server</h2>
+<p>The official server from the TAK Product Center, written in Java. Organisations that must run the official server use it. Its documentation covers large deployments (a two-server install for more than 500 users), hardened containers on IronBank, Federation Hub, and WebTAK, a full TAK client in the browser.</p>
+
+<h2 id="opentakserver">OpenTAKServer</h2>
+<p>An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven is built on it.</p>
+
+<h2 id="freetakserver">FreeTAKServer</h2>
+<p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip, with a ZeroTouch installer, and also on Windows.</p>
+
+<h2 id="choose">How to choose</h2>
+<ul>
+<li><strong>You must run the official server:</strong> TAK Server. Raven can still add its web console on top, or federate with it.</li>
+<li><strong>Raspberry Pi, ARM or Windows:</strong> OpenTAKServer or FreeTAKServer document those; Raven runs on amd64 / x86_64.</li>
+<li><strong>No TAK.gov account, a closed network, or everything in a web console:</strong> Raven.</li>
+</ul>
+<p>Feature by feature, with a source for every mark: <a href="/compare.html">How Raven compares</a>.</p>
+
+<h2 id="faq">Questions</h2>
+<div class="qa"><h3>Is TAK Server free?</h3><p>TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. Raven, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.</p><h3>What is the best free TAK server?</h3><p>It depends on your needs. Raven suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.</p><h3>Can I switch between TAK servers later?</h3><p>Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. Raven can federate with TAK Servers, so both can run side by side.</p></div>
+<h2 id="related">Related</h2>
+<ul class="link-list"><li><a href="/compare.html">How Raven compares</a></li><li><a href="/install.html">Install Raven</a></li><li><a href="/faq.html">FAQ</a></li></ul>
+<p class="small">More how-to pages:</p>
+<ul class="link-list small"><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/tak-server-docker.html">TAK server in Docker / Podman</a></li></ul>
+<p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+
+</main>
+</div>
+<footer class="site-footer">
+  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+</footer>
+</body>
+</html>

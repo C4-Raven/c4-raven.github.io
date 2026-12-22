@@ -19,6 +19,9 @@ from xml.etree import ElementTree as ET
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_pages  # noqa: E402
+
 BASE = "https://c4-raven.github.io"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = date.today().isoformat()
@@ -31,6 +34,16 @@ GITHUB = "https://github.com/C4-Raven"
 SETUP = f"{GITHUB}/c4raven-server-setup"
 DISCORD = "https://discord.gg/CxwzMQChP3"
 SITE = "https://www.c4raven.net"
+RAVEN_VERSION = "2.5.29"
+
+# Search engine verification. Paste the token from Google Search Console
+# ("HTML tag" method, the content="..." value) or Bing Webmaster Tools
+# (msvalidate.01) here and rebuild; page() puts the meta tag on every page.
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
+# IndexNow key (https://www.indexnow.org): main() writes /<key>.txt holding it,
+# so Bing, Yandex and others accept pings for this site. Public by design.
+INDEXNOW_KEY = "5b1f0c9e7a2d4e63b8c4f1a07d9e2b6c"
 
 # Images we blur before publishing (enrollment QR codes, even demo ones),
 # as (left, top, right, bottom) boxes in the original 2560x1280 screenshots.
@@ -295,7 +308,7 @@ SKIP_CHAPTERS = set()
 # Plugin text lives in /plugins.json, the APKs in /downloads/ (see plugins_from_folder)
 
 
-def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False):
+def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False, noindex=False):
     url = BASE + path
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if (href == path or (href != "/" and path.startswith(href))) else ""}>{label}</a>'
@@ -306,6 +319,12 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
         ld += f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
     full_title = title if "C4 Raven" in title else f"{title} | C4 Raven"
     layout = "layout with-sidebar" if sidebar else "layout"
+    head = ('<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">')
+    if GOOGLE_SITE_VERIFICATION:
+        head += f'\n<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}">'
+    if BING_SITE_VERIFICATION:
+        head += f'\n<meta name="msvalidate.01" content="{esc(BING_SITE_VERIFICATION)}">'
+    topics = " · ".join(f'<a href="{t["path"]}">{esc(t["short"])}</a>' for t in seo_pages.TOPICS)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -313,14 +332,21 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{url}">
+{head}
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
 <meta property="og:site_name" content="C4 Raven">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(full_title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{BASE}/img/og.png">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 {ld}</head>
@@ -338,6 +364,7 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
 </div>
 <footer class="site-footer">
   <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p class="small">How-to: {topics}</p>
   <p><a href="{SITE}">c4raven.net</a> · <a href="{GITHUB}">GitHub</a> · <a href="{DISCORD}">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
   <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
 </footer>
@@ -351,6 +378,7 @@ ORG = {
     "@type": "Organization",
     "name": "C4 Raven",
     "url": SITE,
+    "logo": BASE + "/img/icon.png",
     "email": "support@c4raven.net",
     "address": {"@type": "PostalAddress", "addressRegion": "Queensland", "addressCountry": "AU"},
     "sameAs": [GITHUB, "https://www.instagram.com/c4ravenofficial/", BASE],
@@ -363,11 +391,20 @@ SOFTWARE = {
     "alternateName": ["C4 Raven", "Raven"],
     "description": "Free, open-source, self-hosted TAK (Team Awareness Kit) server for ATAK, iTAK, WinTAK and other TAK clients, with a web admin console.",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Ubuntu 24.04, 25.10, 26.04",
+    "operatingSystem": "Ubuntu 24.04, 25.10, 26.04; Rocky Linux, AlmaLinux, RHEL 9",
+    "softwareVersion": RAVEN_VERSION,
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": True,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "url": BASE,
-    "downloadUrl": SETUP,
+    "downloadUrl": f"{SETUP}/releases",
+    "installUrl": BASE + "/install.html",
+    "releaseNotes": f"{SETUP}/blob/master/docs/CHANGELOG.md",
+    "screenshot": BASE + "/img/guide/shot4.webp",
+    "featureList": ["ATAK, iTAK and WinTAK server", "QR-code device enrollment, including over a VPN or by IP address",
+                    "Web admin console", "Offline install bundle", "Federation through TAK Server Federation Hub",
+                    "Video streaming over RTSP, RTMP and SRT", "Built-in certificate authority and revocation",
+                    "Optional two-factor sign-in"],
     "codeRepository": f"{GITHUB}/c4raven-server",
     "author": {"@type": "Organization", "name": "C4 Raven", "url": SITE},
 }
@@ -381,10 +418,10 @@ INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-ser
 
 FEATURES = [
     ("Free and open source", "GPL-3.0-or-later. No licence fee, no per-user cost, and no telemetry sent to C4 Raven."),
-    ("One-command install", "Ubuntu 24.04, 25.10 or 26.04, from a script, a .deb package, or a fully offline bundle for closed networks."),
-    ("Every TAK client", "ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK, over TCP, TLS or UDP."),
+    ("One-command install", "Ubuntu 24.04, 25.10 or 26.04, or Rocky, Alma or RHEL 9: from a script, a .deb package, a container, or a fully offline bundle for closed networks."),
+    ("Every TAK client", "ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS; a plain TCP port for radios that can't use certificates is off by default."),
     ("One-scan onboarding", "Enroll ATAK and WinTAK with a QR code, including devices that reach the server by a VPN or bare IP address."),
-    ("Secure by default", "Two-factor login with an authenticator app, a built-in certificate authority, certificate revocation, login lockout, read-only admins and a full audit trail."),
+    ("Secure by default", "Optional two-factor login with an authenticator app, a built-in certificate authority, certificate revocation, login lockout, read-only admins and a full audit trail."),
     ("Groups that mean it", "Groups decide who sees whom, with a visual Who Can See Whom editor. Data packages never leak between groups."),
     ("Device management", "Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices. A dot shows who is online, and the dashboard keeps an hour of server history."),
     ("Video built in", "Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up."),
@@ -398,15 +435,16 @@ def home_page(chapters):
     content = f"""
 <section class="hero">
   <p class="eyebrow">Free · Open source · Self-hosted</p>
-  <h1>Raven: the free, self-hosted TAK server</h1>
-  <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install, with or without internet.</p>
+  <h1>Raven by C4 Raven: the free, self-hosted TAK server</h1>
+  <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.</p>
   <div class="cta"><a class="btn primary" href="/install.html">Install Raven</a><a class="btn" href="/guide/">Read the user guide</a></div>
 </section>
 
-<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800"></figure>
+<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800" fetchpriority="high"></figure>
 
 <h2>What is Raven?</h2>
 <p><strong>Raven is open-source TAK server software made by <a href="{SITE}">C4 Raven</a>.</strong> A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.</p>
+<p>Raven is free software under the GPL-3.0-or-later, with no licence fee, no user limit and no telemetry. The current release is {RAVEN_VERSION}.</p>
 <p>It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.</p>
 
 <h2>Features</h2>
@@ -415,10 +453,22 @@ def home_page(chapters):
 <h2>Install in one command</h2>
 <p>On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
+<p>On Rocky, Alma or RHEL 9, see <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux</a>. In a container, see <a href="/tak-server-docker.html">Docker or Podman</a>.</p>
 <p>The installer asks a few questions, then prints the address to sign in at. Sign in with username <code>Admin</code> and password <code>password</code>, and set your own. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
 
 <h2>Need help running it?</h2>
 <p>C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. <a href="{SITE}">Contact C4 Raven</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>. Community help is on <a href="{DISCORD}">Discord</a>.</p>
+
+<h2>How-to guides</h2>
+<ul class="link-list">
+  <li><a href="/install.html">Install a free TAK server on Ubuntu, step by step</a></li>
+  <li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>: Quick Connect, QR codes and connection packages</li>
+  <li><a href="/offline-tak-server.html">Offline and air-gapped TAK server</a></li>
+  <li><a href="/tak-server-federation.html">TAK server federation with Federation Hub</a></li>
+  <li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a></li>
+  <li><a href="/tak-server-docker.html">TAK server in Docker or Podman</a></li>
+  <li><a href="/free-tak-server.html">Free TAK server options</a></li>
+</ul>
 
 <h2>Learn more</h2>
 <ul class="link-list">
@@ -429,15 +479,17 @@ def home_page(chapters):
   <li><a href="{GITHUB}">Source code on GitHub</a></li>
 </ul>
 """
+    website = {"@context": "https://schema.org", "@type": "WebSite", "name": "C4 Raven", "url": BASE + "/",
+               "publisher": {"@type": "Organization", "name": "C4 Raven", "url": SITE}}
     return page("/", "Raven: free, open-source, self-hosted TAK server | C4 Raven",
-                "Raven is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. Install on Ubuntu in one command, with a web admin console, QR enrollment, video and federation.",
-                content, jsonld=[SOFTWARE, ORG])
+                "Raven is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. One-command install on Ubuntu or Rocky Linux, or offline. Web console, QR enrollment, federation.",
+                content, jsonld=[SOFTWARE, ORG, website])
 
 
 def install_page():
     content = f"""
-<h1>Install Raven</h1>
-<p class="lede">Raven installs on a fresh Ubuntu server in one command. You can also install from a .deb package, with no internet at all from the offline bundle, or on top of an existing TAK Server.</p>
+<h1>How to install a free TAK server on Ubuntu</h1>
+<p class="lede">Raven, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.</p>
 
 <h2 id="requirements">Requirements</h2>
 <div class="table-wrap"><table>
@@ -447,20 +499,37 @@ def install_page():
 <tr><th>User</th><td>A normal user with sudo, not root.</td></tr>
 </table></div>
 
-<h2 id="ubuntu">Ubuntu (recommended)</h2>
-<pre><code>{esc(INSTALL_CMD)}</code></pre>
-<p>The installer asks a few questions (a domain name for a Let's Encrypt certificate, Cloudflare Turnstile, and whether to turn on the web map), then prints the address to sign in at.</p>
-<p><strong>First sign-in:</strong> username <code>Admin</code>, password <code>password</code>. Raven makes you set your own password straight away.</p>
+<h2 id="ubuntu">Ubuntu, step by step (recommended)</h2>
+<ol class="steps">
+<li><strong>Get a server.</strong> A fresh Ubuntu 24.04, 25.10 or 26.04 machine: a cloud server, a virtual machine or a mini PC. Sign in as a normal user with sudo.</li>
+<li><strong>Optional: point a domain at it.</strong> With a domain name, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. Without one, devices enroll by QR code over a VPN or by IP address.</li>
+<li><strong>Run the installer:</strong>
+<pre><code>{esc(INSTALL_CMD)}</code></pre></li>
+<li><strong>Answer its questions:</strong> the domain name, Cloudflare Turnstile, whether to turn on the web map, and whether to open the unencrypted device port 8088 (only for radios that can't use certificates). It opens the firewall ports it needs, then prints the address to sign in at.</li>
+<li><strong>Sign in</strong> at that address with username <code>Admin</code> and password <code>password</code>. Raven makes you set your own password straight away.</li>
+<li><strong>Add users</strong> on the Users page. Each new user signs in to the web console once and sets their own password.</li>
+<li><strong>Connect devices:</strong> see <a href="#connect">Connect devices</a> below.</li>
+</ol>
+<p>If the install stops, run the same command again: it picks up where it stopped.</p>
 
 <h2 id="deb">Ubuntu, .deb package</h2>
 <p>Download the latest <code>c4raven-server_*_all.deb</code> from <a href="{SETUP}/releases">Releases</a>, then:</p>
 <pre><code>sudo apt install ./c4raven-server_*_all.deb</code></pre>
+<p>On Ubuntu 24.04, install Node.js 22 first (<a href="{SETUP}/blob/master/docs/install-details.md#option-1-deb-package">how</a>).</p>
+
+<h2 id="rocky">Rocky, Alma or RHEL 9</h2>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash</code></pre>
+<p>Details, offline install and VM notes: <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a>.</p>
+
+<h2 id="containers">Docker or Podman</h2>
+<p>Raven runs as one container. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
 
 <h2 id="offline">No internet on the server</h2>
 <p>Download the offline bundle for your Ubuntu release from <a href="{SETUP}/releases">Releases</a> (<code>noble</code> = 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04), copy it to the server, then:</p>
 <pre><code>tar -xf c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64.tar
 cd c4raven-server-offline_&lt;version&gt;_&lt;release&gt;_amd64
 sudo ./install.sh</code></pre>
+<p>More, including Federation Hub with no internet: <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.</p>
 
 <h2 id="existing-tak-server">On top of an existing TAK Server</h2>
 <p>Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See <a href="{SETUP}#on-top-of-an-existing-tak-server">the setup instructions</a>.</p>
@@ -470,10 +539,14 @@ sudo ./install.sh</code></pre>
 <li><strong>With a domain name:</strong> in ATAK use Quick Connect with the domain, username and password, or scan the enrollment QR code from the web console.</li>
 <li><strong>Over a VPN or by IP address:</strong> scan the Connect over VPN / IP QR code with ATAK. iTAK and WinTAK import a connection package from the same window.</li>
 </ul>
-<p>Step by step: <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
+<p>Step by step: <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>, <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
 
 <h2 id="federation-hub">Federation Hub</h2>
-<p>To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="{GITHUB}/federation-hub-setup">Federation Hub installer</a> is also available.</p>
+<p>To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="{GITHUB}/federation-hub-setup">Federation Hub installer</a> is also available. Connecting partners: <a href="/tak-server-federation.html">TAK server federation</a>.</p>
+
+<h2 id="ports">Ports</h2>
+<p>The installer opens these in ufw or firewalld. A cloud firewall or router port forward you open yourself.</p>
+{seo_pages.PORTS_TABLE}
 
 <h2 id="update">Update</h2>
 <pre><code>cd ~/c4raven-updater &amp;&amp; git pull --ff-only &amp;&amp; ./update.sh</code></pre>
@@ -483,17 +556,22 @@ sudo ./install.sh</code></pre>
 """
     howto = {
         "@context": "https://schema.org", "@type": "HowTo",
-        "name": "Install the Raven TAK server on Ubuntu",
-        "tool": [{"@type": "HowToTool", "name": "Ubuntu 24.04, 25.10 or 26.04 server"}],
+        "name": "Install a free TAK server (Raven) on Ubuntu",
+        "description": "Install the free, open-source Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 with one command.",
+        "supply": [{"@type": "HowToSupply", "name": "A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64), 20 GB free disk, 4 GB memory"}],
+        "tool": [{"@type": "HowToTool", "name": "A user account with sudo"}],
         "step": [
-            {"@type": "HowToStep", "text": "Sign in to a fresh Ubuntu server as a normal user with sudo."},
-            {"@type": "HowToStep", "text": f"Run: {INSTALL_CMD}"},
-            {"@type": "HowToStep", "text": "Answer the installer's questions, then sign in at the address it prints as Admin with the password password, and set your own."},
+            {"@type": "HowToStep", "name": "Get a server", "text": "Sign in to a fresh Ubuntu 24.04, 25.10 or 26.04 server as a normal user with sudo."},
+            {"@type": "HowToStep", "name": "Run the installer", "text": f"Run: {INSTALL_CMD}"},
+            {"@type": "HowToStep", "name": "Answer the questions", "text": "Answer the installer's questions: domain name, Cloudflare Turnstile, the web map and the unencrypted device port. It opens the firewall ports and prints the address to sign in at."},
+            {"@type": "HowToStep", "name": "Sign in", "text": "Sign in at that address as Admin with the password password, and set your own password."},
+            {"@type": "HowToStep", "name": "Add users and connect devices", "text": "Add users on the Users page, then enroll ATAK with Quick Connect or a QR code; iTAK and WinTAK import a connection package."},
         ],
     }
-    return page("/install.html", "Install Raven, the free TAK server, on Ubuntu",
-                "How to install the Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 in one command, from a .deb, offline, or on top of an existing TAK Server.",
-                content, jsonld=[howto])
+    crumbs = seo_pages.crumbs([("/", "Raven"), ("/install.html", "Install")])
+    return page("/install.html", "Install a free TAK server on Ubuntu, step by step",
+                "Install the free Raven TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.",
+                content, jsonld=[howto, crumbs])
 
 
 FAQ = [
@@ -502,13 +580,29 @@ FAQ = [
     ("What is a TAK server?",
      "A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet."),
     ("Which apps can connect to Raven?",
-     "ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK, over TCP, TLS or UDP."),
+     'ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS on port 8089. See <a href="/connect-atak-itak-wintak.html">Connecting ATAK, iTAK and WinTAK</a>.'),
     ("Do I need a TAK.gov account?",
-     "No. Raven installs from GitHub. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account."),
+     "No. Raven installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account."),
+    ("What ports does a TAK server use?",
+     'On Raven: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the <a href="/install.html#ports">install page</a>.'),
+    ("Can iTAK connect to a free TAK server?",
+     'Yes. iTAK connects to Raven by importing a connection package from the web console with Upload Server Package. See <a href="/connect-atak-itak-wintak.html#itak">iTAK</a>.'),
+    ("How many users can Raven handle?",
+     "Raven has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended."),
+    ("Do I need a domain name?",
+     'No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses Raven\'s own certificate authority. With a domain, the installer gets a Let\'s Encrypt certificate and ATAK can use Quick Connect. See <a href="/connect-atak-itak-wintak.html">Connecting devices</a>.'),
+    ("Does Raven run on Rocky Linux, RHEL or in Docker?",
+     'Yes. Raven installs on Rocky, Alma and RHEL 9 with one command (<a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>), and runs as one container under Docker or root Podman (<a href="/tak-server-docker.html">Docker / Podman</a>). Ubuntu is the platform it is tested on most.'),
+    ("Does Raven run on a Raspberry Pi?",
+     "Raven runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested."),
+    ("Is two-factor authentication required?",
+     "No. Two-factor sign-in to the web console with an authenticator app is optional; each user can turn it on."),
+    ("Does Raven include WebTAK?",
+     "No. Raven's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client."),
     ("Can Raven run without internet?",
-     'Yes. The <a href="/install.html#offline">offline bundle</a> installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers.'),
+     'Yes. The offline bundle installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers. See <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.'),
     ("Can Raven work with an existing TAK Server?",
-     'Yes, two ways: Raven can <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and it can federate with TAK Servers through Federation Hub.'),
+     'Yes, two ways: Raven can <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and it can <a href="/tak-server-federation.html">federate with TAK Servers through Federation Hub</a>.'),
     ("How do devices connect?",
      'An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a>.'),
     ("What happens if a device is lost?",
@@ -615,9 +709,10 @@ def faq_page():
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q,
                           "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in FAQ]}
-    return page("/faq.html", "Raven TAK server FAQ",
-                "Answers about Raven, the free self-hosted TAK server: cost, supported apps, offline use, TAK.gov, existing TAK Servers, lost devices, plugins and video.",
-                f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld])
+    crumbs = seo_pages.crumbs([("/", "Raven"), ("/faq.html", "FAQ")])
+    return page("/faq.html", "TAK server FAQ: free, self-hosted C4 Raven",
+                "Answers about Raven, the free self-hosted TAK server: TAK.gov accounts, ports, iTAK, user limits, domain names, offline use, Rocky, Docker, federation and lost devices.",
+                f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld, crumbs])
 
 
 TAKGH = "https://github.com/TAK-Product-Center/Server/blob/main/src"
@@ -837,7 +932,7 @@ def guide_sidebar(chapters, current):
 def chapter_description(c):
     for b in c["blocks"]:
         if b[0] == "p":
-            t = re.sub(r"<[^>]+>", "", b[1])
+            t = html.unescape(re.sub(r"<[^>]+>", "", b[1]))
             return (t[:155].rsplit(" ", 1)[0] + "…") if len(t) > 160 else t
     return f"{c['title']} in the Raven TAK server web console."
 
@@ -872,7 +967,8 @@ def guide_pages(chapters, img_map):
 <ol class="toc">{"".join(toc)}</ol>"""
     pages["/guide/"] = page("/guide/", "Raven TAK server user guide",
                             "The Raven TAK server user guide: signing in, the live map, connecting ATAK, iTAK and WinTAK, data packages, video, groups, certificates and federation.",
-                            index, sidebar=guide_sidebar(chapters, None))
+                            index, sidebar=guide_sidebar(chapters, None),
+                            jsonld=[seo_pages.crumbs([("/", "Raven"), ("/guide/", "User guide")])])
     return pages
 
 
@@ -881,44 +977,98 @@ def guide_pages(chapters, img_map):
 # --------------------------------------------------------------------------
 
 def write(path, text):
+    """Write a page; True when its content changed (for the sitemap's lastmod)."""
     full = os.path.join(ROOT, path.lstrip("/"))
     if full.endswith("/"):
         full += "index.html"
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    try:
+        with open(full, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    except FileNotFoundError:
+        pass
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
+    return True
+
+
+def old_lastmods():
+    """lastmod of each URL in the current sitemap, so unchanged pages keep their date."""
+    try:
+        xml = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    except FileNotFoundError:
+        return {}
+    return dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", xml))
+
+
+def page_text(html_text):
+    """Plain text of a page's <main>, for llms-full.txt."""
+    m = re.search(r"<main[^>]*>(.*)</main>", html_text, re.S)
+    t = m.group(1) if m else html_text
+    t = re.sub(r"<script.*?</script>", "", t, flags=re.S)
+    t = re.sub(r"<(h[1-4])[^>]*>", lambda m: "\n\n" + "#" * int(m.group(1)[1]) + " ", t)
+    t = re.sub(r"<li[^>]*>", "\n- ", t)
+    t = re.sub(r"<(p|tr|pre|figcaption|div)[^>]*>", "\n", t)
+    t = re.sub(r"</t[dh]>", " | ", t)
+    t = re.sub(r"<img[^>]*>", "", t)
+    t = re.sub(r"</a><a ", "</a> · <a ", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = html.unescape(t)
+    t = re.sub(r"[ \t]+", " ", t)
+    t = re.sub(r" *\n *", "\n", t)
+    t = re.sub(r"\n- *\n+(#+ )", r"\n\n\1", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def llms_full_txt(pages):
+    parts = [f"# Raven TAK Server (C4 Raven): full documentation\n\nEvery page of {BASE} as plain text. Short version: {BASE}/llms.txt\n"]
+    for p, h in pages.items():
+        title = re.search(r"<title>([^<]*)</title>", h)
+        parts.append(f"\n\n---\n\nURL: {BASE}{p}\nTitle: {html.unescape(title.group(1)) if title else p}\n\n{page_text(h)}")
+    return "".join(parts) + "\n"
 
 
 def llms_txt(chapters):
     guide = "\n".join(f'- [{c["title"]}]({BASE}/guide/{c["slug"]}.html): {chapter_description(c)}' for c in chapters)
+    howto = "\n".join(f'- [{t["h1"]}]({BASE}{t["path"]}): {t["description"]}' for t in seo_pages.TOPICS)
     return f"""# Raven TAK Server (C4 Raven)
 
-> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 with one command (or offline), and is managed from a web console. C4 Raven also provides TAK hosting, networking, integration and training.
+> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: {RAVEN_VERSION}. C4 Raven also provides TAK hosting, networking, integration and training.
 
 Key facts:
-- Free and open source, no licence fee, no telemetry to C4 Raven
-- One-command install, .deb package, or offline bundle for closed networks
-- QR-code device enrollment, including over a VPN or bare IP address
-- Two-factor login, built-in certificate authority, certificate revocation, read-only admins, security audit
-- Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugins
+- Free and open source, no licence fee, no user limit, no telemetry to C4 Raven
+- Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
+- First sign-in: username Admin, password password; Raven makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
+- Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package
+- Ports: 443 web console, 8089 devices (TLS), 8443 Marti API, 8446 enrollment, 8080 VPN onboarding, 8554/8322/1935/1936 TCP and 8189/8890 UDP video, 9100-9102 Federation Hub; plain TCP 8088 for radios is off by default
+- Security: optional two-factor sign-in (authenticator app), built-in certificate authority, certificate revocation, login lockout, read-only admins, audit log and security audit page
+- Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugin updates, a Network page for radio networks
 - Dashboard with the last hour of CPU, memory, disk and network history; a live online dot on the Users page
-- Video streaming (RTSP, RTMP, SRT) with browser playback and recording
-- Federation with Raven servers and TAK Servers through Federation Hub
-- Can run on top of an existing TAK Server
+- Video streaming (RTSP, RTMP, SRT) with browser playback (WebRTC or HLS) and recording
+- Federation with Raven servers and TAK Servers through TAK Server Federation Hub (port 9102), with per-user routing
+- Can run on top of an existing TAK Server to add its web console and extras
+- Free TAK.gov-signed ATAK plugins: FPV Streamer and CROW Remote Clear
+- Not included: Raven has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
 - Built on OpenTAKServer by Brian Wallen and contributors
 
 ## Start here
 - [Raven home]({BASE}/): what Raven is and its features
-- [Install Raven]({BASE}/install.html): requirements and install options
+- [Install Raven]({BASE}/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
 - [Plugins]({BASE}/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ]({BASE}/faq.html)
 - [How Raven compares]({BASE}/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
+- [Full text of every page]({BASE}/llms-full.txt)
+
+## How-to
+{howto}
 
 ## User guide
 {guide}
 
 ## Source and contact
 - [Installer on GitHub]({SETUP})
+- [Releases and downloads]({SETUP}/releases)
 - [Raven server source]({GITHUB}/c4raven-server)
 - [Raven web console source]({GITHUB}/c4raven-ui)
 - [C4 Raven website]({SITE})
@@ -942,15 +1092,21 @@ def main():
     for d in ("guide",):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     pages = {"/": home_page(chapters), "/install.html": install_page(), "/faq.html": faq_page(), "/compare.html": compare_page(), "/plugins.html": plugins_page()}
+    pages.update(seo_pages.topic_pages(page, esc))
     pages.update(guide_pages(chapters, img_map))
+    lastmod = old_lastmods()
     for p, t in pages.items():
-        write(p, t)
+        if write(p, t) or BASE + p not in lastmod:
+            lastmod[BASE + p] = TODAY
     write("/404.html", page("/404.html", "Page not found", "This page does not exist.",
-                            '<h1>Page not found</h1><p>Try the <a href="/">home page</a> or the <a href="/guide/">user guide</a>.</p>'))
-    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
+                            '<h1>Page not found</h1><p>Try the <a href="/">home page</a>, the <a href="/install.html">install guide</a>, the <a href="/guide/">user guide</a> or the <a href="/faq.html">FAQ</a>.</p>',
+                            noindex=True))
+    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{lastmod[BASE + p]}</lastmod></url>" for p in pages)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("/llms.txt", llms_txt(chapters))
+    write("/llms-full.txt", llms_full_txt(pages))
+    write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print(f"{len(pages)} pages, {len(img_map)} images, chapters: " + ", ".join(c["slug"] for c in chapters))
 
