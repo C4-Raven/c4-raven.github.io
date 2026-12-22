@@ -621,7 +621,7 @@ FAQ = [
     ("What does Raven cost?",
      f'The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see <a href="{SITE}">c4raven.net</a>.'),
     ("Does Raven send data to C4 Raven?",
-     "No. A running Raven server sends no telemetry to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only contact is at install time: when an online install finishes, the installer downloads one small file from the GitHub release so installs show in the download count. Set RAVEN_INSTALL_COUNT=0 to skip it."),
+     "No. A running Raven server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from Raven's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all."),
     ("Who makes Raven?",
      "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven."),
     ("Where can I get help?",
