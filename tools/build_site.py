@@ -625,7 +625,9 @@ OTSGH = "https://github.com/brian7704/OpenTAKServer"
 OTSDOC = "https://docs.opentakserver.io"
 FTSDOC = "https://freetakteam.github.io/FreeTAKServer-User-Docs"
 
-# Sources for every non-Raven cell, keyed so footnotes and rows can point at them.
+COMPARE_CHECKED = "2026-12-22"  # bump when the comparison facts are re-checked
+
+# Sources for every non-Raven cell.
 COMPARE_SOURCES = [
     ("TAK Server Configuration Guide 5.7 (March 2026)", f"{TAKGH}/docs/TAK_Server_Configuration_Guide.pdf"),
     ("TAK Server Federation Hub README", f"{TAKGH}/docs/README_fedhub.md"),
@@ -647,69 +649,69 @@ COMPARE_SOURCES = [
 ]
 
 # Each row: (feature, Raven, TAK Server, OpenTAKServer, FreeTAKServer).
-# A cell is "y", "n", "?", "na", ("p", note), ("y", note) or ("n", note).
+# A cell is "y", "p", "n", "?", "na", or (mark, short qualifier shown under the mark).
 COMPARE_ROWS = [
     ("Install and updates", [
-        ("One-command install", "y", ("p", "Install the .rpm or .deb package, then finish in the web Setup Wizard."), "y", ("y", "ZeroTouch installer (Ansible).")),
-        ("Ubuntu", ("y", "24.04, 25.10 and 26.04."), ("y", "Ubuntu 22."), "y", ("y", "22.04.")),
-        ("Rocky, Alma or RHEL 9", ("y", "One-command install, or an online or offline bundle."), ("y", ".rpm package."), "?", "?"),
-        (".deb package", "y", "y", ("n", "Installs from PyPI; no .deb or .rpm is published."), ("n", "Installs with pip; no .deb or .rpm is published.")),
-        ("Containers (Docker or Podman)", "y", ("y", "Docker, plus hardened images on TAK.gov and IronBank."), ("p", "A Dockerfile is in the repo; the docs call the official image in development."), "y"),
+        ("One-command install", "y", ("p", "package + web wizard"), "y", ("y", "ZeroTouch")),
+        ("Ubuntu", ("y", "24.04–26.04"), ("y", "22.04"), "y", ("y", "22.04")),
+        ("Rocky, Alma or RHEL 9", "y", ("y", ".rpm"), "?", "?"),
+        (".deb package", "y", "y", ("n", "PyPI only"), ("n", "pip only")),
+        ("Containers (Docker or Podman)", "y", ("y", "incl. IronBank"), ("p", "image in development"), "y"),
         ("Offline bundle for networks with no internet", "y", "?", "?", "?"),
         ("Installs on top of an existing TAK Server", "y", "na", "?", "?"),
-        ("Documented upgrades", ("y", "Updater: run the same command again."), "y", "y", "y"),
+        ("Documented upgrades", "y", "y", "y", "y"),
     ]),
     ("Web console", [
         ("Web admin console", "y", "y", "y", "y"),
-        ("Server health dashboard", ("y", "Keeps the last hour of CPU, memory, disk and network history."), ("y", "Metrics dashboard."), "?", ("y", "CPU, RAM, disk and recent errors.")),
-        ("Live map in the browser", ("y", "Can be switched off for closed networks."), ("y", "WebTAK."), "y", ("y", "WebMap.")),
-        ("Users managed in the browser", ("y", "With a live online dot."), ("y", "User Management UI (file-based users)."), "y", "y"),
-        ("Groups", ("y", "With a visual Who Can See Whom view."), "y", "y", ("p", "Each user has a group; editing group permissions is listed as future work.")),
+        ("Server health dashboard", ("y", "1-hour history"), "y", "?", "y"),
+        ("Live map in the browser", ("y", "optional"), ("y", "WebTAK"), "y", ("y", "WebMap")),
+        ("Users managed in the browser", ("y", "online status"), "y", "y", "y"),
+        ("Groups", ("y", "Who Can See Whom view"), "y", "y", ("p", "one group per user")),
         ("Network page: radio networks, gateways, TAK and ICMP ping, disconnect", "y", "?", "?", "?"),
         ("Scheduled jobs, admin actions and error log in the browser", "y", "?", "?", "?"),
     ]),
     ("Devices and enrollment", [
-        ("Built-in certificate authority and enrollment", "y", ("y", "CA made with scripts; Certificate Enrollment for clients."), "y", ("p", "A certificate is made with each new user and sent as a data package.")),
-        ("QR-code enrollment", "y", "?", ("p", "ATAK and iTAK, but it needs a domain name with a trusted certificate."), ("p", "QR codes share a data package's link.")),
-        ("QR enrollment over a VPN or by IP address (no domain)", "y", "?", ("n", "The docs say QR enrollment needs a domain name with a trusted certificate."), "?"),
-        ("iTAK connection package", "y", "?", "?", ("y", "Certificate data packages for ATAK, iTAK and WinTAK.")),
+        ("Built-in certificate authority and enrollment", "y", ("y", "CA via scripts"), "y", ("p", "cert per user, as a package")),
+        ("QR-code enrollment", "y", "?", ("p", "needs a domain"), ("p", "package links only")),
+        ("QR enrollment over a VPN or by IP address (no domain)", "y", "?", ("n", "needs a domain"), "?"),
+        ("iTAK connection package", "y", "?", "?", "y"),
         ("Device profiles", "y", "y", "y", "?"),
         ("ATAK plugin update server", "y", "?", "y", "?"),
         ("Download official plugins from a linked TAK.gov account", "y", "?", "y", "?"),
-        ("Remote Clear: wipe a lost ATAK device", ("y", "With the free CROW Remote Clear plugin."), "?", "?", "?"),
+        ("Remote Clear: wipe a lost ATAK device", ("y", "free plugin"), "?", "?", "?"),
     ]),
     ("Maps and data", [
         ("Data packages", "y", "y", "y", "y"),
-        ("Data Sync (missions)", "y", ("y", "Mission Manager."), "y", ("p", "The Web Admin manual says Mission/Data Sync is not yet functional.")),
-        ("KML export", ("y", "Per mission."), "?", "?", ("y", "KML generation.")),
+        ("Data Sync (missions)", "y", "y", "y", ("p", "not yet functional")),
+        ("KML export", ("y", "per mission"), "?", "?", "y"),
         ("Alerts and CASEVAC page", "y", "?", "y", "?"),
-        ("Data retention settings", "y", ("y", "Data Retention Tool."), "y", "?"),
+        ("Data retention settings", "y", "y", "y", "?"),
     ]),
     ("Video", [
-        ("Video feeds shared with devices", "y", ("y", "Video Feed Manager."), "y", "y"),
-        ("Built-in video server", ("y", "MediaMTX: RTSP, RTMP and SRT."), "?", ("y", "MediaMTX."), ("p", "MediaMTX installed separately as a third-party server; feeds are added by hand.")),
-        ("Watch streams in the browser", ("y", "Low latency (WebRTC) or reliable (HLS)."), "?", "y", "?"),
+        ("Video feeds shared with devices", "y", "y", "y", "y"),
+        ("Built-in video server", ("y", "RTSP, RTMP, SRT"), "?", "y", ("p", "separate install")),
+        ("Watch streams in the browser", ("y", "WebRTC or HLS"), "?", "y", "?"),
         ("Record streams", "y", "?", "y", "?"),
     ]),
     ("Federation", [
-        ("Federation with other servers", ("y", "Raven and TAK Servers, through Federation Hub."), "y", ("p", "Initial federation support since 1.8.0, per its release notes; its docs still list federation as planned."), ("y", "FreeTAKServer and other TAK servers.")),
-        ("Federation Hub", ("y", "The installer sets up the TAK.gov Federation Hub for you."), ("y", "Federation Hub (beta), with its own web UI."), "?", "?"),
-        ("Federation set up from the web console", ("y", "Guided connect wizard for Raven and TAK Server partners."), ("y", "Federation pages in the Admin UI."), "?", "y"),
-        ("Choose which groups are shared", "y", ("y", "Federated group mapping."), "?", "?"),
-        ("Users routing: choose partners per user", "y", ("p", "Documented per group (federated group mapping), not per user."), "?", "?"),
+        ("Federation with other servers", "y", "y", ("p", "initial, since 1.8.0"), "y"),
+        ("Federation Hub", ("y", "installed for you"), ("y", "beta"), "?", "?"),
+        ("Federation set up from the web console", ("y", "guided wizard"), "y", "?", "y"),
+        ("Choose which groups are shared", "y", "y", "?", "?"),
+        ("Users routing: choose partners per user", "y", ("p", "per group only"), "?", "?"),
         ("Partner servers on a connection map", "y", "?", "?", "?"),
     ]),
     ("Security and administration", [
-        ("Two-factor sign-in to the web console", "y", "?", ("y", "Authenticator app or email."), "?"),
+        ("Two-factor sign-in to the web console", "y", "?", ("y", "app or email"), "?"),
         ("Login lockout and Cloudflare Turnstile", "y", "?", "?", "?"),
         ("New users must set their own password", "y", "?", "?", "?"),
         ("Read-only admin role, per-area access, IP and secret redaction", "y", "?", "?", "?"),
-        ("Revoke certificates in the web console", ("y", "With a reason and an audit note."), "y", "?", ("p", "Deleting the user invalidates the certificate.")),
+        ("Revoke certificates in the web console", ("y", "with reason"), "y", "?", ("p", "by deleting the user")),
         ("Audit log of admin actions", "y", "?", "?", "?"),
         ("Security audit page with findings", "y", "?", "?", "?"),
     ]),
     ("Clients and plugins", [
-        ("TAKX and CloudTAK sign-in", "y", "?", ("y", "CloudTAK and TAKX are listed."), "?"),
+        ("TAKX and CloudTAK sign-in", "y", "?", "y", "?"),
     ]),
 ]
 
@@ -730,15 +732,11 @@ COMPARE_MARKS = {
 
 
 def compare_tables():
-    notes = []
-
     def cell(c):
         kind, note = (c, None) if isinstance(c, str) else c
         mark = COMPARE_MARKS[kind][0]
         if note:
-            notes.append(note)
-            n = len(notes)
-            mark += f'<sup><a href="#n{n}" id="r{n}">{n}</a></sup>'
+            mark += f'<span class="cn">{esc(note)}</span>'
         return f"<td>{mark}</td>"
 
     head = '<tr><th scope="col">Feature</th><th scope="col">Raven</th><th scope="col">TAK Server</th><th scope="col">OpenTAKServer</th><th scope="col">FreeTAKServer</th></tr>'
@@ -749,12 +747,11 @@ def compare_tables():
             body = ('<tr><th scope="row">Clients named in its docs</th>'
                     + "".join(f'<td class="txt">{esc(t)}</td>' for t in COMPARE_CLIENTS) + "</tr>") + body
         out.append(f'<h3>{esc(section)}</h3>\n<div class="table-wrap"><table class="compare grid">{head}{body}</table></div>')
-    foot = "".join(f'<li id="n{i}">{esc(t)} <a href="#r{i}" aria-label="Back to the table">↩</a></li>' for i, t in enumerate(notes, 1))
-    return "\n".join(out), foot
+    return "\n".join(out)
 
 
 def compare_page():
-    tables, notes = compare_tables()
+    tables = compare_tables()
     legend = " · ".join(f"{m} {esc(t)}" for m, t in COMPARE_MARKS.values())
     sources = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for t, u in COMPARE_SOURCES)
     content = f"""
@@ -774,9 +771,6 @@ def compare_page():
 <p>Each mark comes from the project's own documentation, release notes or source code; links are under <a href="#sources">Sources</a>. "Not documented" means we could not find it in their docs, not that it is missing: tell us if we got one wrong.</p>
 <p class="legend">{legend}</p>
 {tables}
-
-<h3>Notes</h3>
-<ol class="notes small">{notes}</ol>
 
 <h2>Only in Raven</h2>
 <p>None of the other three document these:</p>
@@ -821,7 +815,7 @@ def compare_page():
 <h2 id="sources">Sources</h2>
 <ul class="small">{sources}</ul>
 
-<p class="small">Facts checked {TODAY}. Something out of date? Email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
+<p class="small">Facts checked {COMPARE_CHECKED}. Something out of date? Email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 """
     return page("/compare.html", "Raven vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison",
                 "Feature-by-feature comparison of the free Raven TAK server with TAK Server, OpenTAKServer and FreeTAKServer: install, web console, enrollment, video, federation, security and clients, with sources.",
