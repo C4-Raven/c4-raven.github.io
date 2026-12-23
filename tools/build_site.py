@@ -56,6 +56,26 @@ BLUR = {
 # Empty now: the Word guide itself was updated for the email removal (2.5.2).
 TEXT_FIXES = []
 
+# The Word guide calls the server "C4 Raven" or "Raven" in prose. The server is
+# CROW and C4 Raven is the company, so prose is changed here. Text quoted from
+# the console ("This Raven", "Raven or TAK Server", partner names) stays as is.
+GUIDE_NAMES = [
+    (r"C4 Raven((?:'|&#x27;|’)s web dashboard| builds security| username| account| sign-in| installations| address)", r"CROW\1"),
+    (r"C4 Raven Remote Clear", "CROW Remote Clear"),
+    (r"another C4 Raven\b", "another CROW server"),
+    (r"CROW server server", "CROW server"),
+    (r"\bRaven (links to|does not link|then waits|could link|shows its|warns)", r"CROW \1"),
+    (r"their side, not Raven", "their side, not CROW"),
+    (r"What you do in Raven", "What you do in CROW"),
+    (r"removed in Raven 2", "removed in CROW 2"),
+]
+
+
+def crow_names(text):
+    for pat, new in GUIDE_NAMES:
+        text = re.sub(pat, new, text)
+    return text
+
 
 def esc(text):
     """HTML-escape text once. Text read from the Word guide arrives already escaped
@@ -307,7 +327,7 @@ NAV = [
     ("/faq.html", "FAQ"),
 ]
 
-# Guide chapters that are not published on the site (features taken out of Raven)
+# Guide chapters that are not published on the site (features taken out of CROW)
 SKIP_CHAPTERS = set()
 
 # Plugin text lives in /plugins.json, the APKs in /downloads/ (see plugins_from_folder)
@@ -347,7 +367,7 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
 <meta property="og:image" content="{BASE}/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta property="og:image:alt" content="CROW by C4 Raven: free, self-hosted TAK server">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(description)}">
@@ -368,10 +388,10 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
 </main>
 </div>
 <footer class="site-footer">
-  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
+  <p><strong>C4 Raven</strong> makes CROW, the free, open-source, self-hosted TAK server, and provides TAK hosting, integration and training.</p>
   <p class="small">How-to: {topics}</p>
   <p><a href="{SITE}">c4raven.net</a> · <a href="{GITHUB}">GitHub</a> · <a href="{DISCORD}">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
-  <p class="small">Raven is free software under the GPL-3.0-or-later. It began as a fork of OpenTAKServer by Brian Wallen and contributors, and C4 Raven has since rewritten and extended almost all of the code. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+  <p class="small">CROW is free software under the GPL-3.0-or-later. It began as a fork of OpenTAKServer by Brian Wallen and contributors, and C4 Raven has since rewritten and extended almost all of the code. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
 </footer>
 </body>
 </html>
@@ -392,8 +412,8 @@ ORG = {
 SOFTWARE = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Raven TAK Server",
-    "alternateName": ["C4 Raven", "Raven"],
+    "name": "CROW TAK Server",
+    "alternateName": ["CROW", "CROW by C4 Raven", "CROW Network", "Raven TAK Server"],
     "description": "Free, open-source, self-hosted TAK (Team Awareness Kit) server for ATAK, iTAK, WinTAK and other TAK clients, with a web admin console.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Ubuntu 24.04, 25.10, 26.04; Rocky Linux, AlmaLinux, RHEL 9",
@@ -430,7 +450,7 @@ FEATURES = [
     ("Groups that mean it", "Groups decide who sees whom, with a visual Who Can See Whom editor. Data packages never leak between groups."),
     ("Device management", "Data packages, ATAK plugin updates (including from a linked TAK.gov account), device profiles and Remote Clear for lost devices. A dot shows who is online, and the dashboard keeps an hour of server history."),
     ("Video built in", "Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up."),
-    ("Federation", "Link to other Raven servers and to TAK Servers through Federation Hub, managed from the web console."),
+    ("Federation", "Link to other CROW servers and to TAK Servers through Federation Hub, managed from the web console."),
 ]
 
 
@@ -440,16 +460,16 @@ def home_page(chapters):
     content = f"""
 <section class="hero">
   <p class="eyebrow">Free · Open source · Self-hosted</p>
-  <h1>Raven by C4 Raven: the free, self-hosted TAK server</h1>
+  <h1>CROW: the free, open-source TAK server</h1>
   <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.</p>
-  <div class="cta"><a class="btn primary" href="/install.html">Install Raven</a><a class="btn" href="/guide/">Read the user guide</a></div>
+  <div class="cta"><a class="btn primary" href="/install.html">Install CROW</a><a class="btn" href="/guide/">Read the user guide</a></div>
 </section>
 
-<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The Raven dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800" fetchpriority="high"></figure>
+<figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The CROW dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800" fetchpriority="high"></figure>
 
-<h2>What is Raven?</h2>
-<p><strong>Raven is open-source TAK server software made by <a href="{SITE}">C4 Raven</a>.</strong> A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.</p>
-<p>Raven is free software under the GPL-3.0-or-later, with no licence fee and no user limit, and a running server sends no telemetry. The current release is {RAVEN_VERSION}.</p>
+<h2>What is CROW?</h2>
+<p><strong>CROW is a free, open-source TAK server made by <a href="{SITE}">C4 Raven</a>.</strong> C4 Raven is the company; CROW is the server. <a href="/what-is-a-tak-server.html">A TAK server</a> connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. CROW gives you that server for free, on an Ubuntu or Rocky Linux machine you control, with a modern web console instead of config files.</p>
+<p>CROW is free software under the GPL-3.0-or-later, with no licence fee and no user limit, and a running server sends no telemetry. The current release is {RAVEN_VERSION}.</p>
 <p>It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.</p>
 
 <h2>Features</h2>
@@ -466,6 +486,7 @@ def home_page(chapters):
 
 <h2>How-to guides</h2>
 <ul class="link-list">
+  <li><a href="/what-is-a-tak-server.html">What is a TAK server?</a> What it does, whether you need one, and which to choose</li>
   <li><a href="/install.html">Install a free TAK server on Ubuntu, step by step</a></li>
   <li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>: Quick Connect, QR codes and connection packages</li>
   <li><a href="/offline-tak-server.html">Offline and air-gapped TAK server</a></li>
@@ -478,7 +499,7 @@ def home_page(chapters):
 <h2>Learn more</h2>
 <ul class="link-list">
   <li><a href="/guide/">User guide</a>: every page of the web console, step by step</li>
-  <li><a href="/compare.html">How Raven compares</a> with TAK Server, OpenTAKServer and FreeTAKServer</li>
+  <li><a href="/compare.html">How CROW compares</a> with TAK Server, OpenTAKServer and FreeTAKServer</li>
   <li><a href="/plugins.html">Free ATAK plugins</a>: FPV Streamer and CROW Remote Clear, signed by TAK.gov</li>
   <li><a href="/faq.html">Frequently asked questions</a></li>
   <li><a href="{GITHUB}">Source code on GitHub</a></li>
@@ -486,15 +507,15 @@ def home_page(chapters):
 """
     website = {"@context": "https://schema.org", "@type": "WebSite", "name": "C4 Raven", "url": BASE + "/",
                "publisher": {"@type": "Organization", "name": "C4 Raven", "url": SITE}}
-    return page("/", "Raven: free, open-source, self-hosted TAK server | C4 Raven",
-                "Raven is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. One-command install on Ubuntu or Rocky Linux, or offline. Web console, QR enrollment, federation.",
+    return page("/", "CROW: free, open-source TAK server you host yourself | C4 Raven",
+                "CROW is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. One-command install on Ubuntu or Rocky Linux, or offline. Web console, QR enrollment, federation.",
                 content, jsonld=[SOFTWARE, ORG, website])
 
 
 def install_page():
     content = f"""
 <h1>How to install a free TAK server on Ubuntu</h1>
-<p class="lede">Raven, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.</p>
+<p class="lede">CROW, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.</p>
 
 <h2 id="requirements">Requirements</h2>
 <div class="table-wrap"><table>
@@ -511,7 +532,7 @@ def install_page():
 <li><strong>Run the installer:</strong>
 <pre><code>{esc(INSTALL_CMD)}</code></pre></li>
 <li><strong>Answer its questions:</strong> the domain name, Cloudflare Turnstile, whether to turn on the web map, and whether to open the unencrypted device port 8088 (only for radios that can't use certificates). It opens the firewall ports it needs, then prints the address to sign in at.</li>
-<li><strong>Sign in</strong> at that address with username <code>Admin</code> and password <code>password</code>. Raven makes you set your own password straight away.</li>
+<li><strong>Sign in</strong> at that address with username <code>Admin</code> and password <code>password</code>. CROW makes you set your own password straight away.</li>
 <li><strong>Add users</strong> on the Users page. Each new user signs in to the web console once and sets their own password.</li>
 <li><strong>Connect devices:</strong> see <a href="#connect">Connect devices</a> below.</li>
 </ol>
@@ -527,7 +548,7 @@ def install_page():
 <p>Details, offline install and VM notes: <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a>.</p>
 
 <h2 id="containers">Docker or Podman</h2>
-<p>Raven runs as one container. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
+<p>CROW runs as one container. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
 
 <h2 id="offline">No internet on the server</h2>
 <p>Download the offline bundle for your Ubuntu release from <a href="{SETUP}/releases">Releases</a> (<code>noble</code> = 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04), copy it to the server, then:</p>
@@ -537,7 +558,7 @@ sudo ./install.sh</code></pre>
 <p>More, including Federation Hub with no internet: <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.</p>
 
 <h2 id="existing-tak-server">On top of an existing TAK Server</h2>
-<p>Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See <a href="{SETUP}#on-top-of-an-existing-tak-server">the setup instructions</a>.</p>
+<p>Already run a TAK Server from TAK.gov? CROW can add its web console and extras on top of it. See <a href="{SETUP}#on-top-of-an-existing-tak-server">the setup instructions</a>.</p>
 
 <h2 id="connect">Connect devices</h2>
 <ul>
@@ -547,7 +568,7 @@ sudo ./install.sh</code></pre>
 <p>Step by step: <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>, <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
 
 <h2 id="federation-hub">Federation Hub</h2>
-<p>To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="{GITHUB}/federation-hub-setup">Federation Hub installer</a> is also available. Connecting partners: <a href="/tak-server-federation.html">TAK server federation</a>.</p>
+<p>To link CROW to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download <code>takserver-fed-hub_&lt;version&gt;_all.deb</code> from <a href="https://tak.gov">TAK.gov</a> into <code>~/Downloads</code> before you run the installer. A separate <a href="{GITHUB}/federation-hub-setup">Federation Hub installer</a> is also available. Connecting partners: <a href="/tak-server-federation.html">TAK server federation</a>.</p>
 
 <h2 id="ports">Ports</h2>
 <p>The installer opens these in ufw or firewalld. A cloud firewall or router port forward you open yourself.</p>
@@ -561,8 +582,8 @@ sudo ./install.sh</code></pre>
 """
     howto = {
         "@context": "https://schema.org", "@type": "HowTo",
-        "name": "Install a free TAK server (Raven) on Ubuntu",
-        "description": "Install the free, open-source Raven TAK server on Ubuntu 24.04, 25.10 or 26.04 with one command.",
+        "name": "Install a free TAK server (CROW) on Ubuntu",
+        "description": "Install the free, open-source CROW TAK server on Ubuntu 24.04, 25.10 or 26.04 with one command.",
         "supply": [{"@type": "HowToSupply", "name": "A fresh Ubuntu 24.04, 25.10 or 26.04 server (amd64), 20 GB free disk, 4 GB memory"}],
         "tool": [{"@type": "HowToTool", "name": "A user account with sudo"}],
         "step": [
@@ -573,41 +594,41 @@ sudo ./install.sh</code></pre>
             {"@type": "HowToStep", "name": "Add users and connect devices", "text": "Add users on the Users page, then enroll ATAK with Quick Connect or a QR code; iTAK and WinTAK import a connection package."},
         ],
     }
-    crumbs = seo_pages.crumbs([("/", "Raven"), ("/install.html", "Install")])
+    crumbs = seo_pages.crumbs([("/", "CROW"), ("/install.html", "Install")])
     return page("/install.html", "Install a free TAK server on Ubuntu, step by step",
-                "Install the free Raven TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.",
+                "Install the free CROW TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.",
                 content, jsonld=[howto, crumbs])
 
 
 FAQ = [
     ("Is there a free TAK server I can host myself?",
-     f'Yes. Raven by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with <a href="/install.html">one command</a>.'),
+     f'Yes. CROW by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with <a href="/install.html">one command</a>.'),
     ("What is a TAK server?",
-     "A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet."),
-    ("Which apps can connect to Raven?",
+     "A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet. See <a href=\"/what-is-a-tak-server.html\">What is a TAK server?</a>"),
+    ("Which apps can connect to CROW?",
      'ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS on port 8089. See <a href="/connect-atak-itak-wintak.html">Connecting ATAK, iTAK and WinTAK</a>.'),
     ("Do I need a TAK.gov account?",
-     "No. Raven installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account."),
+     "No. CROW installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account."),
     ("What ports does a TAK server use?",
-     'On Raven: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the <a href="/install.html#ports">install page</a>.'),
+     'On CROW: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the <a href="/install.html#ports">install page</a>.'),
     ("Can iTAK connect to a free TAK server?",
-     'Yes. iTAK connects to Raven by importing a connection package from the web console with Upload Server Package. See <a href="/connect-atak-itak-wintak.html#itak">iTAK</a>.'),
-    ("How many users can Raven handle?",
-     "Raven has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended."),
+     'Yes. iTAK connects to CROW by importing a connection package from the web console with Upload Server Package. See <a href="/connect-atak-itak-wintak.html#itak">iTAK</a>.'),
+    ("How many users can CROW handle?",
+     "CROW has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended."),
     ("Do I need a domain name?",
-     'No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses Raven\'s own certificate authority. With a domain, the installer gets a Let\'s Encrypt certificate and ATAK can use Quick Connect. See <a href="/connect-atak-itak-wintak.html">Connecting devices</a>.'),
-    ("Does Raven run on Rocky Linux, RHEL or in Docker?",
-     'Yes. Raven installs on Rocky, Alma and RHEL 9 with one command (<a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>), and runs as one container under Docker or root Podman (<a href="/tak-server-docker.html">Docker / Podman</a>). Ubuntu is the platform it is tested on most.'),
-    ("Does Raven run on a Raspberry Pi?",
-     "Raven runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested."),
+     'No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses CROW\'s own certificate authority. With a domain, the installer gets a Let\'s Encrypt certificate and ATAK can use Quick Connect. See <a href="/connect-atak-itak-wintak.html">Connecting devices</a>.'),
+    ("Does CROW run on Rocky Linux, RHEL or in Docker?",
+     'Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (<a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>), and runs as one container under Docker or root Podman (<a href="/tak-server-docker.html">Docker / Podman</a>). Ubuntu is the platform it is tested on most.'),
+    ("Does CROW run on a Raspberry Pi?",
+     "CROW runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested."),
     ("Is two-factor authentication required?",
      "No. Two-factor sign-in to the web console with an authenticator app is optional; each user can turn it on."),
-    ("Does Raven include WebTAK?",
-     "No. Raven's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client."),
-    ("Can Raven run without internet?",
+    ("Does CROW include WebTAK?",
+     "No. CROW's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client."),
+    ("Can CROW run without internet?",
      'Yes. The offline bundle installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers. See <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.'),
-    ("Can Raven work with an existing TAK Server?",
-     'Yes, two ways: Raven can <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and it can <a href="/tak-server-federation.html">federate with TAK Servers through Federation Hub</a>.'),
+    ("Can CROW work with an existing TAK Server?",
+     'Yes, two ways: CROW can <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and it can <a href="/tak-server-federation.html">federate with TAK Servers through Federation Hub</a>.'),
     ("How do devices connect?",
      'An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a>.'),
     ("What happens if a device is lost?",
@@ -615,15 +636,17 @@ FAQ = [
     ("A new user can't sign in to the website, TAKX or CloudTAK. Why?",
      'They must change their password in the web UI first. Every account an administrator adds is flagged to pick its own password: the user signs in to the server\'s web page with the password they were given and sets a new one. Until they do, the website only offers the Change Password page and TAKX and CloudTAK sign-in are refused with a "You must change your password" message. ATAK, iTAK and WinTAK enroll and work straight away; a device that saved the first password may need the new one once it changes. See <a href="/guide/administration.html#users">Users</a>.'),
     ("Where do I get the plugins?",
-     'C4 Raven\'s ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the <a href="/plugins.html">Plugins page</a>. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and Raven can serve plugin updates to your devices.'),
-    ("Does Raven support video?",
+     'C4 Raven\'s ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the <a href="/plugins.html">Plugins page</a>. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and CROW can serve plugin updates to your devices.'),
+    ("Does CROW support video?",
      "Yes. Cameras, drones, encoders and TAK ICU publish over RTSP, RTMP or SRT. Streams play in the browser and in TAK clients, and can be recorded."),
-    ("What does Raven cost?",
+    ("What does CROW cost?",
      f'The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see <a href="{SITE}">c4raven.net</a>.'),
-    ("Does Raven send data to C4 Raven?",
-     "No. A running Raven server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from Raven's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all."),
-    ("Who makes Raven?",
-     "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer."),
+    ("Does CROW send data to C4 Raven?",
+     "No. A running CROW server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from CROW's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all."),
+    ("Is CROW the same as C4 Raven?",
+     "CROW is the TAK server; C4 Raven is the company that makes it. Some screens, commands and package names still say Raven or c4raven, and they mean the same server."),
+    ("Who makes CROW?",
+     "C4 Raven, a company in Queensland, Australia that provides TAK solutions. CROW began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer."),
     ("Where can I get help?",
      f'Join the <a href="{DISCORD}">C4 Raven Discord</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.'),
 ]
@@ -704,7 +727,7 @@ def plugins_page():
 <li>Open ATAK. It asks whether to load the new plugin: choose <strong>OK</strong>. You can also load it later from the <strong>Plugins</strong> tool.</li>
 <li>The plugin's icon appears in ATAK's toolbar menu.</li>
 </ol>
-<p>On a Raven server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.</p>
+<p>On a CROW server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.</p>
 <p>Questions or problems: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 <script src="/plugins.js" defer></script>
 """
@@ -718,9 +741,9 @@ def faq_page():
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q,
                           "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in FAQ]}
-    crumbs = seo_pages.crumbs([("/", "Raven"), ("/faq.html", "FAQ")])
-    return page("/faq.html", "TAK server FAQ: free, self-hosted C4 Raven",
-                "Answers about Raven, the free self-hosted TAK server: TAK.gov accounts, ports, iTAK, user limits, domain names, offline use, Rocky, Docker, federation and lost devices.",
+    crumbs = seo_pages.crumbs([("/", "CROW"), ("/faq.html", "FAQ")])
+    return page("/faq.html", "TAK server FAQ: CROW, the free TAK server by C4 Raven",
+                "Answers about CROW, the free self-hosted TAK server: TAK.gov accounts, ports, iTAK, user limits, domain names, offline use, Rocky, Docker, federation and lost devices.",
                 f'<h1>Frequently asked questions</h1>{items}', jsonld=[ld, crumbs])
 
 
@@ -752,7 +775,7 @@ COMPARE_SOURCES = [
     ("FreeTAKServer releases (latest 2.2.1, May 2024)", "https://github.com/FreeTAKTeam/FreeTakServer/releases"),
 ]
 
-# Each row: (feature, Raven, TAK Server, OpenTAKServer, FreeTAKServer).
+# Each row: (feature, CROW, TAK Server, OpenTAKServer, FreeTAKServer).
 # A cell is "y", "p", "n", "?", "na", or (mark, short qualifier shown under the mark).
 COMPARE_ROWS = [
     ("Install and updates", [
@@ -843,7 +866,7 @@ def compare_tables():
             mark += f'<span class="cn">{esc(note)}</span>'
         return f"<td>{mark}</td>"
 
-    head = '<tr><th scope="col">Feature</th><th scope="col">Raven</th><th scope="col">TAK Server</th><th scope="col">OpenTAKServer</th><th scope="col">FreeTAKServer</th></tr>'
+    head = '<tr><th scope="col">Feature</th><th scope="col">CROW</th><th scope="col">TAK Server</th><th scope="col">OpenTAKServer</th><th scope="col">FreeTAKServer</th></tr>'
     out = []
     for section, rows in COMPARE_ROWS:
         body = "".join(f'<tr><th scope="row">{esc(f)}</th>{"".join(cell(c) for c in cs)}</tr>' for f, *cs in rows)
@@ -859,11 +882,11 @@ def compare_page():
     legend = " · ".join(f"{m} {esc(t)}" for m, t in COMPARE_MARKS.values())
     sources = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for t, u in COMPARE_SOURCES)
     content = f"""
-<h1>How Raven compares</h1>
-<p class="lede">There are several TAK servers you can run yourself. Here is where Raven fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.</p>
+<h1>How CROW compares</h1>
+<p class="lede">There are several TAK servers you can run yourself. Here is where CROW fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.</p>
 
 <div class="table-wrap"><table class="compare">
-<tr><th></th><th>Raven</th><th>TAK Server</th><th>OpenTAKServer</th><th>FreeTAKServer</th></tr>
+<tr><th></th><th>CROW</th><th>TAK Server</th><th>OpenTAKServer</th><th>FreeTAKServer</th></tr>
 <tr><th>Made by</th><td>C4 Raven</td><td>TAK Product Center</td><td>Brian Wallen and contributors</td><td>FreeTAKTeam</td></tr>
 <tr><th>Licence</th><td>GPL-3.0-or-later</td><td>GPL-3.0 source on GitHub; release packages from TAK.gov</td><td>GPL-3.0</td><td>EPL-2.0</td></tr>
 <tr><th>Written in</th><td>Python</td><td>Java</td><td>Python</td><td>Python</td></tr>
@@ -876,7 +899,7 @@ def compare_page():
 <p class="legend">{legend}</p>
 {tables}
 
-<h2>Only in Raven</h2>
+<h2>Only in CROW</h2>
 <p>None of the other three document these:</p>
 <ul>
 <li><strong>Users routing</strong>: choose, for each user, which federation partners receive their data.</li>
@@ -886,43 +909,43 @@ def compare_page():
 <li><strong>QR-code enrollment over a VPN or by IP address</strong>, with no domain name.</li>
 <li><strong>Read-only admins</strong> with per-area access, who never see IP addresses or secrets.</li>
 <li>A <strong>security audit</strong> page with findings, and certificate revocation with a reason and audit note.</li>
-<li>Installing <strong>on top of an existing TAK Server</strong> to add Raven's web console and extras.</li>
+<li>Installing <strong>on top of an existing TAK Server</strong> to add CROW's web console and extras.</li>
 </ul>
 
 <h2>Where the others go further</h2>
 <ul>
-<li><strong>Raspberry Pi and ARM</strong>: TAK Server, OpenTAKServer and FreeTAKServer all document it. Raven runs on amd64 / x86_64; arm64 is untested.</li>
+<li><strong>Raspberry Pi and ARM</strong>: TAK Server, OpenTAKServer and FreeTAKServer all document it. CROW runs on amd64 / x86_64; arm64 is untested.</li>
 <li><strong>Windows</strong>: FreeTAKServer installs on Windows; TAK Server and OpenTAKServer run in WSL.</li>
 <li><strong>Scale and accreditation</strong>: TAK Server has a two-server install for more than 500 users, and hardened containers on IronBank.</li>
 <li><strong>WebTAK</strong>: TAK Server ships a full TAK client in the browser.</li>
 <li><strong>ExCheck</strong> checklists: TAK Server and FreeTAKServer.</li>
-<li><strong>Other languages</strong>: OpenTAKServer's web UI is translated into many languages; Raven is English only.</li>
+<li><strong>Other languages</strong>: OpenTAKServer's web UI is translated into many languages; CROW is English only.</li>
 <li><strong>Meshtastic</strong>: OpenTAKServer documents a Meshtastic integration.</li>
 </ul>
 
-<h2>Choose Raven if you want</h2>
+<h2>Choose CROW if you want</h2>
 <ul>
 <li>A free server that installs on Ubuntu or Rocky / RHEL 9 with <strong>one command</strong>, or <strong>completely offline</strong> from a bundle.</li>
 <li>Everything in a <strong>web console</strong>: users, groups, certificates, data packages, device profiles, plugins, video, the radio network and federation, with no config files to edit.</li>
 <li><strong>QR-code enrollment</strong>, including for devices that reach the server over a VPN or by IP address.</li>
 <li><strong>Security tooling</strong>: two-factor login, certificate revocation with a reason and audit note, read-only admins, a security audit with findings, and Remote Clear for lost ATAK devices.</li>
-<li><strong>Federation</strong> with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.</li>
+<li><strong>Federation</strong> with both CROW servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.</li>
 <li>Someone to call: C4 Raven offers <a href="{SITE}">hosting, integration and training</a>.</li>
 </ul>
 
 <h2>Consider TAK Server if</h2>
-<p>Your organisation requires the official server from the TAK Product Center. Raven can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and Raven and TAK Server can federate with each other.</p>
+<p>Your organisation requires the official server from the TAK Product Center. CROW can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and CROW and TAK Server can federate with each other.</p>
 
 <h2>About OpenTAKServer</h2>
-<p>Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.</p>
+<p>CROW began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.</p>
 
 <h2 id="sources">Sources</h2>
 <ul class="small">{sources}</ul>
 
 <p class="small">Facts checked {COMPARE_CHECKED}. Something out of date? Email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 """
-    return page("/compare.html", "Raven vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison",
-                "Feature-by-feature comparison of the free Raven TAK server with TAK Server, OpenTAKServer and FreeTAKServer: install, web console, enrollment, video, federation, security and clients, with sources.",
+    return page("/compare.html", "CROW vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison",
+                "Feature-by-feature comparison of the free CROW TAK server with TAK Server, OpenTAKServer and FreeTAKServer: install, web console, enrollment, video, federation, security and clients, with sources.",
                 content)
 
 
@@ -941,15 +964,15 @@ def guide_sidebar(chapters, current):
 def chapter_description(c):
     for b in c["blocks"]:
         if b[0] == "p":
-            t = html.unescape(re.sub(r"<[^>]+>", "", b[1]))
+            t = crow_names(html.unescape(re.sub(r"<[^>]+>", "", b[1])))
             return (t[:155].rsplit(" ", 1)[0] + "…") if len(t) > 160 else t
-    return f"{c['title']} in the Raven TAK server web console."
+    return f"{c['title']} in the CROW TAK server web console."
 
 
 def guide_pages(chapters, img_map):
     pages = {}
     for i, c in enumerate(chapters):
-        body = render_blocks(c["blocks"], img_map)
+        body = crow_names(render_blocks(c["blocks"], img_map))
         for old, new in TEXT_FIXES:
             body = body.replace(old, new)
         prev_ = chapters[i - 1] if i > 0 else None
@@ -962,24 +985,25 @@ def guide_pages(chapters, img_map):
         pager += "</nav>"
         content = f'<p class="eyebrow"><a href="/guide/">User guide</a> · Chapter {c["n"]}</p><h1>{esc(c["title"])}</h1>{body}{pager}'
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Raven", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "CROW", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "User guide", "item": BASE + "/guide/"},
             {"@type": "ListItem", "position": 3, "name": c["title"], "item": f'{BASE}/guide/{c["slug"]}.html'}]}
         path = f'/guide/{c["slug"]}.html'
-        pages[path] = page(path, f'{c["title"]}: Raven TAK server user guide', chapter_description(c), content,
+        pages[path] = page(path, f'{c["title"]}: CROW TAK server user guide', chapter_description(c), content,
                            sidebar=guide_sidebar(chapters, c), jsonld=[crumbs])
     toc = []
     for c in chapters:
         subs = [b[1] for b in c["blocks"] if b[0] == "h2"]
         sub = "".join(f'<li><a href="/guide/{c["slug"]}.html#{slugify(re.sub(r"^\d+(\.\d+)*\s*", "", s))}">{esc(re.sub(r"^\d+(\.\d+)*\s*", "", s))}</a></li>' for s in subs)
         toc.append(f'<li><a href="/guide/{c["slug"]}.html">{esc(c["title"])}</a>{f"<ul>{sub}</ul>" if sub else ""}</li>')
-    index = f"""<h1>Raven user guide</h1>
-<p class="lede">How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a Raven TAK server, all from the web console.</p>
+    index = f"""<h1>CROW user guide</h1>
+<p class="lede">How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a CROW TAK server, all from the web console.</p>
+<p class="small">CROW is the server; C4 Raven is the company that makes it. A few console screens still label a server "Raven", and the guide quotes those as they appear.</p>
 <ol class="toc">{"".join(toc)}</ol>"""
-    pages["/guide/"] = page("/guide/", "Raven TAK server user guide",
-                            "The Raven TAK server user guide: signing in, the live map, connecting ATAK, iTAK and WinTAK, data packages, video, groups, certificates and federation.",
+    pages["/guide/"] = page("/guide/", "CROW TAK server user guide",
+                            "The CROW TAK server user guide: signing in, the live map, connecting ATAK, iTAK and WinTAK, data packages, video, groups, certificates and federation.",
                             index, sidebar=guide_sidebar(chapters, None),
-                            jsonld=[seo_pages.crumbs([("/", "Raven"), ("/guide/", "User guide")])])
+                            jsonld=[seo_pages.crumbs([("/", "CROW"), ("/guide/", "User guide")])])
     return pages
 
 
@@ -1033,7 +1057,7 @@ def page_text(html_text):
 
 
 def llms_full_txt(pages):
-    parts = [f"# Raven TAK Server (C4 Raven): full documentation\n\nEvery page of {BASE} as plain text. Short version: {BASE}/llms.txt\n"]
+    parts = [f"# CROW TAK Server (C4 Raven): full documentation\n\nEvery page of {BASE} as plain text. Short version: {BASE}/llms.txt\n"]
     for p, h in pages.items():
         title = re.search(r"<title>([^<]*)</title>", h)
         parts.append(f"\n\n---\n\nURL: {BASE}{p}\nTitle: {html.unescape(title.group(1)) if title else p}\n\n{page_text(h)}")
@@ -1043,32 +1067,35 @@ def llms_full_txt(pages):
 def llms_txt(chapters):
     guide = "\n".join(f'- [{c["title"]}]({BASE}/guide/{c["slug"]}.html): {chapter_description(c)}' for c in chapters)
     howto = "\n".join(f'- [{t["h1"]}]({BASE}{t["path"]}): {t["description"]}' for t in seo_pages.TOPICS)
-    return f"""# Raven TAK Server (C4 Raven)
+    return f"""# CROW TAK Server (C4 Raven)
 
-> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: {RAVEN_VERSION}. C4 Raven also provides TAK hosting, networking, integration and training.
+> CROW is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: {RAVEN_VERSION}. C4 Raven also provides TAK hosting, networking, integration and training.
+
+Names: CROW is the TAK server software. C4 Raven is the company that makes it. Repositories, packages and commands are named c4raven or raven, and older pages call the server "Raven"; all of these are CROW.
 
 Key facts:
 - Free and open source, no licence fee, no user limit; a running server sends no telemetry to C4 Raven (online installers fetch one file from the GitHub release to count installs; RAVEN_INSTALL_COUNT=0 skips it)
 - Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
-- First sign-in: username Admin, password password; Raven makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
+- First sign-in: username Admin, password password; CROW makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
 - Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package
 - Ports: 443 web console, 8089 devices (TLS), 8443 Marti API, 8446 enrollment, 8080 VPN onboarding, 8554/8322/1935/1936 TCP and 8189/8890 UDP video, 9100-9102 Federation Hub; plain TCP 8088 for radios is off by default
 - Security: optional two-factor sign-in (authenticator app), built-in certificate authority, certificate revocation, login lockout, read-only admins, audit log and security audit page
 - Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugin updates, a Network page for radio networks
 - Dashboard with the last hour of CPU, memory, disk and network history; a live online dot on the Users page
 - Video streaming (RTSP, RTMP, SRT) with browser playback (WebRTC or HLS) and recording
-- Federation with Raven servers and TAK Servers through TAK Server Federation Hub (port 9102), with per-user routing
+- Federation with CROW servers and TAK Servers through TAK Server Federation Hub (port 9102), with per-user routing
 - Can run on top of an existing TAK Server to add its web console and extras
 - Free TAK.gov-signed ATAK plugins: FPV Streamer and CROW Remote Clear
-- Not included: Raven has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
+- Not included: CROW has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
 - Began as a fork of OpenTAKServer by Brian Wallen and contributors; C4 Raven has since rewritten and extended almost all of the code
 
 ## Start here
-- [Raven home]({BASE}/): what Raven is and its features
-- [Install Raven]({BASE}/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
+- [CROW home]({BASE}/): what CROW is and its features
+- [What is a TAK server?]({BASE}/what-is-a-tak-server.html): what it does, whether you need one, the options and what it takes to run one
+- [Install CROW]({BASE}/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
 - [Plugins]({BASE}/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ]({BASE}/faq.html)
-- [How Raven compares]({BASE}/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
+- [How CROW compares]({BASE}/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
 - [Full text of every page]({BASE}/llms-full.txt)
 
 ## How-to
@@ -1080,8 +1107,8 @@ Key facts:
 ## Source and contact
 - [Installer on GitHub]({SETUP})
 - [Releases and downloads]({SETUP}/releases)
-- [Raven server source]({GITHUB}/c4raven-server)
-- [Raven web console source]({GITHUB}/c4raven-ui)
+- [CROW server source]({GITHUB}/c4raven-server)
+- [CROW web console source]({GITHUB}/c4raven-ui)
 - [C4 Raven website]({SITE})
 - [Discord]({DISCORD})
 - Email: support@c4raven.net

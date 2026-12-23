@@ -1,4 +1,4 @@
-# Raven TAK Server (C4 Raven): full documentation
+# CROW TAK Server (C4 Raven): full documentation
 
 Every page of https://c4-raven.github.io as plain text. Short version: https://c4-raven.github.io/llms.txt
 
@@ -6,21 +6,21 @@ Every page of https://c4-raven.github.io as plain text. Short version: https://c
 ---
 
 URL: https://c4-raven.github.io/
-Title: Raven: free, open-source, self-hosted TAK server | C4 Raven
+Title: CROW: free, open-source TAK server you host yourself | C4 Raven
 
 Free · Open source · Self-hosted
 
-# Raven by C4 Raven: the free, self-hosted TAK server
+# CROW: the free, open-source TAK server
 
 Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.
 
-Install Raven · Read the user guide
+Install CROW · Read the user guide
 
-## What is Raven?
+## What is CROW?
 
-Raven is open-source TAK server software made by C4 Raven. A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. Raven gives you that server for free, on an Ubuntu machine you control, with a modern web console instead of config files.
+CROW is a free, open-source TAK server made by C4 Raven. C4 Raven is the company; CROW is the server. A TAK server connects TAK apps such as ATAK (Android), iTAK (iPhone and iPad) and WinTAK (Windows) so a team shares positions, chat, markers, files, missions and video in real time. CROW gives you that server for free, on an Ubuntu or Rocky Linux machine you control, with a modern web console instead of config files.
 
-Raven is free software under the GPL-3.0-or-later, with no licence fee and no user limit, and a running server sends no telemetry. The current release is 2.5.29.
+CROW is free software under the GPL-3.0-or-later, with no licence fee and no user limit, and a running server sends no telemetry. The current release is 2.5.29.
 
 It is built for government, defence, emergency services and commercial teams, and anyone who needs situational awareness on their own infrastructure, including networks with no internet at all.
 
@@ -51,7 +51,7 @@ Data packages, ATAK plugin updates (including from a linked TAK.gov account), de
 Publish over RTSP, RTMP or SRT, watch in the browser, and record, with no separate video server to set up.
 
 ### Federation
-Link to other Raven servers and to TAK Servers through Federation Hub, managed from the web console.
+Link to other CROW servers and to TAK Servers through Federation Hub, managed from the web console.
 
 ## Install in one command
 
@@ -68,6 +68,8 @@ The installer asks a few questions, then prints the address to sign in at. Sign 
 C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. Contact C4 Raven or email support@c4raven.net. Community help is on Discord.
 
 ## How-to guides
+
+- What is a TAK server? What it does, whether you need one, and which to choose
 
 - Install a free TAK server on Ubuntu, step by step
 
@@ -87,7 +89,7 @@ C4 Raven also provides hosted TAK Server access, TAK networking, implementation 
 
 - User guide: every page of the web console, step by step
 
-- How Raven compares with TAK Server, OpenTAKServer and FreeTAKServer
+- How CROW compares with TAK Server, OpenTAKServer and FreeTAKServer
 
 - Free ATAK plugins: FPV Streamer and CROW Remote Clear, signed by TAK.gov
 
@@ -102,7 +104,7 @@ Title: Install a free TAK server on Ubuntu, step by step | C4 Raven
 
 # How to install a free TAK server on Ubuntu
 
-Raven, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.
+CROW, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.
 
 ## Requirements
 
@@ -126,7 +128,7 @@ curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/maste
 
 - Answer its questions: the domain name, Cloudflare Turnstile, whether to turn on the web map, and whether to open the unencrypted device port 8088 (only for radios that can't use certificates). It opens the firewall ports it needs, then prints the address to sign in at.
 
-- Sign in at that address with username Admin and password password. Raven makes you set your own password straight away.
+- Sign in at that address with username Admin and password password. CROW makes you set your own password straight away.
 
 - Add users on the Users page. Each new user signs in to the web console once and sets their own password.
 
@@ -150,7 +152,7 @@ Details, offline install and VM notes: TAK server on Rocky Linux, AlmaLinux and 
 
 ## Docker or Podman
 
-Raven runs as one container. See TAK server in Docker or Podman.
+CROW runs as one container. See TAK server in Docker or Podman.
 
 ## No internet on the server
 
@@ -164,7 +166,7 @@ More, including Federation Hub with no internet: Offline and air-gapped TAK serv
 
 ## On top of an existing TAK Server
 
-Already run a TAK Server from TAK.gov? Raven can add its web console and extras on top of it. See the setup instructions.
+Already run a TAK Server from TAK.gov? CROW can add its web console and extras on top of it. See the setup instructions.
 
 ## Connect devices
 
@@ -176,7 +178,7 @@ Step by step: Connect ATAK, iTAK and WinTAK, Connecting a TAK device and Enrolli
 
 ## Federation Hub
 
-To link Raven to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download takserver-fed-hub_<version>_all.deb from TAK.gov into ~/Downloads before you run the installer. A separate Federation Hub installer is also available. Connecting partners: TAK server federation.
+To link CROW to other TAK servers, the installer can also set up TAK Server Federation Hub. Federation Hub is licensed by TAK.gov, so download takserver-fed-hub_<version>_all.deb from TAK.gov into ~/Downloads before you run the installer. A separate Federation Hub installer is also available. Connecting partners: TAK server federation.
 
 ## Ports
 
@@ -213,51 +215,51 @@ Everything else, including troubleshooting, is in the setup repository on GitHub
 ---
 
 URL: https://c4-raven.github.io/faq.html
-Title: TAK server FAQ: free, self-hosted C4 Raven
+Title: TAK server FAQ: CROW, the free TAK server by C4 Raven
 
 # Frequently asked questions
 
 ## Is there a free TAK server I can host myself?
-Yes. Raven by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with one command.
+Yes. CROW by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with one command.
 
 ## What is a TAK server?
-A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet.
+A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet. See What is a TAK server?
 
-## Which apps can connect to Raven?
+## Which apps can connect to CROW?
 ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS on port 8089. See Connecting ATAK, iTAK and WinTAK.
 
 ## Do I need a TAK.gov account?
-No. Raven installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account.
+No. CROW installs from GitHub with no account. A TAK.gov account is only needed for optional licensed extras such as Federation Hub and downloading official ATAK plugins. C4 Raven's own plugins need no account.
 
 ## What ports does a TAK server use?
-On Raven: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the install page.
+On CROW: 443 for the web console, 8089 for ATAK, iTAK and WinTAK (TLS), 8443 for the Marti API, 8446 for certificate enrollment, 8080 for VPN / IP onboarding, 8554, 8322, 1935 and 1936 (TCP) and 8189 and 8890 (UDP) for video, and 9100 to 9102 for Federation Hub. The installer opens them. The full table is on the install page.
 
 ## Can iTAK connect to a free TAK server?
-Yes. iTAK connects to Raven by importing a connection package from the web console with Upload Server Package. See iTAK.
+Yes. iTAK connects to CROW by importing a connection package from the web console with Upload Server Package. See iTAK.
 
-## How many users can Raven handle?
-Raven has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended.
+## How many users can CROW handle?
+CROW has no user or device limit and no per-user licence. How many devices one server handles depends on its hardware and network; 4 GB of memory is recommended.
 
 ## Do I need a domain name?
-No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses Raven's own certificate authority. With a domain, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. See Connecting devices.
+No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses CROW's own certificate authority. With a domain, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. See Connecting devices.
 
-## Does Raven run on Rocky Linux, RHEL or in Docker?
-Yes. Raven installs on Rocky, Alma and RHEL 9 with one command (Rocky / RHEL 9), and runs as one container under Docker or root Podman (Docker / Podman). Ubuntu is the platform it is tested on most.
+## Does CROW run on Rocky Linux, RHEL or in Docker?
+Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (Rocky / RHEL 9), and runs as one container under Docker or root Podman (Docker / Podman). Ubuntu is the platform it is tested on most.
 
-## Does Raven run on a Raspberry Pi?
-Raven runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested.
+## Does CROW run on a Raspberry Pi?
+CROW runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested.
 
 ## Is two-factor authentication required?
 No. Two-factor sign-in to the web console with an authenticator app is optional; each user can turn it on.
 
-## Does Raven include WebTAK?
-No. Raven's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client.
+## Does CROW include WebTAK?
+No. CROW's web console has an optional live map, but not a full TAK client in the browser. Use ATAK, iTAK, WinTAK, TAKX or CloudTAK as the client.
 
-## Can Raven run without internet?
+## Can CROW run without internet?
 Yes. The offline bundle installs everything on a closed network, and the web map can be turned off so browsers never contact public map servers. See Offline and air-gapped TAK server.
 
-## Can Raven work with an existing TAK Server?
-Yes, two ways: Raven can run on top of an existing TAK Server to add its web console, and it can federate with TAK Servers through Federation Hub.
+## Can CROW work with an existing TAK Server?
+Yes, two ways: CROW can run on top of an existing TAK Server to add its web console, and it can federate with TAK Servers through Federation Hub.
 
 ## How do devices connect?
 An administrator issues a QR code from the web console and the user scans it in ATAK or WinTAK. Devices on a VPN can use a VPN / IP QR code, and iTAK imports a connection package. See Connecting a TAK device.
@@ -269,19 +271,22 @@ Revoke its certificate from the Users page: the device is disconnected straight 
 They must change their password in the web UI first. Every account an administrator adds is flagged to pick its own password: the user signs in to the server's web page with the password they were given and sets a new one. Until they do, the website only offers the Change Password page and TAKX and CloudTAK sign-in are refused with a "You must change your password" message. ATAK, iTAK and WinTAK enroll and work straight away; a device that saved the first password may need the new one once it changes. See Users.
 
 ## Where do I get the plugins?
-C4 Raven's ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the Plugins page. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and Raven can serve plugin updates to your devices.
+C4 Raven's ATAK plugins, FPV Streamer and CROW Remote Clear, are free on the Plugins page. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app. Other ATAK plugins come from TAK.gov, and CROW can serve plugin updates to your devices.
 
-## Does Raven support video?
+## Does CROW support video?
 Yes. Cameras, drones, encoders and TAK ICU publish over RTSP, RTMP or SRT. Streams play in the browser and in TAK clients, and can be recorded.
 
-## What does Raven cost?
+## What does CROW cost?
 The software is free. C4 Raven also offers paid hosting, networking, implementation and training services; see c4raven.net.
 
-## Does Raven send data to C4 Raven?
-No. A running Raven server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from Raven's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all.
+## Does CROW send data to C4 Raven?
+No. A running CROW server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from CROW's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all.
 
-## Who makes Raven?
-C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.
+## Is CROW the same as C4 Raven?
+CROW is the TAK server; C4 Raven is the company that makes it. Some screens, commands and package names still say Raven or c4raven, and they mean the same server.
+
+## Who makes CROW?
+C4 Raven, a company in Queensland, Australia that provides TAK solutions. CROW began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.
 
 ## Where can I get help?
 Join the C4 Raven Discord or email support@c4raven.net.
@@ -289,13 +294,13 @@ Join the C4 Raven Discord or email support@c4raven.net.
 ---
 
 URL: https://c4-raven.github.io/compare.html
-Title: Raven vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison | C4 Raven
+Title: CROW vs TAK Server, OpenTAKServer and FreeTAKServer: feature comparison | C4 Raven
 
-# How Raven compares
+# How CROW compares
 
-There are several TAK servers you can run yourself. Here is where Raven fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.
+There are several TAK servers you can run yourself. Here is where CROW fits, using facts each project publishes. All of them are worth a look; pick the one that suits your team.
 
-| Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+| CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 
 Made by | C4 Raven | TAK Product Center | Brian Wallen and contributors | FreeTAKTeam |
 
@@ -315,7 +320,7 @@ Each mark comes from the project's own documentation, release notes or source co
 
 ### Install and updates
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 One-command install | ✓ | partialpackage + web wizard | ✓ | ✓ZeroTouch |
 Ubuntu | ✓24.04–26.04 | ✓22.04 | ✓ | ✓22.04 |
 Rocky, Alma or RHEL 9 | ✓ | ✓.rpm | ? | ? |
@@ -327,7 +332,7 @@ Documented upgrades | ✓ | ✓ | ✓ | ✓ |
 
 ### Web console
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Web admin console | ✓ | ✓ | ✓ | ✓ |
 Server health dashboard | ✓1-hour history | ✓ | ? | ✓ |
 Live map in the browser | ✓optional | ✓WebTAK | ✓ | ✓WebMap |
@@ -338,7 +343,7 @@ Scheduled jobs, admin actions and error log in the browser | ✓ | ? | ? | ? |
 
 ### Devices and enrollment
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Built-in certificate authority and enrollment | ✓ | ✓CA via scripts | ✓ | partialcert per user, as a package |
 QR-code enrollment | ✓ | ? | partialneeds a domain | partialpackage links only |
 QR enrollment over a VPN or by IP address (no domain) | ✓ | ? | –needs a domain | ? |
@@ -350,7 +355,7 @@ Remote Clear: wipe a lost ATAK device | ✓free plugin | ? | ? | ? |
 
 ### Maps and data
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Data packages | ✓ | ✓ | ✓ | ✓ |
 Data Sync (missions) | ✓ | ✓ | ✓ | partialnot yet functional |
 KML export | ✓per mission | ? | ? | ✓ |
@@ -359,7 +364,7 @@ Data retention settings | ✓ | ✓ | ✓ | ? |
 
 ### Video
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Video feeds shared with devices | ✓ | ✓ | ✓ | ✓ |
 Built-in video server | ✓RTSP, RTMP, SRT | ? | ✓ | partialseparate install |
 Watch streams in the browser | ✓WebRTC or HLS | ? | ✓ | ? |
@@ -367,7 +372,7 @@ Record streams | ✓ | ? | ✓ | ? |
 
 ### Federation
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Federation with other servers | ✓ | ✓ | partialinitial, since 1.8.0 | ✓ |
 Federation Hub | ✓installed for you | ✓beta | ? | ? |
 Federation set up from the web console | ✓guided wizard | ✓ | ? | ✓ |
@@ -377,7 +382,7 @@ Partner servers on a connection map | ✓ | ? | ? | ? |
 
 ### Security and administration
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Two-factor sign-in to the web console | ✓ | ? | ✓app or email | ? |
 Login lockout and Cloudflare Turnstile | ✓ | ? | ? | ? |
 New users must set their own password | ✓ | ? | ? | ? |
@@ -388,11 +393,11 @@ Security audit page with findings | ✓ | ? | ? | ? |
 
 ### Clients and plugins
 
-Feature | Raven | TAK Server | OpenTAKServer | FreeTAKServer |
+Feature | CROW | TAK Server | OpenTAKServer | FreeTAKServer |
 Clients named in its docs | ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK, PyTAK | ATAK, WinTAK, WebTAK | ATAK, WinTAK, iTAK, TAKAware, TAKX, CloudTAK, PyTAK | ATAK, WinTAK, iTAK |
 TAKX and CloudTAK sign-in | ✓ | ? | ✓ | ? |
 
-## Only in Raven
+## Only in CROW
 
 None of the other three document these:
 
@@ -410,11 +415,11 @@ None of the other three document these:
 
 - A security audit page with findings, and certificate revocation with a reason and audit note.
 
-- Installing on top of an existing TAK Server to add Raven's web console and extras.
+- Installing on top of an existing TAK Server to add CROW's web console and extras.
 
 ## Where the others go further
 
-- Raspberry Pi and ARM: TAK Server, OpenTAKServer and FreeTAKServer all document it. Raven runs on amd64 / x86_64; arm64 is untested.
+- Raspberry Pi and ARM: TAK Server, OpenTAKServer and FreeTAKServer all document it. CROW runs on amd64 / x86_64; arm64 is untested.
 
 - Windows: FreeTAKServer installs on Windows; TAK Server and OpenTAKServer run in WSL.
 
@@ -424,11 +429,11 @@ None of the other three document these:
 
 - ExCheck checklists: TAK Server and FreeTAKServer.
 
-- Other languages: OpenTAKServer's web UI is translated into many languages; Raven is English only.
+- Other languages: OpenTAKServer's web UI is translated into many languages; CROW is English only.
 
 - Meshtastic: OpenTAKServer documents a Meshtastic integration.
 
-## Choose Raven if you want
+## Choose CROW if you want
 
 - A free server that installs on Ubuntu or Rocky / RHEL 9 with one command, or completely offline from a bundle.
 
@@ -438,17 +443,17 @@ None of the other three document these:
 
 - Security tooling: two-factor login, certificate revocation with a reason and audit note, read-only admins, a security audit with findings, and Remote Clear for lost ATAK devices.
 
-- Federation with both Raven servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.
+- Federation with both CROW servers and TAK Servers through Federation Hub, set up with a guided wizard, with Users routing to choose who goes to which partner.
 
 - Someone to call: C4 Raven offers hosting, integration and training.
 
 ## Consider TAK Server if
 
-Your organisation requires the official server from the TAK Product Center. Raven can also run on top of an existing TAK Server to add its web console, and Raven and TAK Server can federate with each other.
+Your organisation requires the official server from the TAK Product Center. CROW can also run on top of an existing TAK Server to add its web console, and CROW and TAK Server can federate with each other.
 
 ## About OpenTAKServer
 
-Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console.
+CROW began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.
 
 ## Sources
 
@@ -483,16 +488,16 @@ Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads o
 
 ## CROW Remote Clear 1.0 (r9)
 
-Lets your Raven administrator clear ATAK's data on a lost or stolen device.
+Lets your CROW administrator clear ATAK's data on a lost or stolen device.
 
-- Runs ATAK's own Clear Content when the Raven server tells it to
+- Runs ATAK's own Clear Content when the CROW server tells it to
 - Only acts on a signed command from your own server, for this device only; it ignores everything else
 - Shows whether it is armed and the result of the last command
-- Raven can also push it to enrolled devices as a plugin update
+- CROW can also push it to enrolled devices as a plugin update
 
 Needs | ATAK-CIV 5.5.1 and newer |
 
-Works with | Raven servers |
+Works with | CROW servers |
 
 Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app |
 
@@ -515,8 +520,8 @@ Works with | Any TAK server, a custom RTSP, RTMP or SRT address, or a radio netw
 Signed by | TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app |
 
 Download FPV Streamer (3.0 MB)
-
-Older versions: 2.4 (r24)
+Older versions
+- 2.4 (r24), ATAK 5.5.1 · 3.0 MB
 
 ## Installing a plugin
 
@@ -528,20 +533,122 @@ Older versions: 2.4 (r24)
 
 - The plugin's icon appears in ATAK's toolbar menu.
 
-On a Raven server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.
+On a CROW server you can also push a plugin to enrolled devices from the web console, under ATAK plugin updates.
 
 Questions or problems: Discord or support@c4raven.net.
+
+---
+
+URL: https://c4-raven.github.io/what-is-a-tak-server.html
+Title: What is a TAK server? Options, needs and setup | C4 Raven
+
+CROW · How-to
+
+# What is a TAK server?
+
+A TAK server is the hub that connects TAK (Team Awareness Kit) apps such as ATAK, iTAK and WinTAK, so everyone on a team sees the same live map. Each device sends its position, markers, chat and files to the server, and the server passes them to the people who should see them. People also call it an ATAK server.
+
+Install CROW free · Downloads
+
+## What a TAK server does
+
+- Shares the live picture: positions, markers, shapes, routes, alerts and chat, over the internet, a VPN or a local network.
+
+- Decides who sees what: users are put in groups, and each group sees only what it should.
+
+- Proves who is connecting: each device gets its own certificate, and the connection is encrypted with TLS.
+
+- Stores shared files: data packages and Data Sync missions, so people who join late still get them.
+
+- Links to other servers: federation shares chosen data between organisations that each run their own server.
+
+Some servers add more. CROW, for example, also carries live video from drones and cameras.
+
+## Do you need one?
+
+Not always. TAK apps on the same local network can share positions directly, with no server. You need a server when people are on mobile data or in different places, when you want user accounts and groups, when files and missions must be kept, or when you want to share with another organisation.
+
+## Which TAK server to choose
+
+Server | Best for | Runs on | Cost and licence |
+
+CROW by C4 Raven | A server you run from a web console, with one-command or fully offline install and no TAK.gov account | Ubuntu 24.04 to 26.04, Rocky / Alma / RHEL 9, Docker or Podman (amd64) | Free, open source (GPL-3.0-or-later) |
+
+TAK Server by the TAK Product Center | Organisations that must run the official server, and very large deployments | Linux, with Java 17 and PostgreSQL | Free; source on GitHub (GPL-3.0), release packages need a TAK.gov account |
+
+OpenTAKServer | Raspberry Pi and other small ARM boards | Ubuntu, Raspberry Pi | Free, open source (GPL-3.0) |
+
+FreeTAKServer | A Python server with a REST API | Anything that runs Python 3.11 | Free, open source (EPL-2.0) |
+
+Hosted services | Teams with nobody to run a server | Nothing to install | TryTAK.org is free for responders; ArgusTAK is free for five devices; TAKGRID and C4 Raven offer paid hosting |
+
+More detail: Free and open-source TAK servers and the feature-by-feature comparison, with a source for every mark.
+
+## What you need to run one
+
+For CROW, a fresh Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 machine with 4 GB of memory and 20 GB of free disk. That can be a cloud server, a virtual machine or a mini PC. A domain name is optional: without one, devices enroll by QR code over a VPN or by IP address. Other servers list their own needs.
+
+## How to set up a TAK server
+
+- Get a fresh Ubuntu server and sign in as a normal user with sudo.
+
+- Run the CROW installer:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash
+
+- Answer its questions, then sign in at the address it prints and set your own password.
+
+- Add your users, and have each one scan a QR code in ATAK, or import a connection package in iTAK or WinTAK.
+
+Every step, plus Rocky Linux, containers and offline installs: Install a free TAK server. Then connect ATAK, iTAK and WinTAK.
+
+## Questions
+
+### What does TAK stand for?
+Team Awareness Kit, also called the Tactical Assault Kit in military use. ATAK is the Android app, iTAK is for iPhone and iPad, and WinTAK is for Windows.
+
+### Is a TAK server free?
+It can be. CROW, OpenTAKServer and FreeTAKServer are free, open-source software, and so is the official TAK Server. You still need a machine to run it on. Hosted services charge for running it for you, though some have a free tier.
+
+### What is the difference between a TAK server and an ATAK server?
+Nothing. ATAK is the Android app, and the server it connects to is a TAK server. The same server also works with iTAK and WinTAK.
+
+### Can I run a TAK server at home?
+Yes. CROW runs on a mini PC or a virtual machine. Devices away from home reach it over a VPN, or through ports you forward on your router. Raspberry Pi is untested with CROW; OpenTAKServer documents it.
+
+### Does a TAK server need the internet?
+No. It can run on a closed network. See Offline and air-gapped TAK server.
+
+## Related
+
+- Free and open-source TAK servers
+- Install CROW
+- How CROW compares
+- Connect ATAK, iTAK and WinTAK
+
+More how-to pages:
+
+- Offline / air-gapped TAK server
+- TAK server federation (Federation Hub)
+- Connect ATAK, iTAK and WinTAK
+- TAK server on Rocky Linux / RHEL 9
+- TAK server in Docker / Podman
+- Free TAK server options
+
+Questions: Discord or support@c4raven.net.
 
 ---
 
 URL: https://c4-raven.github.io/offline-tak-server.html
 Title: Offline, air-gapped TAK server install | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
 # Offline and air-gapped TAK server
 
-Yes, you can run a TAK server with no internet at all. Raven, the free TAK server by C4 Raven, has an offline bundle: one file that holds the server and everything it needs. Download it on a connected computer, copy it to the server, and run one command. Devices then enroll over your own network with a QR code, and the web map can be turned off so no browser contacts a public map server.
+Yes, you can run a TAK server with no internet at all. CROW, the free TAK server by C4 Raven, has an offline bundle: one file that holds the server and everything it needs. Download it on a connected computer, copy it to the server, and run one command. Devices then enroll over your own network with a QR code, and the web map can be turned off so no browser contacts a public map server.
+
+Install CROW free · Downloads
 
 ## What you need
 
@@ -551,7 +658,7 @@ Yes, you can run a TAK server with no internet at all. Raven, the free TAK serve
 
 - A normal user with sudo, not root.
 
-- The Raven server bundle for your system from the Releases page. The name says which system it is for: noble = Ubuntu 24.04, questing = 25.10, resolute = 26.04, el9 = Rocky / Alma / RHEL 9.
+- The CROW server bundle for your system from the Releases page. The name says which system it is for: noble = Ubuntu 24.04, questing = 25.10, resolute = 26.04, el9 = Rocky / Alma / RHEL 9.
 
 ## Step by step
 
@@ -567,19 +674,19 @@ On Rocky / RHEL 9 use the el9_x86_64 file the same way.
 
 - Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with RAVEN_MAP_ENABLE in config.yml.
 
-- Open the address it prints and sign in as Admin with the password password. Raven makes you set your own password straight away.
+- Open the address it prints and sign in as Admin with the password password. CROW makes you set your own password straight away.
 
 ## Connecting devices with no internet
 
-With no internet there is no Let's Encrypt certificate, so devices reach the server by its IP address or a local name. Raven handles this with its own certificate authority: in the web console, scan the Connect over VPN / IP QR code with ATAK. It downloads a small connection package from port 8080 and enrolls the device with Raven's CA, so the IP address needs no publicly trusted certificate. iTAK and WinTAK import the same connection package. See Connecting ATAK, iTAK and WinTAK.
+With no internet there is no Let's Encrypt certificate, so devices reach the server by its IP address or a local name. CROW handles this with its own certificate authority: in the web console, scan the Connect over VPN / IP QR code with ATAK. It downloads a small connection package from port 8080 and enrolls the device with CROW's CA, so the IP address needs no publicly trusted certificate. iTAK and WinTAK import the same connection package. See Connecting ATAK, iTAK and WinTAK.
 
 ## Federation Hub offline
 
-To link the offline server to other TAK servers on the same closed network, you need two more files in ~/Downloads next to the Raven bundle:
+To link the offline server to other TAK servers on the same closed network, you need two more files in ~/Downloads next to the CROW bundle:
 
 - The Federation Hub bundle, federation-hub-offline_<version>_<system>.tar, from the same Releases page. It installs only what the hub needs.
 
-- Federation Hub itself, from your TAK.gov account: takserver-fed-hub_<version>_all.deb on Ubuntu, or the .rpm or Docker .zip on Rocky. It is licensed by TAK.gov, so Raven can't ship it.
+- Federation Hub itself, from your TAK.gov account: takserver-fed-hub_<version>_all.deb on Ubuntu, or the .rpm or Docker .zip on Rocky. It is licensed by TAK.gov, so CROW can't ship it.
 
 The offline installer then asks whether to set up Federation Hub. More in TAK server federation.
 
@@ -594,10 +701,10 @@ A server installed from the offline bundle is updated with a newer offline bundl
 ## Questions
 
 ### Can a TAK server work without internet?
-Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. Raven installs from an offline bundle and enrolls devices over that network with a QR code.
+Yes. A TAK server only needs a network that its devices can reach, such as a LAN, a VPN or an IP radio network. CROW installs from an offline bundle and enrolls devices over that network with a QR code.
 
-### Does Raven contact the internet once it is installed offline?
-No. A running Raven server sends no telemetry to C4 Raven, and the offline bundle needs no download to install. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers.
+### Does CROW contact the internet once it is installed offline?
+No. A running CROW server sends no telemetry to C4 Raven, and the offline bundle needs no download to install. With the web map turned off, browsers that open the web console fetch no map tiles from public map servers.
 
 ### How do I update an offline TAK server?
 Download a newer offline bundle on a connected computer, copy it to the server and run its install.sh. It is the same steps as the first install.
@@ -607,12 +714,13 @@ Yes, if the servers can reach each other on your network. Install Federation Hub
 
 ## Related
 
-- Install Raven
+- Install CROW
 - TAK server federation
 - User guide: Connecting a TAK device
 
 More how-to pages:
 
+- What is a TAK server?
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
@@ -626,25 +734,27 @@ Questions: Discord or support@c4raven.net.
 URL: https://c4-raven.github.io/tak-server-federation.html
 Title: TAK server federation with Federation Hub | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
 # TAK server federation with Federation Hub
 
-Federation lets devices on two TAK servers see each other: positions, markers and chat. Raven federates through TAK Server Federation Hub, which links servers in a hub-and-spoke layout instead of each server connecting to every other. The Raven installer sets Federation Hub up for you, and the Federation Hub page in the web console walks you through connecting a partner: swap CA certificates, decide which one side connects, and choose which users share.
+Federation lets devices on two TAK servers see each other: positions, markers and chat. CROW federates through TAK Server Federation Hub, which links servers in a hub-and-spoke layout instead of each server connecting to every other. The CROW installer sets Federation Hub up for you, and the Federation Hub page in the web console walks you through connecting a partner: swap CA certificates, decide which one side connects, and choose which users share.
 
-## What Raven can federate with
+Install CROW free · Downloads
 
-- Another Raven server with its own Federation Hub (recommended).
+## What CROW can federate with
 
-- A TAK Server that runs its own TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server. Raven does not link to a TAK Server without a hub.
+- Another CROW server with its own Federation Hub (recommended).
+
+- A TAK Server that runs its own TAK Federation Hub. CROW links to their hub, which passes the data on to their TAK Server. CROW does not link to a TAK Server without a hub.
 
 ## 1. Install Federation Hub
 
-Federation Hub is licensed software from TAK.gov, so you need a TAK.gov account to download it. Download takserver-fed-hub_<version>_all.deb (on Rocky / RHEL 9 the .rpm; on either, the Federation Hub Docker .zip also works) and put it in ~/Downloads before you run the Raven installer. The installer finds it and sets the hub up as its last step. Already installed Raven? Run install-fedhub.sh from the updater. No internet? See Federation Hub offline.
+Federation Hub is licensed software from TAK.gov, so you need a TAK.gov account to download it. Download takserver-fed-hub_<version>_all.deb (on Rocky / RHEL 9 the .rpm; on either, the Federation Hub Docker .zip also works) and put it in ~/Downloads before you run the CROW installer. The installer finds it and sets the hub up as its last step. Already installed CROW? Run install-fedhub.sh from the updater. No internet? See Federation Hub offline.
 
 ## 2. Before you connect
 
-- Open the federation port on the server that is dialled: 9102/tcp, on both a Raven hub and a TAK Federation Hub. The Raven installer opens 9100 to 9102 in ufw or firewalld. A cloud firewall or router port forward you open yourself.
+- Open the federation port on the server that is dialled: 9102/tcp, on both a CROW hub and a TAK Federation Hub. The CROW installer opens 9100 to 9102 in ufw or firewalld. A cloud firewall or router port forward you open yourself.
 
 - Use the exact host name. Each hub's certificate is issued for exactly one name or IP address, shown on the Federation Hub page under Partners connect to. Another DNS name for the same machine, or the IP instead of the name, fails the certificate check.
 
@@ -654,19 +764,19 @@ Federation Hub is licensed software from TAK.gov, so you need a TAK.gov account 
 
 - In the web console, open Federation Hub and click Connect a server.
 
-- Choose the server type: Raven or TAK Server.
+- Choose the server type: CROW or TAK Server.
 
 - Swap certificates: click Download instructions for the other admin and send them the zip. It holds the steps and your CA file. Upload the CA file they send back, and name the partner.
 
-- Who connects: choose We connect to them (type their hub's address, port 9102, and click Test reachability) or They connect to us (give them the address Raven shows, exactly as shown).
+- Who connects: choose We connect to them (type their hub's address, port 9102, and click Test reachability) or They connect to us (give them the address CROW shows, exactly as shown).
 
 - What to share: leave it on Everything. This server's Groups page still decides what leaves it.
 
-- Click Connect. Raven adds the partner to the hub's active policy straight away; other partners stay connected.
+- Click Connect. CROW adds the partner to the hub's active policy straight away; other partners stay connected.
 
 ## 4. Choose who shares: Users routing
 
-Since Raven 2.5.27, only users you route to a partner share with it. Open Federation Hub > Users routing, tick users on the left and click Add selected on the partner's card. Those users' devices send to that partner and receive what it sends. A partner with no routed users shares nothing either way. Routes are per user, so every TAK device the user signs in on is shared.
+Since CROW 2.5.27, only users you route to a partner share with it. Open Federation Hub > Users routing, tick users on the left and click Add selected on the partner's card. Those users' devices send to that partner and receive what it sends. A partner with no routed users shares nothing either way. Routes are per user, so every TAK device the user signs in on is shared.
 
 ## If data does not flow
 
@@ -678,33 +788,34 @@ Since Raven 2.5.27, only users you route to a partner share with it. Open Federa
 
 - Port 9102 closed on the side being dialled.
 
-The Federation Hub page has a Check connection button that runs every check and names the fix. Full detail: Connecting C4 Raven servers with Federation Hub and Connect Raven to a TAK Server.
+The Federation Hub page has a Check connection button that runs every check and names the fix. Full detail: Connecting C4 Raven servers with Federation Hub and Connect CROW to a TAK Server.
 
 ## Questions
 
 ### What is TAK Federation Hub?
-TAK Server Federation Hub, from the TAK Product Center, manages federation in a hub-and-spoke layout: TAK servers connect to the hub instead of directly to each other. Raven installs and manages it for you.
+TAK Server Federation Hub, from the TAK Product Center, manages federation in a hub-and-spoke layout: TAK servers connect to the hub instead of directly to each other. CROW installs and manages it for you.
 
 ### Do I need a TAK.gov account for federation?
-Yes, to download Federation Hub, which is licensed by TAK.gov. Raven itself needs no TAK.gov account.
+Yes, to download Federation Hub, which is licensed by TAK.gov. CROW itself needs no TAK.gov account.
 
 ### Can a free TAK server federate with an official TAK Server?
-Yes. Raven federates with a TAK Server that runs TAK Federation Hub. Raven links to their hub, which passes the data on to their TAK Server.
+Yes. CROW federates with a TAK Server that runs TAK Federation Hub. CROW links to their hub, which passes the data on to their TAK Server.
 
 ### What port does TAK federation use?
-Raven's hub and TAK Federation Hub accept partners on 9102/tcp. The Raven installer opens 9100 to 9102 when Federation Hub is installed.
+CROW's hub and TAK Federation Hub accept partners on 9102/tcp. The CROW installer opens 9100 to 9102 when Federation Hub is installed.
 
 ### Why do both servers show connected but no devices appear?
-In Raven 2.5.27 and later, only users routed to a partner share with it. Route users on the Federation Hub page's Users routing tab.
+In CROW 2.5.27 and later, only users routed to a partner share with it. Route users on the Federation Hub page's Users routing tab.
 
 ## Related
 
 - User guide: Federation Hub page
-- How Raven compares
+- How CROW compares
 - Install Federation Hub
 
 More how-to pages:
 
+- What is a TAK server?
 - Offline / air-gapped TAK server
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
@@ -718,11 +829,13 @@ Questions: Discord or support@c4raven.net.
 URL: https://c4-raven.github.io/connect-atak-itak-wintak.html
 Title: Connect ATAK, iTAK and WinTAK to a TAK server | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
 # Connect ATAK, iTAK and WinTAK to a TAK server
 
-TAK devices connect to a Raven server over TLS on port 8089 with a certificate from the server. Raven issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.
+TAK devices connect to a CROW server over TLS on port 8089 with a certificate from the server. CROW issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.
+
+Install CROW free · Downloads
 
 ## First: a user account
 
@@ -762,7 +875,7 @@ They sign in with the user's username and password, after the user has changed t
 
 ## Ports to open
 
-The Raven installer opens these in ufw or firewalld. A cloud firewall or router you open yourself.
+The CROW installer opens these in ufw or firewalld. A cloud firewall or router you open yourself.
 
 Port | Used for |
 
@@ -791,10 +904,10 @@ Revoke its certificate on the Users page: the device is disconnected straight aw
 ## Questions
 
 ### Can iTAK connect to a free TAK server?
-Yes. iTAK connects to Raven by importing the connection package from the web console with Upload Server Package.
+Yes. iTAK connects to CROW by importing the connection package from the web console with Upload Server Package.
 
 ### Do I need a domain name for a TAK server?
-No. Without a domain, ATAK scans Raven's Connect over VPN / IP QR code and enrolls with the server's own certificate authority. A domain lets ATAK use Quick Connect instead.
+No. Without a domain, ATAK scans CROW's Connect over VPN / IP QR code and enrolls with the server's own certificate authority. A domain lets ATAK use Quick Connect instead.
 
 ### Why does ATAK Quick Connect fail with an IP address?
 Quick Connect needs the domain name that the server's Let's Encrypt certificate was issued for. For an IP address, use the Connect over VPN / IP QR code.
@@ -802,7 +915,7 @@ Quick Connect needs the domain name that the server's Let's Encrypt certificate 
 ### What port does ATAK connect to?
 8089 (TLS). Enrollment uses 8446, the VPN / IP QR code uses 8080, and data packages and missions use 8443.
 
-### Which TAK apps work with Raven?
+### Which TAK apps work with CROW?
 ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK.
 
 ## Related
@@ -813,6 +926,7 @@ ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudT
 
 More how-to pages:
 
+- What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - TAK server on Rocky Linux / RHEL 9
@@ -826,11 +940,13 @@ Questions: Discord or support@c4raven.net.
 URL: https://c4-raven.github.io/tak-server-rocky-linux.html
 Title: TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
 # TAK server on Rocky Linux, AlmaLinux and RHEL 9
 
-Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still Raven's main tested platform, so treat your first Rocky server as a trial run.
+CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still CROW's main tested platform, so treat your first Rocky server as a trial run.
+
+Install CROW free · Downloads
 
 ## Install
 
@@ -861,7 +977,7 @@ Put the Federation Hub .rpm (or its Docker .zip) from your TAK.gov account in ~/
 
 ## Running Rocky 9 in a VM
 
-Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least x86-64-v2-AES (the default); kvm64 and qemu64 stop with "CPU does not support x86-64-v2". Raven's container image has no such requirement.
+Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least x86-64-v2-AES (the default); kvm64 and qemu64 stop with "CPU does not support x86-64-v2". CROW's container image has no such requirement.
 
 ## Update
 
@@ -869,29 +985,30 @@ Run the same install command again. It installs a newer release when there is on
 
 ## Prefer Podman?
 
-Raven also runs as one container under root Podman on Rocky 9 (sudo dnf install podman). See TAK server in Docker or Podman.
+CROW also runs as one container under root Podman on Rocky 9 (sudo dnf install podman). See TAK server in Docker or Podman.
 
 Full notes: Rocky / Alma / RHEL 9 in the setup repository.
 
 ## Questions
 
 ### Does the TAK server run on RHEL 9?
-Raven installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most.
+CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most.
 
-### Does Raven run on Ubuntu 22.04 or Debian 12?
-No. Raven needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9.
+### Does CROW run on Ubuntu 22.04 or Debian 12?
+No. CROW needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9.
 
 ### Does it run on ARM or a Raspberry Pi?
-Raven runs on amd64 / x86_64. arm64 is untested.
+CROW runs on amd64 / x86_64. arm64 is untested.
 
 ## Related
 
-- Install Raven
+- Install CROW
 - TAK server in Docker or Podman
 - Offline TAK server
 
 More how-to pages:
 
+- What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
@@ -905,11 +1022,13 @@ Questions: Discord or support@c4raven.net.
 URL: https://c4-raven.github.io/tak-server-docker.html
 Title: TAK server in Docker or Podman | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
 # TAK server in Docker or Podman
 
-Raven runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.
+CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.
+
+Install CROW free · Downloads
 
 ## Build and start
 
@@ -920,7 +1039,7 @@ sudo packaging/docker/run-server.sh
 
 The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as Admin with the password password; you set your own password first.
 
-With Podman, run both scripts as root: Raven uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.
+With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.
 
 ## Ready-made image, also with no internet
 
@@ -968,9 +1087,9 @@ With Docker, replace podman with docker.
 
 ## Limits
 
-- No Let's Encrypt inside the container: the web console uses Raven's own certificate. For a public certificate, put a reverse proxy in front.
+- No Let's Encrypt inside the container: the web console uses CROW's own certificate. For a public certificate, put a reverse proxy in front.
 
-- Federation Hub is not in this image. For federation, install Raven on the host instead (Ubuntu or Rocky).
+- Federation Hub is not in this image. For federation, install CROW on the host instead (Ubuntu or Rocky).
 
 - The VPN onboarding page shows the container's own address; type the server's address instead.
 
@@ -978,27 +1097,28 @@ The image runs on any 64-bit x86 processor, so a VM does not need its processor 
 
 ## Next to a TAK Server in containers
 
-Already run TAK Server in Docker or Podman? A second image, c4raven-tak, adds Raven's web console and extras beside it. Full detail: Raven in containers.
+Already run TAK Server in Docker or Podman? A second image, c4raven-tak, adds CROW's web console and extras beside it. Full detail: CROW in containers.
 
 ## Questions
 
 ### Is there a Docker image for a free TAK server?
-Yes. Raven builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.
+Yes. CROW builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.
 
-### Does Raven support rootless Podman?
-No. Run Raven's container scripts as root, because Raven uses ports 80 and 443 and root's containers can start at boot.
+### Does CROW support rootless Podman?
+No. Run CROW's container scripts as root, because CROW uses ports 80 and 443 and root's containers can start at boot.
 
-### How do I upgrade the Raven container?
+### How do I upgrade the CROW container?
 Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled.
 
 ## Related
 
-- Install Raven
+- Install CROW
 - Rocky Linux / RHEL 9
 - Offline TAK server
 
 More how-to pages:
 
+- What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
@@ -1010,19 +1130,21 @@ Questions: Discord or support@c4raven.net.
 ---
 
 URL: https://c4-raven.github.io/free-tak-server.html
-Title: Free TAK server options compared | C4 Raven
+Title: Free and open-source TAK servers compared | C4 Raven
 
-Raven · How-to
+CROW · How-to
 
-# Free TAK server options
+# Free and open-source TAK servers
 
-Yes, there are free TAK servers you can host yourself. The official TAK Server from the TAK Product Center has GPL-3.0 source on GitHub, with release packages from TAK.gov for account holders. The open-source alternatives install without a TAK.gov account: Raven by C4 Raven (GPL-3.0-or-later), OpenTAKServer (GPL-3.0) and FreeTAKServer (EPL-2.0). All of them work with ATAK, iTAK and WinTAK.
+Yes, there are free TAK servers you can host yourself. The official TAK Server from the TAK Product Center has GPL-3.0 source on GitHub, with release packages from TAK.gov for account holders. The open-source alternatives install without a TAK.gov account: CROW by C4 Raven (GPL-3.0-or-later), OpenTAKServer (GPL-3.0) and FreeTAKServer (EPL-2.0). All of them work with ATAK, iTAK and WinTAK.
+
+Install CROW free · Downloads
 
 ## The options
 
 Server | Made by | Licence | Get it from |
 
-Raven | C4 Raven | GPL-3.0-or-later | GitHub, one-command install |
+CROW | C4 Raven | GPL-3.0-or-later | GitHub, one-command install |
 
 TAK Server | TAK Product Center | GPL-3.0 source on GitHub | Release packages from TAK.gov (account required) |
 
@@ -1030,9 +1152,9 @@ OpenTAKServer | Brian Wallen and contributors | GPL-3.0 | GitHub |
 
 FreeTAKServer | FreeTAKTeam | EPL-2.0 | GitHub |
 
-## Raven
+## CROW
 
-Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. Raven began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also run on top of an existing TAK Server.
+CROW is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. CROW began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also run on top of an existing TAK Server.
 
 ## TAK Server
 
@@ -1040,7 +1162,7 @@ The official server from the TAK Product Center, written in Java. Organisations 
 
 ## OpenTAKServer
 
-An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven began as a fork of it.
+An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. CROW began as a fork of it.
 
 ## FreeTAKServer
 
@@ -1048,33 +1170,40 @@ An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. 
 
 ## How to choose
 
-- You must run the official server: TAK Server. Raven can still add its web console on top, or federate with it.
+- You must run the official server: TAK Server. CROW can still add its web console on top, or federate with it.
 
-- Raspberry Pi, ARM or Windows: OpenTAKServer or FreeTAKServer document those; Raven runs on amd64 / x86_64.
+- Raspberry Pi, ARM or Windows: OpenTAKServer or FreeTAKServer document those; CROW runs on amd64 / x86_64.
 
-- No TAK.gov account, a closed network, or everything in a web console: Raven.
+- No TAK.gov account, a closed network, or everything in a web console: CROW.
 
-Feature by feature, with a source for every mark: How Raven compares.
+- No server of your own: a free hosted service, below.
+
+## Free hosted TAK servers
+
+If you don't want to run a server, some services host one. TryTAK.org is a free community server for search and rescue, CERT and volunteer responders. ArgusTAK has a free tier for five connected devices. CivTAK lists a community TAK server for trying things out. With a hosted service your positions and messages pass through someone else's server; with one you host yourself they stay on yours.
+
+Feature by feature, with a source for every mark: How CROW compares.
 
 ## Questions
 
 ### Is TAK Server free?
-TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. Raven, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.
+TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.
 
 ### What is the best free TAK server?
-It depends on your needs. Raven suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.
+It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.
 
 ### Can I switch between TAK servers later?
-Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. Raven can federate with TAK Servers, so both can run side by side.
+Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side.
 
 ## Related
 
-- How Raven compares
-- Install Raven
+- How CROW compares
+- Install CROW
 - FAQ
 
 More how-to pages:
 
+- What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
@@ -1086,14 +1215,14 @@ Questions: Discord or support@c4raven.net.
 ---
 
 URL: https://c4-raven.github.io/guide/getting-started.html
-Title: Getting Started: Raven TAK server user guide | C4 Raven
+Title: Getting Started: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 1
 
 # Getting Started
-C4 Raven's web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices, data packages, Data Sync feeds, video, users, groups, device profiles and federation with other servers. Nothing in this guide needs you to log in to the server itself.
+CROW's web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices, data packages, Data Sync feeds, video, users, groups, device profiles and federation with other servers. Nothing in this guide needs you to log in to the server itself.
 
-Open the dashboard at your organization's C4 Raven address (for example tak.example.com) and sign in with the username and password your administrator gave you. On a brand-new server the first account is Admin with the password password, and you must change that password as soon as you sign in (section 1.2).
+Open the dashboard at your organization's CROW address (for example tak.example.com) and sign in with the username and password your administrator gave you. On a brand-new server the first account is Admin with the password password, and you must change that password as soon as you sign in (section 1.2).
 
 Figure 1. The sign-in page in dark theme, with the first administrator's username Admin typed in: Username and Password, Remember me, the Login button and the theme toggle at the top right.
 
@@ -1121,7 +1250,7 @@ Any standard authenticator app works (Google Authenticator, Microsoft Authentica
 
 You can review or change your 2FA method at any time with the 2FA button at the top right of every page. The Two-factor authentication page shows Current 2FA method enabled for this account and lets you choose Set up using an authenticator app or Disable two factor authentication where your server allows it.
 
-Figure 3. The Two-factor authentication page: the current method (NONE here) and the authenticator-app and disable options. 2FA is optional and uses an authenticator app; the email option in this older screenshot was removed in Raven 2.5.2.
+Figure 3. The Two-factor authentication page: the current method (NONE here) and the authenticator-app and disable options. 2FA is optional and uses an authenticator app; the email option in this older screenshot was removed in CROW 2.5.2.
 
 ## 1.3 Finding your way around
 
@@ -1142,7 +1271,7 @@ Figure 4. The sign-in page in light theme.Dashboard →
 ---
 
 URL: https://c4-raven.github.io/guide/dashboard.html
-Title: Dashboard: Raven TAK server user guide | C4 Raven
+Title: Dashboard: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 2
 
@@ -1162,7 +1291,7 @@ Figure 6. Further down the Dashboard: Message traffic with its hour-long chart, 
 ---
 
 URL: https://c4-raven.github.io/guide/live-map.html
-Title: Live Map: Raven TAK server user guide | C4 Raven
+Title: Live Map: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 3
 
@@ -1195,7 +1324,7 @@ Figure 8. The "Map turned off" notice. The side menu has no Map entry.← Dashbo
 ---
 
 URL: https://c4-raven.github.io/guide/euds.html
-Title: EUDs (Connected Devices): Raven TAK server user guide | C4 Raven
+Title: EUDs (Connected Devices): CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 4
 
@@ -1211,7 +1340,7 @@ Figure 9. The EUDs page: connected devices with device, platform, version, usern
 ---
 
 URL: https://c4-raven.github.io/guide/connecting-a-tak-device.html
-Title: Connecting a TAK Device: Raven TAK server user guide | C4 Raven
+Title: Connecting a TAK Device: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 5
 
@@ -1232,7 +1361,7 @@ For devices that reach the server by IP address, for example over a VPN, without
 
 - Scan the QR code with ATAK 5.1 or later and confirm the import. If you are reading the link on the phone itself, tap Open in ATAK instead.
 
-- ATAK asks once for a username and password: enter your C4 Raven sign-in.
+- ATAK asks once for a username and password: enter your CROW sign-in.
 
 - ATAK then registers and connects automatically.
 
@@ -1254,7 +1383,7 @@ Any data packages, plugins and device profiles your administrator has set to ins
 ---
 
 URL: https://c4-raven.github.io/guide/data-packages-and-data-sync.html
-Title: Data Packages and Data Sync: Raven TAK server user guide | C4 Raven
+Title: Data Packages and Data Sync: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 6
 
@@ -1295,7 +1424,7 @@ Figure 14. A feed's detail page (Op Riverwatch) on the Overview tab: details, su
 ---
 
 URL: https://c4-raven.github.io/guide/video.html
-Title: Video: Raven TAK server user guide | C4 Raven
+Title: Video: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 7
 
@@ -1303,7 +1432,7 @@ User guide · Chapter 7
 
 ## 7.1 Publishing a stream
 
-There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a real C4 Raven username and password. As soon as it starts publishing, the stream appears on the Video Streams page (titled Streaming) with a thumbnail.
+There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a real CROW username and password. As soon as it starts publishing, the stream appears on the Video Streams page (titled Streaming) with a thumbnail.
 
 - The first account to publish to a path owns that stream. After that only the owner or an administrator can publish to it, except that an idle stream can be taken over by the next publisher (useful with TAK ICU, where every phone uses the same path by default).
 
@@ -1333,7 +1462,7 @@ Figure 17. The Video Recordings page.
 
 - Try the other playback mode first. The two depend on different things working on your network, so one often works when the other doesn't.
 
-- If the encoder can't connect, check it is using an active C4 Raven account and the exact address and port for its protocol, which your administrator can give you.
+- If the encoder can't connect, check it is using an active CROW account and the exact address and port for its protocol, which your administrator can give you.
 
 - TAK clients (ATAK, WinTAK) watch streams over RTSP and need no password on the device. If the browser works but a TAK client doesn't, or the other way round, tell your administrator which one, because the fix is different.
 
@@ -1343,7 +1472,7 @@ Figure 17. The Video Recordings page.
 ---
 
 URL: https://c4-raven.github.io/guide/alerts-and-casevac.html
-Title: Alerts and CasEvac: Raven TAK server user guide | C4 Raven
+Title: Alerts and CasEvac: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 8
 
@@ -1357,12 +1486,12 @@ Figure 18. The CasEvac list (opened at /casevac) with one request from ALPHA-1.�
 ---
 
 URL: https://c4-raven.github.io/guide/security-and-privacy.html
-Title: Security and Privacy: Raven TAK server user guide | C4 Raven
+Title: Security and Privacy: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 9
 
 # Security and Privacy
-C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains what to expect and what to do if something looks wrong.
+CROW builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains what to expect and what to do if something looks wrong.
 
 ## 9.1 Your sign-in
 
@@ -1397,7 +1526,7 @@ A device you don't recognize on the EUDs page, a stream you can't identify, or a
 ---
 
 URL: https://c4-raven.github.io/guide/administration.html
-Title: Administration: Raven TAK server user guide | C4 Raven
+Title: Administration: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 10
 
@@ -1434,7 +1563,7 @@ Toolbar:
 
 - Add User: enter a Username, Password, Confirm Password and Role. The user must choose a new password at first sign-in.
 
-- Remote Clear plugin: downloads the C4 Raven Remote Clear plugin for ATAK, needed for Remote clear content (10.5).
+- Remote Clear plugin: downloads the CROW Remote Clear plugin for ATAK, needed for Remote clear content (10.5).
 
 - Filters: pick a filter to narrow the list. Manage Filters creates and deletes filters, and the Filters column tags users with them. Filters only organize this list; they don't affect what devices see.
 
@@ -1486,7 +1615,7 @@ Figure 25. A user's ⋮ actions menu: Force password reset, Issue temporary pass
 
 - Auto-enroll (QR code) → Connect by domain: press Generate and let the user scan the QR code in ATAK or WinTAK (Figure 10). It adds the server and enrolls automatically. Regenerate replaces the previous code.
 
-- Auto-enroll (QR code) → Connect over VPN / IP: for devices without a domain name. Pick the Server address the phone will use (the list offers the server's VPN and LAN addresses; you can type a NAT or port-forward address), optionally an Expiration Date (24 hours by default), then Generate. You can copy the link or use Open in ATAK on the phone itself, and Download connection package (iTAK / WinTAK) for those apps (Figure 11). The user enters their C4 Raven username and password once in ATAK.
+- Auto-enroll (QR code) → Connect over VPN / IP: for devices without a domain name. Pick the Server address the phone will use (the list offers the server's VPN and LAN addresses; you can type a NAT or port-forward address), optionally an Expiration Date (24 hours by default), then Generate. You can copy the link or use Open in ATAK on the phone itself, and Download connection package (iTAK / WinTAK) for those apps (Figure 11). The user enters their CROW username and password once in ATAK.
 
 - Certificate package (.zip) → Generate & download: a data package with the truststore, the user's certificate and a manifest, to import in ATAK or WinTAK.
 
@@ -1523,7 +1652,7 @@ What happens:
 
 ## 10.5 Remote clear content
 
-Remote clear content wipes ATAK content on a user's devices: for a lost device, or at the end of an operation. It only works on ATAK for Android with the C4 Raven Remote Clear plugin installed (download it with the Remote Clear plugin button).
+Remote clear content wipes ATAK content on a user's devices: for a lost device, or at the end of an operation. It only works on ATAK for Android with the CROW Remote Clear plugin installed (download it with the Remote Clear plugin button).
 
 - Tick Also clear downloaded maps & imagery to remove those too.
 
@@ -1706,11 +1835,11 @@ Figure 48. The Link TAK.gov Account page once linked: the product and ATAK versi
 
 ## 10.12 Federation Hub
 
-Federation shares devices, chat and map data with other TAK servers: another C4 Raven, or a TAK Server that runs its own TAK Federation Hub. Raven does not link to a TAK Server without a Federation Hub. The Federation Hub page manages this with your normal admin sign-in; no special browser certificate is needed. The top of the page explains the three ideas: 1. Trust, 2. Connect and 3. Share.
+Federation shares devices, chat and map data with other TAK servers: another CROW server, or a TAK Server that runs its own TAK Federation Hub. CROW does not link to a TAK Server without a Federation Hub. The Federation Hub page manages this with your normal admin sign-in; no special browser certificate is needed. The top of the page explains the three ideas: 1. Trust, 2. Connect and 3. Share.
 
 ### Servers without a hub
 
-New C4 Raven installations don't have a Federation Hub and don't contact one. On such a server this page shows The Federation Hub is down with the message "Federation Hub is not set up on this server", and Connect a server is disabled. Nothing is wrong: federation simply isn't installed. The page keeps retrying every 10 seconds, so it fills in by itself once your administrator installs a hub.
+New CROW installations don't have a Federation Hub and don't contact one. On such a server this page shows The Federation Hub is down with the message "Federation Hub is not set up on this server", and Connect a server is disabled. Nothing is wrong: federation simply isn't installed. The page keeps retrying every 10 seconds, so it fills in by itself once your administrator installs a hub.
 
 Figure 49. The Federation Hub page on a server with no hub set up.
 
@@ -1718,7 +1847,7 @@ Figure 49. The Federation Hub page on a server with no hub set up.
 
 The status strip at the top shows the Hub (and its Active policy), This hub's certificate (its name, with a download button for Download our CA), the address Partners connect to, and This Raven's bridge (the link that carries this server's own traffic through the hub). Problems appear as coloured warnings; some have a Repair button.
 
-Each partner has a card. Its icon shows the partner type, Raven or TAK Server (point at the icon to see the name). The card shows its status (Connected, Waiting, Turned off or Needs attention), who dials whom (They dial us, or We dial with the address), what is shared each way (We send, We accept) and messages Sent and Received. The switch pauses or resumes the partner. The card buttons are Check connection (a list of checks with Run again), Edit, and the More actions menu with Reconnect, Instructions for the other admin and Remove. If both servers dial each other, the card shows a red warning and a Stop connecting to them button. A card labelled TAK Server (direct link) is an older partner made when Raven could link straight to a TAK Server without a hub; it keeps working, but new direct links can't be made.
+Each partner has a card. Its icon shows the partner type, Raven or TAK Server (point at the icon to see the name). The card shows its status (Connected, Waiting, Turned off or Needs attention), who dials whom (They dial us, or We dial with the address), what is shared each way (We send, We accept) and messages Sent and Received. The switch pauses or resumes the partner. The card buttons are Check connection (a list of checks with Run again), Edit, and the More actions menu with Reconnect, Instructions for the other admin and Remove. If both servers dial each other, the card shows a red warning and a Stop connecting to them button. A card labelled TAK Server (direct link) is an older partner made when CROW could link straight to a TAK Server without a hub; it keeps working, but new direct links can't be made.
 
 Figure 50. A server with a hub: hub reachable, bridge connected, the Partners and Users routing tabs, and three partner cards: Raven North and County TAK connected, State TAK waiting.
 
@@ -1760,9 +1889,9 @@ Figure 52. The Users routing tab: local users with a badge for each partner they
 
 Press Connect a server. The wizard has five steps, and you and the other admin each do your part.
 
-- Server type: choose Raven (recommended; another C4 Raven server with its own Federation Hub) or TAK Server (a TAK Server with its own TAK Federation Hub; Raven links to their hub, which passes data on to their TAK Server). Each card says What the other admin will do.
+- Server type: choose Raven (recommended; another CROW server with its own Federation Hub) or TAK Server (a TAK Server with its own TAK Federation Hub; CROW links to their hub, which passes data on to their TAK Server). Each card says What the other admin will do.
 
-- Swap certificates: under Give them our certificate, press Download instructions for the other admin and send the zip to the other admin (it holds the steps and our CA file). Then under Their CA certificate upload the CA file they send you; Raven shows its Subject and when it expires. Set a Partner name.
+- Swap certificates: under Give them our certificate, press Download instructions for the other admin and send the zip to the other admin (it holds the steps and our CA file). Then under Their CA certificate upload the CA file they send you; CROW shows its Subject and when it expires. Set a Partner name.
 
 - Who connects: agree with the other admin which ONE side dials, then choose We connect to them (enter Their address, exactly as in their certificate and without http://, and Port, usually 9102, and use Test reachability) or They connect to us. If both sides dial, the hub keeps dropping the duplicate connection.
 
@@ -1780,7 +1909,7 @@ A TAK Server partner federates through its own TAK Federation Hub. Your hub link
 
 Before you start: Federation Hub must be installed on your server and show as Reachable, and you and their admin must agree which ONE side dials. After connecting, route the users who should share with them on Users routing.
 
-What you do in Raven:
+What you do in CROW:
 
 - Federation Hub → Connect a server.
 
@@ -1788,13 +1917,13 @@ What you do in Raven:
 
 - Swap certificates: click Download instructions for the other admin and send the zip to their admin. It saves federation-instructions.zip, which holds their steps with your address (federation-instructions.txt) and our CA file (federation-hub-ca.pem).
 
-- Under Their CA certificate, upload the CA file they send you: the CA that issued their Federation Hub's certificate (a .pem file). Upload the CA, not a server certificate: Raven warns "This is not a certificate authority" if you pick the wrong one. Type a Partner name, for example "County TAK". Click Next.
+- Under Their CA certificate, upload the CA file they send you: the CA that issued their Federation Hub's certificate (a .pem file). Upload the CA, not a server certificate: CROW warns "This is not a certificate authority" if you pick the wrong one. Type a Partner name, for example "County TAK". Click Next.
 
 - Who connects: choose what you agreed. They connect to us: give their admin your address exactly as shown. We connect to them: type their hub's address in Their address and leave Port at 9102 (their hub's federation v2 port). Click Test reachability; both lines should be green.
 
 - What to share: leave What we accept from them on Everything. Click Next.
 
-- Review & connect: click Download instructions for the other admin again and send this zip: its steps now match who connects. Click Connect. Raven then waits for the other side; that is normal, click Done. Then add the users who should share with them on Users routing.
+- Review & connect: click Download instructions for the other admin again and send this zip: its steps now match who connects. Click Connect. CROW then waits for the other side; that is normal, click Done. Then add the users who should share with them on Users routing.
 
 Figure 55. Step 2, Swap certificates, for a TAK Server partner: the address they connect to, the download buttons, the other admin's steps and their uploaded CA with its subject and expiry.
 
@@ -1818,7 +1947,7 @@ What their admin does, in their Federation Hub admin console (the instructions f
 
 - Save AND activate the policy.
 
-Figure 59. A policy in TAK Federation Hub's own console (their side, not Raven): CA groups with rules both ways.
+Figure 59. A policy in TAK Federation Hub's own console (their side, not CROW): CA groups with rules both ways.
 
 Important: nothing flows until the policy is saved AND activated
 Saving the hub policy without activating it changes nothing. The link can show Connected on both sides while no data arrives.
@@ -1863,7 +1992,7 @@ Figure 63. The Supporting Documents page with two PDF documents and the Upload D
 ---
 
 URL: https://c4-raven.github.io/guide/quick-reference.html
-Title: Quick Reference: Raven TAK server user guide | C4 Raven
+Title: Quick Reference: CROW TAK server user guide | C4 Raven
 
 User guide · Chapter 11
 
@@ -1900,11 +2029,13 @@ Understand who can see my data | Section 9, Security and Privacy | ← Administr
 ---
 
 URL: https://c4-raven.github.io/guide/
-Title: Raven TAK server user guide | C4 Raven
+Title: CROW TAK server user guide | C4 Raven
 
-# Raven user guide
+# CROW user guide
 
-How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a Raven TAK server, all from the web console.
+How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a CROW TAK server, all from the web console.
+
+CROW is the server; C4 Raven is the company that makes it. A few console screens still label a server "Raven", and the guide quotes those as they appear.
 
 - Getting Started
 - Signing in

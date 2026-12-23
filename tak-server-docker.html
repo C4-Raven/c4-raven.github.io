@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAK server in Docker or Podman | C4 Raven</title>
-<meta name="description" content="Run the free C4 Raven TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
+<meta name="description" content="Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
 <link rel="canonical" href="https://c4-raven.github.io/tak-server-docker.html">
 <meta name="google-site-verification" content="Tzs27QfzOOztG1S99x7uwRLlguTxMCxSsEuFVi-kEFE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <meta property="og:site_name" content="C4 Raven">
 <meta property="og:title" content="TAK server in Docker or Podman | C4 Raven">
-<meta property="og:description" content="Run the free C4 Raven TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
+<meta property="og:description" content="Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
 <meta property="og:url" content="https://c4-raven.github.io/tak-server-docker.html">
 <meta property="og:image" content="https://c4-raven.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="C4 Raven: free, self-hosted TAK server">
+<meta property="og:image:alt" content="CROW by C4 Raven: free, self-hosted TAK server">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TAK server in Docker or Podman | C4 Raven">
-<meta name="twitter:description" content="Run the free C4 Raven TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
+<meta name="twitter:description" content="Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.">
 <meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "TAK server in Docker / Podman", "item": "https://c4-raven.github.io/tak-server-docker.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Docker image for a free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Raven builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page."}}, {"@type": "Question", "name": "Does Raven support rootless Podman?", "acceptedAnswer": {"@type": "Answer", "text": "No. Run Raven's container scripts as root, because Raven uses ports 80 and 443 and root's containers can start at boot."}}, {"@type": "Question", "name": "How do I upgrade the Raven container?", "acceptedAnswer": {"@type": "Answer", "text": "Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CROW", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "TAK server in Docker / Podman", "item": "https://c4-raven.github.io/tak-server-docker.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Docker image for a free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CROW builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page."}}, {"@type": "Question", "name": "Does CROW support rootless Podman?", "acceptedAnswer": {"@type": "Answer", "text": "No. Run CROW's container scripts as root, because CROW uses ports 80 and 443 and root's containers can start at boot."}}, {"@type": "Question", "name": "How do I upgrade the CROW container?", "acceptedAnswer": {"@type": "Answer", "text": "Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,16 +36,17 @@
 
 <main id="main">
 
-<p class="eyebrow"><a href="/">Raven</a> · How-to</p>
+<p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>TAK server in Docker or Podman</h1>
-<p class="lede">Raven runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.</p>
+<p class="lede">CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.</p>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
 
 <h2 id="build">Build and start</h2>
 <p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), from a checkout of the <a href="https://github.com/C4-Raven/c4raven-server-setup">setup repository</a>:</p>
 <pre><code>sudo packaging/docker/build-server-image.sh
 sudo packaging/docker/run-server.sh</code></pre>
 <p>The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as <code>Admin</code> with the password <code>password</code>; you set your own password first.</p>
-<p>With Podman, run both scripts as root: Raven uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.</p>
+<p>With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.</p>
 
 <h2 id="offline">Ready-made image, also with no internet</h2>
 <p>Download <code>c4raven-server-container_&lt;version&gt;_x86_64.tar</code> from the <a href="https://github.com/C4-Raven/c4raven-server-setup/releases">Releases page</a>, copy it to the machine, and there:</p>
@@ -78,30 +79,30 @@ sudo podman start c4raven</code></pre>
 
 <h2 id="limits">Limits</h2>
 <ul>
-<li>No Let's Encrypt inside the container: the web console uses Raven's own certificate. For a public certificate, put a reverse proxy in front.</li>
-<li>Federation Hub is not in this image. For federation, install Raven on the host instead (<a href="/install.html">Ubuntu</a> or <a href="/tak-server-rocky-linux.html">Rocky</a>).</li>
+<li>No Let's Encrypt inside the container: the web console uses CROW's own certificate. For a public certificate, put a reverse proxy in front.</li>
+<li>Federation Hub is not in this image. For federation, install CROW on the host instead (<a href="/install.html">Ubuntu</a> or <a href="/tak-server-rocky-linux.html">Rocky</a>).</li>
 <li>The VPN onboarding page shows the container's own address; type the server's address instead.</li>
 </ul>
 <p>The image runs on any 64-bit x86 processor, so a VM does not need its processor type set to <code>host</code>.</p>
 
 <h2 id="existing">Next to a TAK Server in containers</h2>
-<p>Already run TAK Server in Docker or Podman? A second image, <code>c4raven-tak</code>, adds Raven's web console and extras beside it. Full detail: <a href="https://github.com/C4-Raven/c4raven-server-setup/blob/master/docs/containers.md">Raven in containers</a>.</p>
+<p>Already run TAK Server in Docker or Podman? A second image, <code>c4raven-tak</code>, adds CROW's web console and extras beside it. Full detail: <a href="https://github.com/C4-Raven/c4raven-server-setup/blob/master/docs/containers.md">CROW in containers</a>.</p>
 
 <h2 id="faq">Questions</h2>
-<div class="qa"><h3>Is there a Docker image for a free TAK server?</h3><p>Yes. Raven builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.</p><h3>Does Raven support rootless Podman?</h3><p>No. Run Raven's container scripts as root, because Raven uses ports 80 and 443 and root's containers can start at boot.</p><h3>How do I upgrade the Raven container?</h3><p>Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled.</p></div>
+<div class="qa"><h3>Is there a Docker image for a free TAK server?</h3><p>Yes. CROW builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.</p><h3>Does CROW support rootless Podman?</h3><p>No. Run CROW's container scripts as root, because CROW uses ports 80 and 443 and root's containers can start at boot.</p><h3>How do I upgrade the CROW container?</h3><p>Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled.</p></div>
 <h2 id="related">Related</h2>
-<ul class="link-list"><li><a href="/install.html">Install Raven</a></li><li><a href="/tak-server-rocky-linux.html">Rocky Linux / RHEL 9</a></li><li><a href="/offline-tak-server.html">Offline TAK server</a></li></ul>
+<ul class="link-list"><li><a href="/install.html">Install CROW</a></li><li><a href="/tak-server-rocky-linux.html">Rocky Linux / RHEL 9</a></li><li><a href="/offline-tak-server.html">Offline TAK server</a></li></ul>
 <p class="small">More how-to pages:</p>
-<ul class="link-list small"><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
+<ul class="link-list small"><li><a href="/what-is-a-tak-server.html">What is a TAK server?</a></li><li><a href="/offline-tak-server.html">Offline / air-gapped TAK server</a></li><li><a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a></li><li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a></li><li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a></li><li><a href="/free-tak-server.html">Free TAK server options</a></li></ul>
 <p>Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 
 </main>
 </div>
 <footer class="site-footer">
-  <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
-  <p class="small">How-to: <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
+  <p><strong>C4 Raven</strong> makes CROW, the free, open-source, self-hosted TAK server, and provides TAK hosting, integration and training.</p>
+  <p class="small">How-to: <a href="/what-is-a-tak-server.html">What is a TAK server?</a> · <a href="/offline-tak-server.html">Offline / air-gapped TAK server</a> · <a href="/tak-server-federation.html">TAK server federation (Federation Hub)</a> · <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a> · <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux / RHEL 9</a> · <a href="/tak-server-docker.html">TAK server in Docker / Podman</a> · <a href="/free-tak-server.html">Free TAK server options</a></p>
   <p><a href="https://www.c4raven.net">c4raven.net</a> · <a href="https://github.com/C4-Raven">GitHub</a> · <a href="https://discord.gg/CxwzMQChP3">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
-  <p class="small">Raven is free software under the GPL-3.0-or-later. It began as a fork of OpenTAKServer by Brian Wallen and contributors, and C4 Raven has since rewritten and extended almost all of the code. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+  <p class="small">CROW is free software under the GPL-3.0-or-later. It began as a fork of OpenTAKServer by Brian Wallen and contributors, and C4 Raven has since rewritten and extended almost all of the code. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
 </footer>
 </body>
 </html>

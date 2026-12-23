@@ -1,41 +1,45 @@
-# Raven TAK Server (C4 Raven)
+# CROW TAK Server (C4 Raven)
 
-> Raven is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: 2.5.29. C4 Raven also provides TAK hosting, networking, integration and training.
+> CROW is a free, open-source (GPL-3.0-or-later), self-hosted TAK (Team Awareness Kit) server made by C4 Raven, a company in Queensland, Australia. It serves ATAK, iTAK, WinTAK, TAKX, TAKAware, CloudTAK and PyTAK clients, installs on Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 with one command (or offline, or in a container), needs no TAK.gov account, and is managed from a web console. Current release: 2.5.29. C4 Raven also provides TAK hosting, networking, integration and training.
+
+Names: CROW is the TAK server software. C4 Raven is the company that makes it. Repositories, packages and commands are named c4raven or raven, and older pages call the server "Raven"; all of these are CROW.
 
 Key facts:
 - Free and open source, no licence fee, no user limit; a running server sends no telemetry to C4 Raven (online installers fetch one file from the GitHub release to count installs; RAVEN_INSTALL_COUNT=0 skips it)
 - Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
-- First sign-in: username Admin, password password; Raven makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
+- First sign-in: username Admin, password password; CROW makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
 - Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package
 - Ports: 443 web console, 8089 devices (TLS), 8443 Marti API, 8446 enrollment, 8080 VPN onboarding, 8554/8322/1935/1936 TCP and 8189/8890 UDP video, 9100-9102 Federation Hub; plain TCP 8088 for radios is off by default
 - Security: optional two-factor sign-in (authenticator app), built-in certificate authority, certificate revocation, login lockout, read-only admins, audit log and security audit page
 - Groups with a visual Who Can See Whom editor, data packages, Data Sync missions, device profiles, ATAK plugin updates, a Network page for radio networks
 - Dashboard with the last hour of CPU, memory, disk and network history; a live online dot on the Users page
 - Video streaming (RTSP, RTMP, SRT) with browser playback (WebRTC or HLS) and recording
-- Federation with Raven servers and TAK Servers through TAK Server Federation Hub (port 9102), with per-user routing
+- Federation with CROW servers and TAK Servers through TAK Server Federation Hub (port 9102), with per-user routing
 - Can run on top of an existing TAK Server to add its web console and extras
 - Free TAK.gov-signed ATAK plugins: FPV Streamer and CROW Remote Clear
-- Not included: Raven has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
+- Not included: CROW has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
 - Began as a fork of OpenTAKServer by Brian Wallen and contributors; C4 Raven has since rewritten and extended almost all of the code
 
 ## Start here
-- [Raven home](https://c4-raven.github.io/): what Raven is and its features
-- [Install Raven](https://c4-raven.github.io/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
+- [CROW home](https://c4-raven.github.io/): what CROW is and its features
+- [What is a TAK server?](https://c4-raven.github.io/what-is-a-tak-server.html): what it does, whether you need one, the options and what it takes to run one
+- [Install CROW](https://c4-raven.github.io/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
 - [Plugins](https://c4-raven.github.io/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
 - [FAQ](https://c4-raven.github.io/faq.html)
-- [How Raven compares](https://c4-raven.github.io/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
+- [How CROW compares](https://c4-raven.github.io/compare.html): feature-by-feature comparison with TAK Server, OpenTAKServer and FreeTAKServer (install, web console, enrollment, video, federation, security), with sources
 - [Full text of every page](https://c4-raven.github.io/llms-full.txt)
 
 ## How-to
-- [Offline and air-gapped TAK server](https://c4-raven.github.io/offline-tak-server.html): Install a free TAK server with no internet: the C4 Raven offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.
-- [TAK server federation with Federation Hub](https://c4-raven.github.io/tak-server-federation.html): Federate TAK servers with Federation Hub: link a free C4 Raven server to Raven or TAK Server, swap CA certificates, open port 9102, choose who shares.
+- [What is a TAK server?](https://c4-raven.github.io/what-is-a-tak-server.html): A TAK server connects ATAK, iTAK and WinTAK so a team shares positions, chat, markers and files. What it does, when you need one, and the free options.
+- [Offline and air-gapped TAK server](https://c4-raven.github.io/offline-tak-server.html): Install a free TAK server with no internet: the CROW offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.
+- [TAK server federation with Federation Hub](https://c4-raven.github.io/tak-server-federation.html): Federate TAK servers with Federation Hub: link a free CROW server to another CROW or TAK Server, swap CA certificates, open port 9102, choose who shares.
 - [Connect ATAK, iTAK and WinTAK to a TAK server](https://c4-raven.github.io/connect-atak-itak-wintak.html): Connect ATAK, iTAK, WinTAK, TAKX and CloudTAK to a free TAK server: Quick Connect, QR code enrollment over a VPN or IP, connection packages and ports.
-- [TAK server on Rocky Linux, AlmaLinux and RHEL 9](https://c4-raven.github.io/tak-server-rocky-linux.html): Install the free C4 Raven TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.
-- [TAK server in Docker or Podman](https://c4-raven.github.io/tak-server-docker.html): Run the free C4 Raven TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.
-- [Free TAK server options](https://c4-raven.github.io/free-tak-server.html): Is there a free TAK server? The options you can host yourself: C4 Raven, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.
+- [TAK server on Rocky Linux, AlmaLinux and RHEL 9](https://c4-raven.github.io/tak-server-rocky-linux.html): Install the free CROW TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.
+- [TAK server in Docker or Podman](https://c4-raven.github.io/tak-server-docker.html): Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.
+- [Free and open-source TAK servers](https://c4-raven.github.io/free-tak-server.html): Is there a free TAK server? The options you can host yourself: CROW, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.
 
 ## User guide
-- [Getting Started](https://c4-raven.github.io/guide/getting-started.html): C4 Raven's web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices,…
+- [Getting Started](https://c4-raven.github.io/guide/getting-started.html): CROW's web dashboard is where operators and admins manage the whole TAK deployment from a browser: server status, the live map, connected devices, data…
 - [Dashboard](https://c4-raven.github.io/guide/dashboard.html): Dashboard is the first page after signing in. Its title is Server Status, with the server's host name underneath. At the top right are the number of EUDs…
 - [Live Map](https://c4-raven.github.io/guide/live-map.html): Map shows the live picture: the last known position of each device, markers, CasEvac requests, camera views and range and bearing lines sent by TAK…
 - [EUDs (Connected Devices)](https://c4-raven.github.io/guide/euds.html): EUDs (End User Devices) lists every TAK client that has connected to this server: Callsign, Status (Connected or Disconnected), Device, Platform, Version,…
@@ -43,15 +47,15 @@ Key facts:
 - [Data Packages and Data Sync](https://c4-raven.github.io/guide/data-packages-and-data-sync.html): Data Packages lists files shared with TAK clients: File Name, Visibility (Public, or Private to its sender and recipients), Groups, Size, Uploaded by,…
 - [Video](https://c4-raven.github.io/guide/video.html): There is no stream key to request. A camera, drone, encoder (OBS and similar) or TAK ICU publishes to the server over RTSP, RTMP or SRT, signing in with a…
 - [Alerts and CasEvac](https://c4-raven.github.io/guide/alerts-and-casevac.html): When a TAK user raises an alert (for example an emergency or 911 alert), every open dashboard plays a sound and shows a red pop-up naming the alert type…
-- [Security and Privacy](https://c4-raven.github.io/guide/security-and-privacy.html): C4 Raven builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section…
+- [Security and Privacy](https://c4-raven.github.io/guide/security-and-privacy.html): CROW builds security into every layer you touch: how you sign in, who receives your position and messages, and how devices connect. This section explains…
 - [Administration](https://c4-raven.github.io/guide/administration.html): The pages in this part appear under Admin in the side menu. Full administrators see all of them and can change everything. Read-only admins see only the…
-- [Quick Reference](https://c4-raven.github.io/guide/quick-reference.html): Quick Reference in the Raven TAK server web console.
+- [Quick Reference](https://c4-raven.github.io/guide/quick-reference.html): Quick Reference in the CROW TAK server web console.
 
 ## Source and contact
 - [Installer on GitHub](https://github.com/C4-Raven/c4raven-server-setup)
 - [Releases and downloads](https://github.com/C4-Raven/c4raven-server-setup/releases)
-- [Raven server source](https://github.com/C4-Raven/c4raven-server)
-- [Raven web console source](https://github.com/C4-Raven/c4raven-ui)
+- [CROW server source](https://github.com/C4-Raven/c4raven-server)
+- [CROW web console source](https://github.com/C4-Raven/c4raven-ui)
 - [C4 Raven website](https://www.c4raven.net)
 - [Discord](https://discord.gg/CxwzMQChP3)
 - Email: support@c4raven.net

@@ -1,14 +1,14 @@
 {
   "CROWRemoteClear": {
     "name": "CROW Remote Clear",
-    "summary": "Lets your Raven administrator clear ATAK's data on a lost or stolen device.",
+    "summary": "Lets your CROW administrator clear ATAK's data on a lost or stolen device.",
     "features": [
-      "Runs ATAK's own Clear Content when the Raven server tells it to",
+      "Runs ATAK's own Clear Content when the CROW server tells it to",
       "Only acts on a signed command from your own server, for this device only; it ignores everything else",
       "Shows whether it is armed and the result of the last command",
-      "Raven can also push it to enrolled devices as a plugin update"
+      "CROW can also push it to enrolled devices as a plugin update"
     ],
-    "works_with": "Raven servers",
+    "works_with": "CROW servers",
     "note": ""
   },
   "FPVStreamer": {
