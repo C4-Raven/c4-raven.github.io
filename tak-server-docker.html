@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
@@ -39,11 +39,13 @@
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>TAK server in Docker or Podman</h1>
 <p class="lede">CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 
 <h2 id="build">Build and start</h2>
-<p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), from a checkout of the <a href="https://github.com/C4-Raven/c4raven-server-setup">setup repository</a>:</p>
-<pre><code>sudo packaging/docker/build-server-image.sh
+<p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), get the <a href="https://github.com/C4-Raven/c4raven-server-setup">setup repository</a>, build the image and start it:</p>
+<pre><code>git clone https://github.com/C4-Raven/c4raven-server-setup.git
+cd c4raven-server-setup
+sudo packaging/docker/build-server-image.sh
 sudo packaging/docker/run-server.sh</code></pre>
 <p>The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as <code>Admin</code> with the password <code>password</code>; you set your own password first.</p>
 <p>With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.</p>

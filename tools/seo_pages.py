@@ -58,6 +58,10 @@ TOPICS = [
 </ul>
 <p>Some servers add more. CROW, for example, also carries live <a href="/guide/video.html">video</a> from drones and cameras.</p>
 
+<h2 id="how-it-works">How a TAK server works</h2>
+<p>TAK apps describe everything on the map, such as a position, a marker or an alert, as a small message called Cursor on Target (CoT). Each app sends its CoT messages to the server. The server checks which groups the sender is in and passes each message to the people allowed to see it.</p>
+<p>With CROW, devices connect on port 8089 with TLS encryption, and each one proves who it is with its own certificate. Files travel separately, as data packages.</p>
+
 <h2 id="do-you-need-one">Do you need one?</h2>
 <p><strong>Not always.</strong> TAK apps on the same local network can share positions directly, with no server. You need a server when people are on mobile data or in different places, when you want user accounts and groups, when files and missions must be kept, or when you want to share with another organisation.</p>
 
@@ -66,7 +70,7 @@ TOPICS = [
 <tr><th scope="col">Server</th><th scope="col">Best for</th><th scope="col">Runs on</th><th scope="col">Cost and licence</th></tr>
 <tr><th scope="row"><a href="/">CROW</a> by C4 Raven</th><td>A server you run from a web console, with one-command or fully offline install and no TAK.gov account</td><td>Ubuntu 24.04 to 26.04, Rocky / Alma / RHEL 9, Docker or Podman (amd64)</td><td>Free, open source (GPL-3.0-or-later)</td></tr>
 <tr><th scope="row"><a href="https://tak.gov/products/tak-server">TAK Server</a> by the TAK Product Center</th><td>Organisations that must run the official server, and very large deployments</td><td>Linux, with Java 17 and PostgreSQL</td><td>Free; <a href="https://github.com/TAK-Product-Center/Server">source on GitHub</a> (GPL-3.0), release packages need a TAK.gov account</td></tr>
-<tr><th scope="row"><a href="https://github.com/brian7704/OpenTAKServer">OpenTAKServer</a></th><td>Raspberry Pi and other small ARM boards</td><td>Ubuntu, Raspberry Pi</td><td>Free, open source (GPL-3.0)</td></tr>
+<tr><th scope="row"><a href="https://github.com/brian7704/OpenTAKServer">OpenTAKServer</a></th><td>Raspberry Pi and other small ARM boards</td><td>Ubuntu, Raspberry Pi, Windows</td><td>Free, open source (GPL-3.0)</td></tr>
 <tr><th scope="row"><a href="https://github.com/FreeTAKTeam/FreeTakServer">FreeTAKServer</a></th><td>A Python server with a REST API</td><td>Anything that runs Python 3.11</td><td>Free, open source (EPL-2.0)</td></tr>
 <tr><th scope="row">Hosted services</th><td>Teams with nobody to run a server</td><td>Nothing to install</td><td><a href="https://trytak.org">TryTAK.org</a> is free for responders; <a href="https://getargustak.com/pricing">ArgusTAK</a> is free for five devices; <a href="https://takgrid.com/atak-server">TAKGRID</a> and <a href="{SITE}">C4 Raven</a> offer paid hosting</td></tr>
 </table></div>
@@ -93,11 +97,11 @@ TOPICS = [
             ("What is the difference between a TAK server and an ATAK server?",
              "Nothing. ATAK is the Android app, and the server it connects to is a TAK server. The same server also works with iTAK and WinTAK."),
             ("Can I run a TAK server at home?",
-             "Yes. CROW runs on a mini PC or a virtual machine. Devices away from home reach it over a VPN, or through ports you forward on your router. Raspberry Pi is untested with CROW; OpenTAKServer documents it."),
+             "Yes. CROW runs on a mini PC or a virtual machine. Devices away from home reach it over a VPN, or through ports you forward on your router. Raspberry Pi is untested with CROW; TAK Server, OpenTAKServer and FreeTAKServer document it."),
             ("Does a TAK server need the internet?",
              'No. It can run on a closed network. See <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.'),
         ],
-        "related": [("/free-tak-server.html", "Free and open-source TAK servers"), ("/install.html", "Install CROW"), ("/compare.html", "How CROW compares"), ("/connect-atak-itak-wintak.html", "Connect ATAK, iTAK and WinTAK")],
+        "related": [("/download.html", "Download CROW"), ("/free-tak-server.html", "Free and open-source TAK servers"), ("/install.html", "Install CROW"), ("/compare.html", "How CROW compares"), ("/connect-atak-itak-wintak.html", "Connect ATAK, iTAK and WinTAK")],
     },
     # ------------------------------------------------------------------
     {
@@ -123,7 +127,7 @@ TOPICS = [
 <li>Unpack it and run its installer. For Ubuntu 24.04:
 {_code("cd ~/Downloads &amp;&amp; tar -xf c4raven-server-offline_*_noble_amd64.tar\ncd c4raven-server-offline_*_noble_amd64 &amp;&amp; sudo ./install.sh")}
 On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
-<li>Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with <code>RAVEN_MAP_ENABLE</code> in <code>config.yml</code>.</li>
+<li>Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with <code>RAVEN_MAP_ENABLE</code> in <code>config.yml</code>. On Rocky / RHEL 9 the installer asks only about Federation Hub; turn the map off afterwards with <code>sudo c4raven-setup --edit</code>.</li>
 <li>Open the address it prints and sign in as <code>Admin</code> with the password <code>password</code>. CROW makes you set your own password straight away.</li>
 </ol>
 
@@ -188,7 +192,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 <li>Choose the server type: <strong>CROW</strong> or <strong>TAK Server</strong>.</li>
 <li><strong>Swap certificates:</strong> click <strong>Download instructions for the other admin</strong> and send them the zip. It holds the steps and your CA file. Upload the CA file they send back, and name the partner.</li>
 <li><strong>Who connects:</strong> choose <strong>We connect to them</strong> (type their hub's address, port 9102, and click <strong>Test reachability</strong>) or <strong>They connect to us</strong> (give them the address CROW shows, exactly as shown).</li>
-<li><strong>What to share:</strong> leave it on <strong>Everything</strong>. This server's Groups page still decides what leaves it.</li>
+<li><strong>What to share:</strong> leave <strong>What we accept from them</strong> on <strong>Everything</strong>. What you send is decided by Users routing (step 4): nothing is shared until you route users.</li>
 <li>Click <strong>Connect</strong>. CROW adds the partner to the hub's active policy straight away; other partners stay connected.</li>
 </ol>
 
@@ -242,7 +246,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 
 <h2 id="atak-qr">ATAK over a VPN or by IP address: one QR scan</h2>
 <ol>
-<li>Sign in to the web console and open the <strong>Connect over VPN / IP</strong> QR code.</li>
+<li>An administrator opens <strong>Users</strong> in the web console, chooses <strong>Enroll device</strong> from the user's menu, then <strong>Connect over VPN / IP</strong>, and presses <strong>Generate</strong>.</li>
 <li>Scan it with ATAK, and enter the username and password once.</li>
 </ol>
 <p>ATAK downloads a small connection package over plain HTTP on port 8080. It contains the server's own CA certificate and enrolls with that CA as the only one ATAK trusts for this server, so a bare IP address needs no publicly trusted certificate. This is how servers on VPNs, radio networks and closed networks onboard devices.</p>
@@ -336,8 +340,8 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
         "answer": "CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.",
         "body": f"""
 <h2 id="build">Build and start</h2>
-<p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), from a checkout of the <a href="{SETUP}">setup repository</a>:</p>
-{_code("sudo packaging/docker/build-server-image.sh\nsudo packaging/docker/run-server.sh")}
+<p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), get the <a href="{SETUP}">setup repository</a>, build the image and start it:</p>
+{_code("git clone https://github.com/C4-Raven/c4raven-server-setup.git\ncd c4raven-server-setup\nsudo packaging/docker/build-server-image.sh\nsudo packaging/docker/run-server.sh")}
 <p>The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as <code>Admin</code> with the password <code>password</code>; you set your own password first.</p>
 <p>With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.</p>
 
@@ -416,15 +420,19 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 <p>An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. CROW began as a fork of it.</p>
 
 <h2 id="freetakserver">FreeTAKServer</h2>
-<p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip, with a ZeroTouch installer, and also on Windows.</p>
+<p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip or with a ZeroTouch installer. A Windows install is documented but not officially supported.</p>
 
 <h2 id="choose">How to choose</h2>
 <ul>
 <li><strong>You must run the official server:</strong> TAK Server. CROW can still add its web console on top, or federate with it.</li>
-<li><strong>Raspberry Pi, ARM or Windows:</strong> OpenTAKServer or FreeTAKServer document those; CROW runs on amd64 / x86_64.</li>
+<li><strong>Raspberry Pi or ARM:</strong> TAK Server, OpenTAKServer and FreeTAKServer document it. CROW runs on amd64 / x86_64.</li>
+<li><strong>Windows:</strong> OpenTAKServer has an installer.</li>
 <li><strong>No TAK.gov account, a closed network, or everything in a web console:</strong> CROW.</li>
 <li><strong>No server of your own:</strong> a free hosted service, below.</li>
 </ul>
+
+<h2 id="cost">What a free TAK server still costs</h2>
+<p>The software is free, but you still need a machine to run it on, someone to install updates, and backups. With CROW a domain name is optional. Before you choose any server, check when it was last updated, because a server on the internet needs security fixes. Latest releases: CROW 2.5.29 (December 2026), TAK Server 5.7 on GitHub (April 2026), OpenTAKServer 1.8.4 (December 2026) and FreeTAKServer 2.2.1 (May 2024).</p>
 
 <h2 id="hosted">Free hosted TAK servers</h2>
 <p>If you don't want to run a server, some services host one. <a href="https://trytak.org">TryTAK.org</a> is a free community server for search and rescue, CERT and volunteer responders. <a href="https://getargustak.com/pricing">ArgusTAK</a> has a free tier for five connected devices. CivTAK lists a <a href="https://www.civtak.org/community-tak-server">community TAK server</a> for trying things out. With a hosted service your positions and messages pass through someone else's server; with one you host yourself they stay on yours.</p>
@@ -434,7 +442,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
             ("Is TAK Server free?",
              "TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account."),
             ("What is the best free TAK server?",
-             "It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources."),
+             "It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; TAK Server, OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources."),
             ("Can I switch between TAK servers later?",
              "Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side."),
         ],
@@ -469,7 +477,7 @@ def topic_pages(page, esc):
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>{esc(t["h1"])}</h1>
 <p class="lede">{esc(t["answer"])}</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="{RELEASES}">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 {t["body"]}
 <h2 id="faq">Questions</h2>
 <div class="qa">{faq}</div>

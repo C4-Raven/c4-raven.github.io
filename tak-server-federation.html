@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
@@ -39,7 +39,7 @@
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>TAK server federation with Federation Hub</h1>
 <p class="lede">Federation lets devices on two TAK servers see each other: positions, markers and chat. CROW federates through TAK Server Federation Hub, which links servers in a hub-and-spoke layout instead of each server connecting to every other. The CROW installer sets Federation Hub up for you, and the Federation Hub page in the web console walks you through connecting a partner: swap CA certificates, decide which one side connects, and choose which users share.</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 
 <h2 id="what-raven-federates-with">What CROW can federate with</h2>
 <ul>
@@ -63,7 +63,7 @@
 <li>Choose the server type: <strong>CROW</strong> or <strong>TAK Server</strong>.</li>
 <li><strong>Swap certificates:</strong> click <strong>Download instructions for the other admin</strong> and send them the zip. It holds the steps and your CA file. Upload the CA file they send back, and name the partner.</li>
 <li><strong>Who connects:</strong> choose <strong>We connect to them</strong> (type their hub's address, port 9102, and click <strong>Test reachability</strong>) or <strong>They connect to us</strong> (give them the address CROW shows, exactly as shown).</li>
-<li><strong>What to share:</strong> leave it on <strong>Everything</strong>. This server's Groups page still decides what leaves it.</li>
+<li><strong>What to share:</strong> leave <strong>What we accept from them</strong> on <strong>Everything</strong>. What you send is decided by Users routing (step 4): nothing is shared until you route users.</li>
 <li>Click <strong>Connect</strong>. CROW adds the partner to the hub's active policy straight away; other partners stay connected.</li>
 </ol>
 

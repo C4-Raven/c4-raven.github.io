@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
@@ -39,7 +39,7 @@
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>Connect ATAK, iTAK and WinTAK to a TAK server</h1>
 <p class="lede">TAK devices connect to a CROW server over TLS on port 8089 with a certificate from the server. CROW issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 
 <h2 id="first">First: a user account</h2>
 <p>An administrator adds the user on the <strong>Users</strong> page. The new user signs in to the web console once and sets their own password. Until they do, TAKX and CloudTAK sign-in is refused; ATAK, iTAK and WinTAK enroll and work straight away. See <a href="/guide/administration.html#users">Users</a>.</p>
@@ -55,7 +55,7 @@
 
 <h2 id="atak-qr">ATAK over a VPN or by IP address: one QR scan</h2>
 <ol>
-<li>Sign in to the web console and open the <strong>Connect over VPN / IP</strong> QR code.</li>
+<li>An administrator opens <strong>Users</strong> in the web console, chooses <strong>Enroll device</strong> from the user's menu, then <strong>Connect over VPN / IP</strong>, and presses <strong>Generate</strong>.</li>
 <li>Scan it with ATAK, and enter the username and password once.</li>
 </ol>
 <p>ATAK downloads a small connection package over plain HTTP on port 8080. It contains the server's own CA certificate and enrolls with that CA as the only one ATAK trusts for this server, so a bare IP address needs no publicly trusted certificate. This is how servers on VPNs, radio networks and closed networks onboard devices.</p>

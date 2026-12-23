@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
@@ -39,7 +39,7 @@
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>Offline and air-gapped TAK server</h1>
 <p class="lede">Yes, you can run a TAK server with no internet at all. CROW, the free TAK server by C4 Raven, has an offline bundle: one file that holds the server and everything it needs. Download it on a connected computer, copy it to the server, and run one command. Devices then enroll over your own network with a QR code, and the web map can be turned off so no browser contacts a public map server.</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 
 <h2 id="what-you-need">What you need</h2>
 <ul>
@@ -57,7 +57,7 @@
 <pre><code>cd ~/Downloads &amp;&amp; tar -xf c4raven-server-offline_*_noble_amd64.tar
 cd c4raven-server-offline_*_noble_amd64 &amp;&amp; sudo ./install.sh</code></pre>
 On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
-<li>Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with <code>RAVEN_MAP_ENABLE</code> in <code>config.yml</code>.</li>
+<li>Answer the installer's questions. Turn the web map off if browsers must never fetch map tiles from public servers (OpenStreetMap, Google, Esri, CARTO); you can also change it later with <code>RAVEN_MAP_ENABLE</code> in <code>config.yml</code>. On Rocky / RHEL 9 the installer asks only about Federation Hub; turn the map off afterwards with <code>sudo c4raven-setup --edit</code>.</li>
 <li>Open the address it prints and sign in as <code>Admin</code> with the password <code>password</code>. CROW makes you set your own password straight away.</li>
 </ol>
 

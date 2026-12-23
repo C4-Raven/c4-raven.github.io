@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install a free TAK server on Ubuntu, step by step | C4 Raven</title>
-<meta name="description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.">
+<title>TAK server setup: install a free TAK server on Ubuntu | C4 Raven</title>
+<meta name="description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 with one command, or on Rocky / RHEL 9, in Docker or offline. Ports and first sign-in.">
 <link rel="canonical" href="https://c4-raven.github.io/install.html">
 <meta name="google-site-verification" content="Tzs27QfzOOztG1S99x7uwRLlguTxMCxSsEuFVi-kEFE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <meta property="og:site_name" content="C4 Raven">
-<meta property="og:title" content="Install a free TAK server on Ubuntu, step by step | C4 Raven">
-<meta property="og:description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.">
+<meta property="og:title" content="TAK server setup: install a free TAK server on Ubuntu | C4 Raven">
+<meta property="og:description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 with one command, or on Rocky / RHEL 9, in Docker or offline. Ports and first sign-in.">
 <meta property="og:url" content="https://c4-raven.github.io/install.html">
 <meta property="og:image" content="https://c4-raven.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CROW by C4 Raven: free, self-hosted TAK server">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Install a free TAK server on Ubuntu, step by step | C4 Raven">
-<meta name="twitter:description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 in one command, or on Rocky / RHEL 9, in Docker, offline or on top of TAK Server. Ports and first sign-in.">
+<meta name="twitter:title" content="TAK server setup: install a free TAK server on Ubuntu | C4 Raven">
+<meta name="twitter:description" content="Install the free CROW TAK server on Ubuntu 24.04 to 26.04 with one command, or on Rocky / RHEL 9, in Docker or offline. Ports and first sign-in.">
 <meta name="twitter:image" content="https://c4-raven.github.io/img/og.png">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -30,13 +30,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html" aria-current=page>Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html" aria-current=page>Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
 <main id="main">
 
-<h1>How to install a free TAK server on Ubuntu</h1>
+<h1>How to set up a free TAK server on Ubuntu</h1>
 <p class="lede">CROW, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.</p>
 
 <h2 id="requirements">Requirements</h2>
@@ -57,6 +57,7 @@
 <li><strong>Sign in</strong> at that address with username <code>Admin</code> and password <code>password</code>. CROW makes you set your own password straight away.</li>
 <li><strong>Add users</strong> on the Users page. Each new user signs in to the web console once and sets their own password.</li>
 <li><strong>Connect devices:</strong> see <a href="#connect">Connect devices</a> below.</li>
+<li><strong>Check that it works:</strong> connect two devices with two different users who share a group. Each should appear on the other's map, and both should show as online in the web console. If a device can't connect from outside your network, check that port 8089 is open in your cloud firewall or forwarded on your router.</li>
 </ol>
 <p>If the install stops, run the same command again: it picks up where it stopped.</p>
 
@@ -85,7 +86,7 @@ sudo ./install.sh</code></pre>
 <h2 id="connect">Connect devices</h2>
 <ul>
 <li><strong>With a domain name:</strong> in ATAK use Quick Connect with the domain, username and password, or scan the enrollment QR code from the web console.</li>
-<li><strong>Over a VPN or by IP address:</strong> scan the Connect over VPN / IP QR code with ATAK. iTAK and WinTAK import a connection package from the same window.</li>
+<li><strong>Over a VPN or by IP address:</strong> an administrator opens Users, chooses Enroll device from the user's menu, then Connect over VPN / IP, and ATAK scans the QR code. iTAK and WinTAK import a connection package from the same window.</li>
 </ul>
 <p>Step by step: <a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>, <a href="/guide/connecting-a-tak-device.html">Connecting a TAK device</a> and <a href="/guide/administration.html#enrolling-users-and-devices">Enrolling users and devices</a>.</p>
 
@@ -109,7 +110,13 @@ sudo ./install.sh</code></pre>
 
 <h2 id="update">Update</h2>
 <pre><code>cd ~/c4raven-updater &amp;&amp; git pull --ff-only &amp;&amp; ./update.sh</code></pre>
-<p>The <a href="https://github.com/C4-Raven/c4raven-updater">updater</a> backs up the database, data, web console and nginx config first, and is safe to run again.</p>
+<p>The <a href="https://github.com/C4-Raven/c4raven-updater">updater</a> backs up the database, data, web console and nginx config first, and is safe to run again. It is for servers installed with the Ubuntu command above. Other installs:</p>
+<ul>
+<li><strong>Rocky / RHEL 9, online:</strong> run the install command again.</li>
+<li><strong>.deb package:</strong> install the newer .deb.</li>
+<li><strong>Offline bundle:</strong> use the newer bundle.</li>
+<li><strong>Container:</strong> see <a href="/tak-server-docker.html">Docker or Podman</a>.</li>
+</ul>
 
 <p>Everything else, including troubleshooting, is in the <a href="https://github.com/C4-Raven/c4raven-server-setup">setup repository on GitHub</a>. Questions: <a href="https://discord.gg/CxwzMQChP3">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
 

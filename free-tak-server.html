@@ -24,13 +24,13 @@
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CROW", "item": "https://c4-raven.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free TAK server options", "item": "https://c4-raven.github.io/free-tak-server.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TAK Server free?", "acceptedAnswer": {"@type": "Answer", "text": "TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account."}}, {"@type": "Question", "name": "What is the best free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources."}}, {"@type": "Question", "name": "Can I switch between TAK servers later?", "acceptedAnswer": {"@type": "Answer", "text": "Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TAK Server free?", "acceptedAnswer": {"@type": "Answer", "text": "TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account."}}, {"@type": "Question", "name": "What is the best free TAK server?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; TAK Server, OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources."}}, {"@type": "Question", "name": "Can I switch between TAK servers later?", "acceptedAnswer": {"@type": "Answer", "text": "Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/img/icon.png" alt="" width="28" height="28"><span>C4 Raven</span></a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/install.html">Install</a><a href="/download.html">Download</a><a href="/guide/">User guide</a><a href="/compare.html">Compare</a><a href="/plugins.html">Plugins</a><a href="/faq.html">FAQ</a><a href="https://github.com/C4-Raven/c4raven-server-setup" class="gh">GitHub</a></nav>
 </header>
 <div class="layout">
 
@@ -39,7 +39,7 @@
 <p class="eyebrow"><a href="/">CROW</a> · How-to</p>
 <h1>Free and open-source TAK servers</h1>
 <p class="lede">Yes, there are free TAK servers you can host yourself. The official TAK Server from the TAK Product Center has GPL-3.0 source on GitHub, with release packages from TAK.gov for account holders. The open-source alternatives install without a TAK.gov account: CROW by C4 Raven (GPL-3.0-or-later), OpenTAKServer (GPL-3.0) and FreeTAKServer (EPL-2.0). All of them work with ATAK, iTAK and WinTAK.</p>
-<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="https://github.com/C4-Raven/c4raven-server-setup/releases">Downloads</a></div>
+<div class="cta"><a class="btn primary" href="/install.html">Install CROW free</a><a class="btn" href="/download.html">Downloads</a></div>
 
 <h2 id="options">The options</h2>
 <div class="table-wrap"><table>
@@ -60,22 +60,26 @@
 <p>An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. CROW began as a fork of it.</p>
 
 <h2 id="freetakserver">FreeTAKServer</h2>
-<p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip, with a ZeroTouch installer, and also on Windows.</p>
+<p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip or with a ZeroTouch installer. A Windows install is documented but not officially supported.</p>
 
 <h2 id="choose">How to choose</h2>
 <ul>
 <li><strong>You must run the official server:</strong> TAK Server. CROW can still add its web console on top, or federate with it.</li>
-<li><strong>Raspberry Pi, ARM or Windows:</strong> OpenTAKServer or FreeTAKServer document those; CROW runs on amd64 / x86_64.</li>
+<li><strong>Raspberry Pi or ARM:</strong> TAK Server, OpenTAKServer and FreeTAKServer document it. CROW runs on amd64 / x86_64.</li>
+<li><strong>Windows:</strong> OpenTAKServer has an installer.</li>
 <li><strong>No TAK.gov account, a closed network, or everything in a web console:</strong> CROW.</li>
 <li><strong>No server of your own:</strong> a free hosted service, below.</li>
 </ul>
+
+<h2 id="cost">What a free TAK server still costs</h2>
+<p>The software is free, but you still need a machine to run it on, someone to install updates, and backups. With CROW a domain name is optional. Before you choose any server, check when it was last updated, because a server on the internet needs security fixes. Latest releases: CROW 2.5.29 (December 2026), TAK Server 5.7 on GitHub (April 2026), OpenTAKServer 1.8.4 (December 2026) and FreeTAKServer 2.2.1 (May 2024).</p>
 
 <h2 id="hosted">Free hosted TAK servers</h2>
 <p>If you don't want to run a server, some services host one. <a href="https://trytak.org">TryTAK.org</a> is a free community server for search and rescue, CERT and volunteer responders. <a href="https://getargustak.com/pricing">ArgusTAK</a> has a free tier for five connected devices. CivTAK lists a <a href="https://www.civtak.org/community-tak-server">community TAK server</a> for trying things out. With a hosted service your positions and messages pass through someone else's server; with one you host yourself they stay on yours.</p>
 <p>Feature by feature, with a source for every mark: <a href="/compare.html">How CROW compares</a>.</p>
 
 <h2 id="faq">Questions</h2>
-<div class="qa"><h3>Is TAK Server free?</h3><p>TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.</p><h3>What is the best free TAK server?</h3><p>It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.</p><h3>Can I switch between TAK servers later?</h3><p>Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side.</p></div>
+<div class="qa"><h3>Is TAK Server free?</h3><p>TAK Server's source is on GitHub under GPL-3.0, and its release packages are downloaded from TAK.gov, which needs an account. CROW, OpenTAKServer and FreeTAKServer are free and install without a TAK.gov account.</p><h3>What is the best free TAK server?</h3><p>It depends on your needs. CROW suits teams that want one-command or offline installs, QR enrollment and federation from a web console; TAK Server, OpenTAKServer and FreeTAKServer document Raspberry Pi installs; TAK Server is the official server. The compare page lists features with sources.</p><h3>Can I switch between TAK servers later?</h3><p>Devices are enrolled with each server's own certificates, so moving to another server means enrolling devices again. CROW can federate with TAK Servers, so both can run side by side.</p></div>
 <h2 id="related">Related</h2>
 <ul class="link-list"><li><a href="/compare.html">How CROW compares</a></li><li><a href="/install.html">Install CROW</a></li><li><a href="/faq.html">FAQ</a></li></ul>
 <p class="small">More how-to pages:</p>
