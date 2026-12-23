@@ -638,6 +638,10 @@ def _rev_key(m):
     return (int(rev.group(1)) if rev else 0, [int(x) for x in re.findall(r"\d+", m["version"])])
 
 
+# Counts the download, then sends the browser on to /downloads/<file> (plugins.js uses it too).
+GET = "https://get.c4raven.net/"
+
+
 def _size(n):
     return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{n / 1024:.0f} KB"
 
@@ -668,7 +672,7 @@ def plugin_card(g):
     note = f'<div class="callout"><p>{esc(t["note"])}</p></div>' if t.get("note") else ""
     older = ""
     if len(g["builds"]) > 1:
-        rows = "".join(f'<li><a href="/downloads/{esc(o["file"])}" download>{esc(o["version"])} ({esc(o["rev"])}), ATAK {esc(o["atak"])}</a> · {_size(o["size"])}</li>'
+        rows = "".join(f'<li><a href="{GET}{esc(o["file"])}" download>{esc(o["version"])} ({esc(o["rev"])}), ATAK {esc(o["atak"])}</a> · {_size(o["size"])}</li>'
                        for o in g["builds"][1:])
         older = f"<details><summary>Older versions</summary><ul>{rows}</ul></details>"
     return f"""
@@ -682,7 +686,7 @@ def plugin_card(g):
 <tr><th>Signed by</th><td>TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app</td></tr>
 </table></div>
 {note}
-<p class="cta"><a class="btn primary" href="/downloads/{esc(b['file'])}" download>Download {esc(name)} ({_size(b['size'])})</a></p>
+<p class="cta"><a class="btn primary" href="{GET}{esc(b['file'])}" download>Download {esc(name)} ({_size(b['size'])})</a></p>
 {older}
 </section>"""
 
@@ -693,6 +697,7 @@ def plugins_page():
 <h1>ATAK plugins</h1>
 <p class="lede">Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app.</p>
 <div id="plugin-list">{cards}</div>
+<p class="small">We count downloads. We don't record who downloaded.</p>
 <h2 id="install">Installing a plugin</h2>
 <ol>
 <li>Download the APK on the Android phone that runs ATAK. If you download it on a computer, copy it to the phone.</li>

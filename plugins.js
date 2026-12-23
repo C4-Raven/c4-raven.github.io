@@ -6,6 +6,8 @@
   "use strict";
   var REPO = "C4-Raven/c4-raven.github.io";
   var APK = /^ATAK-Plugin-(.+?)-(\d[\w.]*)-(\w+)-(\d+\.\d+\.\d+)-([a-z]+)-release\.apk$/;
+  // Counts the download, then sends the browser on to /downloads/<file>.
+  var GET = "https://get.c4raven.net/";
   var list = document.getElementById("plugin-list");
   if (!list || !window.fetch) return;
 
@@ -36,7 +38,7 @@
     var name = t.name || key.replace(/([a-z])([A-Z])/g, "$1 $2");
     var features = (t.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
     var older = builds.slice(1).map(function (o) {
-      return '<li><a href="/downloads/' + esc(o.file) + '" download>' + esc(o.version) + " (" + esc(o.rev) +
+      return '<li><a href="' + GET + esc(o.file) + '" download>' + esc(o.version) + " (" + esc(o.rev) +
         "), ATAK " + esc(o.atak) + "</a> · " + size(o.size) + "</li>";
     }).join("");
     return '<section class="plugin" id="' + esc(key.toLowerCase()) + '">' +
@@ -49,7 +51,7 @@
       "<tr><th>Signed by</th><td>TAK.gov (TAK Product Center), so it loads on the standard ATAK-CIV app</td></tr>" +
       "</table></div>" +
       (t.note ? '<div class="callout"><p>' + esc(t.note) + "</p></div>" : "") +
-      '<p class="cta"><a class="btn primary" href="/downloads/' + esc(b.file) + '" download>Download ' + esc(name) +
+      '<p class="cta"><a class="btn primary" href="' + GET + esc(b.file) + '" download>Download ' + esc(name) +
       " (" + size(b.size) + ")</a></p>" +
       (older ? "<details><summary>Older versions</summary><ul>" + older + "</ul></details>" : "") +
       "</section>";
