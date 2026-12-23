@@ -346,13 +346,13 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 </table></div>
 
 <h2 id="raven">Raven</h2>
-<p>Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or <a href="/offline-tak-server.html">completely offline</a>. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and <a href="/tak-server-federation.html">federation through Federation Hub</a>. Raven is built on OpenTAKServer. It can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a>.</p>
+<p>Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or <a href="/offline-tak-server.html">completely offline</a>. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and <a href="/tak-server-federation.html">federation through Federation Hub</a>. Raven began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a>.</p>
 
 <h2 id="tak-server">TAK Server</h2>
 <p>The official server from the TAK Product Center, written in Java. Organisations that must run the official server use it. Its documentation covers large deployments (a two-server install for more than 500 users), hardened containers on IronBank, Federation Hub, and WebTAK, a full TAK client in the browser.</p>
 
 <h2 id="opentakserver">OpenTAKServer</h2>
-<p>An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven is built on it.</p>
+<p>An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven began as a fork of it.</p>
 
 <h2 id="freetakserver">FreeTAKServer</h2>
 <p>An open-source Python TAK server by FreeTAKTeam, with a web admin and a WebMap. It installs from pip, with a ZeroTouch installer, and also on Windows.</p>

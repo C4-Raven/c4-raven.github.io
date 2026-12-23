@@ -16,7 +16,7 @@ Key facts:
 - Can run on top of an existing TAK Server to add its web console and extras
 - Free TAK.gov-signed ATAK plugins: FPV Streamer and CROW Remote Clear
 - Not included: Raven has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
-- Built on OpenTAKServer by Brian Wallen and contributors
+- Began as a fork of OpenTAKServer by Brian Wallen and contributors; C4 Raven has since rewritten and extended almost all of the code
 
 ## Start here
 - [Raven home](https://c4-raven.github.io/): what Raven is and its features

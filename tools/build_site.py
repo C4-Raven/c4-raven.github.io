@@ -371,7 +371,7 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
   <p><strong>C4 Raven</strong>: free, open-source, self-hosted TAK server software, and TAK hosting, integration and training.</p>
   <p class="small">How-to: {topics}</p>
   <p><a href="{SITE}">c4raven.net</a> · <a href="{GITHUB}">GitHub</a> · <a href="{DISCORD}">Discord</a> · <a href="https://www.instagram.com/c4ravenofficial/">Instagram</a> · <a href="mailto:support@c4raven.net">support@c4raven.net</a></p>
-  <p class="small">Raven is free software under the GPL-3.0-or-later, built on OpenTAKServer by Brian Wallen and contributors. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
+  <p class="small">Raven is free software under the GPL-3.0-or-later. It began as a fork of OpenTAKServer by Brian Wallen and contributors, and C4 Raven has since rewritten and extended almost all of the code. ATAK, iTAK, WinTAK and TAK are products of the TAK Product Center; C4 Raven is not affiliated with or endorsed by it.</p>
 </footer>
 </body>
 </html>
@@ -623,7 +623,7 @@ FAQ = [
     ("Does Raven send data to C4 Raven?",
      "No. A running Raven server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from Raven's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all."),
     ("Who makes Raven?",
-     "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven."),
+     "C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer."),
     ("Where can I get help?",
      f'Join the <a href="{DISCORD}">C4 Raven Discord</a> or email <a href="mailto:support@c4raven.net">support@c4raven.net</a>.'),
 ]
@@ -910,7 +910,7 @@ def compare_page():
 <p>Your organisation requires the official server from the TAK Product Center. Raven can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a> to add its web console, and Raven and TAK Server can federate with each other.</p>
 
 <h2>About OpenTAKServer</h2>
-<p>Raven is built on OpenTAKServer, and we're grateful to its authors. Raven adds its own installer, offline bundles, web console, security features, Federation Hub management and more on top.</p>
+<p>Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.</p>
 
 <h2 id="sources">Sources</h2>
 <ul class="small">{sources}</ul>
@@ -1057,7 +1057,7 @@ Key facts:
 - Can run on top of an existing TAK Server to add its web console and extras
 - Free TAK.gov-signed ATAK plugins: FPV Streamer and CROW Remote Clear
 - Not included: Raven has no WebTAK (browser TAK client); it runs on amd64 / x86_64 (arm64 untested)
-- Built on OpenTAKServer by Brian Wallen and contributors
+- Began as a fork of OpenTAKServer by Brian Wallen and contributors; C4 Raven has since rewritten and extended almost all of the code
 
 ## Start here
 - [Raven home]({BASE}/): what Raven is and its features

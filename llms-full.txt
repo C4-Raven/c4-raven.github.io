@@ -281,7 +281,7 @@ The software is free. C4 Raven also offers paid hosting, networking, implementat
 No. A running Raven server never sends anything to C4 Raven, and your data stays on your server and any partners you choose to federate with. The only thing is an install counter: when an online install on Ubuntu finishes, the installer downloads one small file from Raven's GitHub release page. That request goes to GitHub only, never to C4 Raven, carries none of your data, and just adds one to the public download count. Set RAVEN_INSTALL_COUNT=0 to skip it. The offline bundles and the Rocky installer don't count at all.
 
 ## Who makes Raven?
-C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven is built on OpenTAKServer by Brian Wallen and contributors and has been substantially extended by C4 Raven.
+C4 Raven, a company in Queensland, Australia that provides TAK solutions. Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. C4 Raven has since rewritten and extended almost all of the code. The Federation Hub integration is C4 Raven's own work, not part of OpenTAKServer.
 
 ## Where can I get help?
 Join the C4 Raven Discord or email support@c4raven.net.
@@ -448,7 +448,7 @@ Your organisation requires the official server from the TAK Product Center. Rave
 
 ## About OpenTAKServer
 
-Raven is built on OpenTAKServer, and we're grateful to its authors. Raven adds its own installer, offline bundles, web console, security features, Federation Hub management and more on top.
+Raven began as a fork of OpenTAKServer by Brian Wallen and contributors, and we thank them for the foundation. Since August 2026, C4 Raven has rewritten and extended almost all of the code, and added its own installer, offline bundles, security features, onboarding, Federation Hub management and a redesigned web console.
 
 ## Sources
 
@@ -1032,7 +1032,7 @@ FreeTAKServer | FreeTAKTeam | EPL-2.0 | GitHub |
 
 ## Raven
 
-Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. Raven is built on OpenTAKServer. It can also run on top of an existing TAK Server.
+Raven is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. Raven began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also run on top of an existing TAK Server.
 
 ## TAK Server
 
@@ -1040,7 +1040,7 @@ The official server from the TAK Product Center, written in Java. Organisations 
 
 ## OpenTAKServer
 
-An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven is built on it.
+An open-source Python TAK server with a web UI, by Brian Wallen and contributors. It documents Raspberry Pi and ARM installs, a web UI translated into many languages, and a Meshtastic integration. Raven began as a fork of it.
 
 ## FreeTAKServer
 
