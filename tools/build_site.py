@@ -697,7 +697,6 @@ def plugins_page():
 <h1>ATAK plugins</h1>
 <p class="lede">Free ATAK plugins made by C4 Raven. Each one is signed by TAK.gov, so it loads on the standard ATAK-CIV app.</p>
 <div id="plugin-list">{cards}</div>
-<p class="small">We count downloads. We don't record who downloaded.</p>
 <h2 id="install">Installing a plugin</h2>
 <ol>
 <li>Download the APK on the Android phone that runs ATAK. If you download it on a computer, copy it to the phone.</li>
