@@ -6,11 +6,11 @@ Every page of https://c4-raven.github.io as plain text. Short version: https://c
 ---
 
 URL: https://c4-raven.github.io/
-Title: CROW: free, open-source TAK server you host yourself | C4 Raven
+Title: CROW: free, open-source, self-hosted TAK server | C4 Raven
 
 Free · Open source · Self-hosted
 
-# CROW: the free, open-source TAK server
+# CROW: the free, self-hosted TAK server
 
 Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.
 

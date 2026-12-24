@@ -466,7 +466,7 @@ def home_page(chapters):
     content = f"""
 <section class="hero">
   <p class="eyebrow">Free · Open source · Self-hosted</p>
-  <h1>CROW: the free, open-source TAK server</h1>
+  <h1>CROW: the free, self-hosted TAK server</h1>
   <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.</p>
   <div class="cta"><a class="btn primary" href="/install.html">Install CROW</a><a class="btn" href="/guide/">Read the user guide</a></div>
 </section>
@@ -516,7 +516,7 @@ def home_page(chapters):
     source = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CROW TAK Server",
               "codeRepository": f"{GITHUB}/c4raven-server", "programmingLanguage": "Python",
               "license": "https://www.gnu.org/licenses/gpl-3.0.html"}
-    return page("/", "CROW: free, open-source TAK server you host yourself | C4 Raven",
+    return page("/", "CROW: free, open-source, self-hosted TAK server | C4 Raven",
                 "CROW is a free, open-source, self-hosted TAK server for ATAK, iTAK and WinTAK. One-command install on Ubuntu or Rocky Linux, or fully offline.",
                 content, jsonld=[SOFTWARE, source, ORG, website])
 
