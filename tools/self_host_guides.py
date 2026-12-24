@@ -165,12 +165,9 @@ def rocky_body(g):
 <p>Now go to your normal computer. Open <b>PowerShell</b> or <b>Terminal</b> on Windows, or <b>Terminal</b> on a Mac or Linux, and connect. Remote login is already on in Rocky:</p>
 """ + cmd("ssh takadmin@192.168.1.50") + "<p>The first time, it asks whether you trust this server. Type <code>yes</code>, press Enter, then type your password. When you see <code>[takadmin@crow ~]$</code>, your typing goes to the server.</p>"
 
-    update = g.part("update-linux", "Update Rocky and add tar", "a few minutes") + """
+    update = g.part("update-linux", "Update Rocky", "a few minutes") + """
 <p>Install the latest fixes first. <code>sudo</code> means “do this as the administrator”, and asks for your password.</p>
 """ + cmd("sudo dnf upgrade -y") + fig("rocky-upgrade", "Rocky Linux downloading updates with dnf", "Rocky downloading its updates.") + """
-<h3 id="tar">Add tar</h3>
-<p>Rocky's Minimal install leaves out <code>tar</code>, the tool that unpacks downloads. Without it, the CROW installer stops with “tar: command not found”. Install it now:</p>
-""" + cmd("sudo dnf install -y tar") + fig("rocky-install-tar", "Installing tar on Rocky Linux 9 with dnf", "It ends with Complete!") + """
 <p>On Proxmox, also install the small helper that lets Proxmox see the VM's address and shut it down cleanly:</p>
 """ + cmd("sudo dnf install -y qemu-guest-agent") + "<p>Then restart, wait a minute, and connect with <code>ssh</code> again:</p>" + cmd("sudo reboot") + """
 <p class="small">Bigger disk? On disks over about 70 GB, Rocky's automatic layout puts the rest in a separate <code>/home</code>, and CROW lives outside it. <code>df -h</code> shows the sizes. For lots of video, choose <b>Custom</b> on the disk screen and give the space to <code>/</code>.</p>"""
@@ -179,7 +176,7 @@ def rocky_body(g):
 <p>Copy this one command, paste it into the SSH window and press Enter. In PowerShell, paste with a right-click.</p>
 {cmd(ROCKY_CMD)}
 {fig("rocky-crow-install-command", "The one-line CROW TAK server install command on Rocky Linux", "Run it as your normal user. It asks for your password.")}
-<p>It finds the latest release, checks the download, checks your server, and asks its questions straight away. After that it needs nothing from you. It adds the package repositories, installs the database, message system, video and web servers, and builds CROW.</p>
+<p>It finds the latest release, checks the download, checks your server, and asks its questions straight away. After that it needs nothing from you. It adds the package repositories and any tools your system lacks, installs the database, message system, video and web servers, and builds CROW.</p>
 {fig("rocky-crow-installing", "The CROW installer adding package repositories on Rocky Linux", "The installer at work, after the questions.")}
 {RAVEN_NOTE}
 <p>If the connection drops or the install stops, run the same command again. It carries on from where it stopped.</p>"""
@@ -257,7 +254,6 @@ def rocky_body(g):
     trouble = g.part("trouble", "Fix common problems") + f"""
 <div class="table-wrap"><table>
 <tr><th scope="col">Problem</th><th scope="col">What to do</th></tr>
-<tr><th scope="row">“tar: command not found”</th><td>Run <code>sudo dnf install -y tar</code>, then the install command again.</td></tr>
 <tr><th scope="row">“takadmin is not in the sudoers file”</th><td>“Make this user administrator” wasn't ticked. Sign in as root and run <code>usermod -aG wheel takadmin</code>, then sign in again. If root is disabled, reinstalling Rocky is quickest.</td></tr>
 <tr><th scope="row">“CPU does not support x86-64-v2”</th><td>On Proxmox, set the VM's CPU type to <b>host</b>.</td></tr>
 <tr><th scope="row">The install stopped</th><td>Read the last lines, fix what they name, then run the install command again.</td></tr>
@@ -269,7 +265,7 @@ def rocky_body(g):
 <p>Technical notes, such as what differs from Ubuntu: <a href="{SETUP}/blob/master/docs/rocky-el9.md">Rocky / Alma / RHEL 9</a> on GitHub.</p>
 {HELP}"""
 
-    end = tested("On 24 December 2026 we installed Rocky Linux 9.9 from its Minimal ISO onto an empty disk, then CROW 2.5.29 with the command above, on a virtual machine with 2 cores and 4 GB of memory. SELinux and the firewall stayed on. We signed in, added users, connected two simulated devices, ran the update, and restarted the server. The installer used our own copy of the release file instead of downloading it.",
+    end = tested("On 24 December 2026 we installed Rocky Linux 9.9 from its Minimal ISO onto an empty disk, then CROW 2.5.29 with the command above, on a virtual machine with 2 cores and 4 GB of memory. SELinux and the firewall stayed on. We signed in, added users, connected two simulated devices, ran the update, and restarted the server. The installer used our own copy of the release file instead of downloading it. We added <code>tar</code> by hand before that install; on 25 December the installer learned to add it, and we checked that on the same Rocky system.",
                  "Not part of that test: moving to a newer version, AlmaLinux and RHEL, Rocky inside Proxmox, the USB stick, cloud providers, VPN, router and domain name steps, the offline download, Federation Hub and real phones. The web console pictures come from the same CROW version on Ubuntu.")
     return top + need + where + proxmox + pc + cloud + rocky + login + update + install + questions + finish + sh.s_first(g) + sh.s_users(g) + sh.s_devices(g) + outside + look + offline + trouble + sh.s_faq(g) + end + next_links(g)
 
@@ -475,7 +471,7 @@ ROCKY = Guide(
     description="Self-host a free TAK server on Rocky Linux 9, AlmaLinux 9 or RHEL 9: install Rocky, run one command, connect ATAK. Every screen and question shown.",
     h1="How to install a TAK server on Rocky Linux 9",
     parts=[("need", "What you need"), ("where", "Choose where to run it"), ("proxmox", "Proxmox: create the VM"), ("pc", "Spare PC: make a USB stick"),
-           ("cloud", "Cloud server"), ("rocky", "Install Rocky Linux"), ("login", "Log in from your computer"), ("update-linux", "Update Rocky, add tar"),
+           ("cloud", "Cloud server"), ("rocky", "Install Rocky Linux"), ("login", "Log in from your computer"), ("update-linux", "Update Rocky"),
            ("install", "Install the TAK server"), ("questions", "Every question explained"), ("finish", "Check it worked"), ("first-login", "First sign-in"),
            ("users", "Add a group and users"), ("devices", "Connect phones and PCs"), ("outside", "Connect from anywhere"), ("look-after", "Update, back up, secure"),
            ("offline", "No internet"), ("trouble", "Fix common problems")],
@@ -483,12 +479,11 @@ ROCKY = Guide(
           "Yes. CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on 64-bit Intel and AMD computers with the same command. Each release is checked on Rocky Linux 9. Ubuntu is the platform it is tested on most."),
          ("Does CROW run on Rocky Linux 10?", "Not yet. The installer is for version 9 and stops on other versions."),
          ("Do I have to turn off SELinux for a TAK server?", "No. The CROW installer sets SELinux up, and we tested it with SELinux enforcing and the firewall on."),
-         ("Why does the installer say tar: command not found?", "Rocky's Minimal install doesn't include tar. Run sudo dnf install -y tar, then run the CROW install command again."),
          ("Should I use Rocky Linux or Ubuntu for a TAK server?", "Both run the same CROW server. Ubuntu is tested the most, so it is the easier choice if you have no preference. Rocky suits organisations that already use the Red Hat family.")],
     body=rocky_body,
     howto=("A 64-bit Intel or AMD computer, Proxmox virtual machine or cloud server with 4 GB of memory and 40 GB of disk", ["Rocky Linux 9", "CROW TAK server"], [
         ("Install Rocky Linux 9", "rocky", "Start from the Rocky Linux 9 Minimal installer, choose the disk, set a host name, and create a user with Make this user administrator ticked.", "rocky-summary-ready"),
-        ("Update Rocky and add tar", "update-linux", "Run sudo dnf upgrade -y, then sudo dnf install -y tar.", "rocky-install-tar"),
+        ("Update Rocky", "update-linux", "Run sudo dnf upgrade -y, then restart.", "rocky-upgrade"),
         ("Install the TAK server", "install", f"As your normal user, run: {ROCKY_CMD}", "rocky-crow-install-command"),
         ("Answer the five questions", "questions", "For a home or VPN server press Enter five times: no domain, web map on, port 8088 off, no Turnstile, no Federation Hub.", "rocky-question-federation-hub"),
     ] + SIGNIN))

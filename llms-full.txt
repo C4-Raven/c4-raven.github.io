@@ -1753,19 +1753,12 @@ Now go to your normal computer. Open PowerShell or Terminal on Windows, or Termi
 ssh takadmin@192.168.1.50
 The first time, it asks whether you trust this server. Type yes, press Enter, then type your password. When you see [takadmin@crow ~]$, your typing goes to the server.
 
-## 8Update Rocky and add tar a few minutes
+## 8Update Rocky a few minutes
 
 Install the latest fixes first. sudo means “do this as the administrator”, and asks for your password.
 
 sudo dnf upgrade -y
 Rocky downloading its updates.
-
-### Add tar
-
-Rocky's Minimal install leaves out tar, the tool that unpacks downloads. Without it, the CROW installer stops with “tar: command not found”. Install it now:
-
-sudo dnf install -y tar
-It ends with Complete!
 
 On Proxmox, also install the small helper that lets Proxmox see the VM's address and shut it down cleanly:
 
@@ -1784,7 +1777,7 @@ curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/maste
 
 Run it as your normal user. It asks for your password.
 
-It finds the latest release, checks the download, checks your server, and asks its questions straight away. After that it needs nothing from you. It adds the package repositories, installs the database, message system, video and web servers, and builds CROW.
+It finds the latest release, checks the download, checks your server, and asks its questions straight away. After that it needs nothing from you. It adds the package repositories and any tools your system lacks, installs the database, message system, video and web servers, and builds CROW.
 
 The installer at work, after the questions.
 
@@ -2009,8 +2002,6 @@ CROW also runs in Podman on Rocky 9: TAK server in Podman.
 
 Problem | What to do |
 
-“tar: command not found” | Run sudo dnf install -y tar, then the install command again. |
-
 “takadmin is not in the sudoers file” | “Make this user administrator” wasn't ticked. Sign in as root and run usermod -aG wheel takadmin, then sign in again. If root is disabled, reinstalling Rocky is quickest. |
 
 “CPU does not support x86-64-v2” | On Proxmox, set the VM's CPU type to host. |
@@ -2040,14 +2031,11 @@ Not yet. The installer is for version 9 and stops on other versions.
 ### Do I have to turn off SELinux for a TAK server?
 No. The CROW installer sets SELinux up, and we tested it with SELinux enforcing and the firewall on.
 
-### Why does the installer say tar: command not found?
-Rocky's Minimal install doesn't include tar. Run sudo dnf install -y tar, then run the CROW install command again.
-
 ### Should I use Rocky Linux or Ubuntu for a TAK server?
 Both run the same CROW server. Ubuntu is tested the most, so it is the easier choice if you have no preference. Rocky suits organisations that already use the Red Hat family.
 
 How we tested this guide
-On 24 December 2026 we installed Rocky Linux 9.9 from its Minimal ISO onto an empty disk, then CROW 2.5.29 with the command above, on a virtual machine with 2 cores and 4 GB of memory. SELinux and the firewall stayed on. We signed in, added users, connected two simulated devices, ran the update, and restarted the server. The installer used our own copy of the release file instead of downloading it.
+On 24 December 2026 we installed Rocky Linux 9.9 from its Minimal ISO onto an empty disk, then CROW 2.5.29 with the command above, on a virtual machine with 2 cores and 4 GB of memory. SELinux and the firewall stayed on. We signed in, added users, connected two simulated devices, ran the update, and restarted the server. The installer used our own copy of the release file instead of downloading it. We added tar by hand before that install; on 25 December the installer learned to add it, and we checked that on the same Rocky system.
 Not part of that test: moving to a newer version, AlmaLinux and RHEL, Rocky inside Proxmox, the USB stick, cloud providers, VPN, router and domain name steps, the offline download, Federation Hub and real phones. The web console pictures come from the same CROW version on Ubuntu.
 
 ## What next
