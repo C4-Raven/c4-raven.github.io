@@ -11,6 +11,7 @@ build_site.py calls topic_pages(page, esc) and adds the result to the site.
 import re
 
 import self_host
+import self_host_guides
 
 BASE = "https://c4-raven.github.io"
 GITHUB = "https://github.com/C4-Raven"
@@ -146,7 +147,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 <p>The offline installer then asks whether to set up Federation Hub. More in <a href="/tak-server-federation.html">TAK server federation</a>.</p>
 
 <h2 id="containers">Offline in a container</h2>
-<p>Prefer Podman or Docker? The Releases page also has a ready-made container image, <code>c4raven-server-container_&lt;version&gt;_x86_64.tar</code>, that loads with no internet. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
+<p>Prefer Podman or Docker? The Releases page also has a ready-made container image, <code>c4raven-server-container_&lt;version&gt;_x86_64.tar</code>, that loads with no internet. See TAK server in <a href="/tak-server-docker.html">Docker</a> or <a href="/tak-server-podman.html">Podman</a>.</p>
 
 <h2 id="updates">Updates</h2>
 <p>A server installed from the offline bundle is updated with a newer offline bundle: copy it across and run its <code>install.sh</code> the same way.</p>
@@ -287,115 +288,8 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
                     ("/guide/administration.html#enrolling-users-and-devices", "User guide: Enrolling users and devices"),
                     ("/faq.html", "FAQ")],
     },
-    # ------------------------------------------------------------------
-    {
-        "path": "/tak-server-rocky-linux.html",
-        "short": "TAK server on Rocky Linux / RHEL 9",
-        "title": "TAK server on Rocky Linux, AlmaLinux and RHEL 9",
-        "description": "Install the free CROW TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.",
-        "h1": "TAK server on Rocky Linux, AlmaLinux and RHEL 9",
-        "answer": "CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still CROW's main tested platform, so treat your first Rocky server as a trial run.",
-        "body": f"""
-<h2 id="install">Install</h2>
-<p>As a normal user who can run sudo (it asks for your password):</p>
-{_code(ROCKY_CMD)}
-<p>It finds the latest release, downloads <code>c4raven-server-online_&lt;version&gt;_el9.tar.gz</code>, checks its sha256 against the release's <code>SHA256SUMS</code>, and runs its installer. That checks the machine before changing anything, asks up to six questions, adds the package repositories, installs the <code>c4raven-server</code> package, sets the server up and checks that it works. If it stops, fix what it names and run it again.</p>
-<p>Then sign in as <code>Admin</code> with the password <code>password</code> and set your own.</p>
-<p>Without questions, for scripted installs:</p>
-{_code(ROCKY_CMD.replace(" | bash", " | RAVEN_DOMAIN=tak.example.org bash -s -- --yes"))}
-
-<h2 id="offline">No internet</h2>
-<p>Download <code>c4raven-server-offline_&lt;version&gt;_el9_x86_64.tar</code> from the <a href="{RELEASES}">Releases page</a>, copy it to the server, then:</p>
-{_code("tar -xf c4raven-server-offline_*_el9_x86_64.tar\ncd c4raven-server-offline_*_el9_x86_64 &amp;&amp; sudo ./install.sh")}
-<p>More in <a href="/offline-tak-server.html">Offline and air-gapped TAK server</a>.</p>
-
-<h2 id="federation-hub">Federation Hub on Rocky</h2>
-<p>Put the Federation Hub <code>.rpm</code> (or its Docker <code>.zip</code>) from your TAK.gov account in <code>~/Downloads</code> first. The Rocky installer asks whether to install it. Already installed? Run <code>bash /usr/local/lib/c4raven-updater/install-fedhub.sh</code>. See <a href="/tak-server-federation.html">TAK server federation</a>.</p>
-
-<h2 id="vm">Running Rocky 9 in a VM</h2>
-<p>Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least <code>x86-64-v2-AES</code> (the default); <code>kvm64</code> and <code>qemu64</code> stop with "CPU does not support x86-64-v2". CROW's container image has no such requirement.</p>
-
-<h2 id="update">Update</h2>
-<p>Run the same install command again. It installs a newer release when there is one, and otherwise brings the code up to date.</p>
-
-<h2 id="containers">Prefer Podman?</h2>
-<p>CROW also runs as one container under root Podman on Rocky 9 (<code>sudo dnf install podman</code>). See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
-
-<p>Full notes: <a href="{SETUP_DOCS}/rocky-el9.md">Rocky / Alma / RHEL 9</a> in the setup repository.</p>
-""",
-        "faq": [
-            ("Does the TAK server run on RHEL 9?",
-             "CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most."),
-            ("Does CROW run on Ubuntu 22.04 or Debian 12?",
-             "No. CROW needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9."),
-            ("Does it run on ARM or a Raspberry Pi?",
-             "CROW runs on amd64 / x86_64. arm64 is untested."),
-        ],
-        "related": [("/install.html", "Install CROW"), ("/tak-server-docker.html", "TAK server in Docker or Podman"),
-                    ("/offline-tak-server.html", "Offline TAK server")],
-    },
-    # ------------------------------------------------------------------
-    {
-        "path": "/tak-server-docker.html",
-        "short": "TAK server in Docker / Podman",
-        "title": "TAK server in Docker or Podman",
-        "description": "Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.",
-        "h1": "TAK server in Docker or Podman",
-        "answer": "CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.",
-        "body": f"""
-<h2 id="build">Build and start</h2>
-<p>On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: <code>sudo dnf install podman</code>), get the <a href="{SETUP}">setup repository</a>, build the image and start it:</p>
-{_code("git clone https://github.com/C4-Raven/c4raven-server-setup.git\ncd c4raven-server-setup\nsudo packaging/docker/build-server-image.sh\nsudo packaging/docker/run-server.sh")}
-<p>The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as <code>Admin</code> with the password <code>password</code>; you set your own password first.</p>
-<p>With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.</p>
-
-<h2 id="offline">Ready-made image, also with no internet</h2>
-<p>Download <code>c4raven-server-container_&lt;version&gt;_x86_64.tar</code> from the <a href="{RELEASES}">Releases page</a>, copy it to the machine, and there:</p>
-{_code("tar -xf c4raven-server-container_*_x86_64.tar\ncd c4raven-server-container_*/\nsudo ./run-server.sh c4raven-server-image.tar.gz")}
-<p>An image saved by Podman loads in Docker and the other way round.</p>
-
-<h2 id="ports">Ports</h2>
-<p>Podman and Docker open the published ports in firewalld themselves.</p>
-<div class="table-wrap"><table>
-<tr><th scope="col">Port</th><th scope="col">Used for</th></tr>
-<tr><td>80, 443</td><td>Web console</td></tr>
-<tr><td>8089</td><td>ATAK, WinTAK and iTAK devices (TLS)</td></tr>
-<tr><td>8443</td><td>Marti API (client certificate)</td></tr>
-<tr><td>8446</td><td>Certificate enrollment</td></tr>
-<tr><td>8080</td><td>Onboarding over a VPN</td></tr>
-<tr><td>8554, 8322, 1935, 1936</td><td>Video: RTSP, RTSPS, RTMP, RTMPS</td></tr>
-<tr><td>8189/udp, 8890/udp</td><td>Video: WebRTC, SRT</td></tr>
-<tr><td>8088</td><td>Unencrypted devices; only with <code>RAVEN_ENABLE_TCP_STREAMING_PORT=True</code></td></tr>
-</table></div>
-
-<h2 id="data">Data, backups and upgrades</h2>
-<p>Everything to keep is in the volume <code>c4raven-data</code>: the database, <code>config.yml</code>, the certificate authority, uploads and recordings. The image contains no password or key; they are made on first start, in the volume.</p>
-<p>To upgrade, build or copy the new image and run <code>run-server.sh</code> again. It dumps the database inside the volume, replaces the container and keeps the volume. To back up, stop the container and export the volume:</p>
-{_code("sudo podman stop c4raven\nsudo podman volume export c4raven-data -o raven-data.tar\nsudo podman start c4raven")}
-<p>With Docker, replace <code>podman</code> with <code>docker</code>.</p>
-
-<h2 id="limits">Limits</h2>
-<ul>
-<li>No Let's Encrypt inside the container: the web console uses CROW's own certificate. For a public certificate, put a reverse proxy in front.</li>
-<li>Federation Hub is not in this image. For federation, install CROW on the host instead (<a href="/install.html">Ubuntu</a> or <a href="/tak-server-rocky-linux.html">Rocky</a>).</li>
-<li>The VPN onboarding page shows the container's own address; type the server's address instead.</li>
-</ul>
-<p>The image runs on any 64-bit x86 processor, so a VM does not need its processor type set to <code>host</code>.</p>
-
-<h2 id="existing">Next to a TAK Server in containers</h2>
-<p>Already run TAK Server in Docker or Podman? A second image, <code>c4raven-tak</code>, adds CROW's web console and extras beside it. Full detail: <a href="{SETUP_DOCS}/containers.md">CROW in containers</a>.</p>
-""",
-        "faq": [
-            ("Is there a Docker image for a free TAK server?",
-             "Yes. CROW builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page."),
-            ("Does CROW support rootless Podman?",
-             "No. Run CROW's container scripts as root, because CROW uses ports 80 and 443 and root's containers can start at boot."),
-            ("How do I upgrade the CROW container?",
-             "Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled."),
-        ],
-        "related": [("/install.html", "Install CROW"), ("/tak-server-rocky-linux.html", "Rocky Linux / RHEL 9"),
-                    ("/offline-tak-server.html", "Offline TAK server")],
-    },
+    # Rocky, Docker and Podman: tools/self_host_guides.py
+    self_host_guides.ROCKY.topic, self_host_guides.DOCKER.topic, self_host_guides.PODMAN.topic,
     # ------------------------------------------------------------------
     {
         "path": "/free-tak-server.html",
@@ -456,7 +350,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 ]
 
 
-TOPICS.insert(0, self_host.TOPIC)
+TOPICS.insert(0, self_host.UBUNTU.topic)
 
 
 def _strip(html_text):
@@ -478,8 +372,9 @@ def faq_ld(faq):
 def topic_pages(page, esc):
     out = {}
     for t in TOPICS:
-        if t is self_host.TOPIC:
-            out[t["path"]] = self_host.render(page, crumbs, faq_ld)
+        guide = next((g for g in self_host.GUIDES if g.topic is t), None)
+        if guide:
+            out[t["path"]] = self_host.render(guide, page, crumbs, faq_ld)
             continue
         faq = "".join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in t["faq"])
         related = "".join(f'<li><a href="{p}">{esc(n)}</a></li>' for p, n in t["related"])

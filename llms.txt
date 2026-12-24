@@ -6,7 +6,7 @@ Names: CROW is the TAK server software. C4 Raven is the company that makes it. R
 
 Key facts:
 - Free and open source, no licence fee, no user limit; a running server sends no telemetry to C4 Raven (online Ubuntu installs fetch one file from the GitHub release to count installs; RAVEN_INSTALL_COUNT=0 skips it)
-- Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
+- Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or Podman, or an offline bundle for closed networks
 - First sign-in: username Admin, password password; CROW makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
 - Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package
 - Ports: 443 web console, 8089 devices (TLS), 8443 Marti API, 8446 enrollment, 8080 VPN onboarding, 8554/8322/1935/1936 TCP and 8189/8890 UDP video, 9100-9102 Federation Hub; plain TCP 8088 for radios is off by default
@@ -37,8 +37,9 @@ Key facts:
 - [Offline and air-gapped TAK server](https://c4-raven.github.io/offline-tak-server.html): Install a free TAK server with no internet: the CROW offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.
 - [TAK server federation with Federation Hub](https://c4-raven.github.io/tak-server-federation.html): Federate TAK servers with Federation Hub: link a free CROW server to another CROW or TAK Server, swap CA certificates, open port 9102, choose who shares.
 - [Connect ATAK, iTAK and WinTAK to a TAK server](https://c4-raven.github.io/connect-atak-itak-wintak.html): Connect ATAK, iTAK, WinTAK, TAKX and CloudTAK to a free TAK server: Quick Connect, QR code enrollment over a VPN or IP, connection packages and ports.
-- [TAK server on Rocky Linux, AlmaLinux and RHEL 9](https://c4-raven.github.io/tak-server-rocky-linux.html): Install the free CROW TAK server on Rocky Linux, AlmaLinux or RHEL 9 with one command or offline, with Federation Hub from the .rpm, and VM notes.
-- [TAK server in Docker or Podman](https://c4-raven.github.io/tak-server-docker.html): Run the free CROW TAK server in Docker or Podman: build or load the image (also offline), its ports, the data volume, backups, upgrades and limits.
+- [How to install a TAK server on Rocky Linux 9](https://c4-raven.github.io/tak-server-rocky-linux.html): Self-host a free TAK server on Rocky Linux 9, AlmaLinux 9 or RHEL 9: install Rocky, run one command, connect ATAK. Every screen and question shown.
+- [How to run a TAK server in Docker](https://c4-raven.github.io/tak-server-docker.html): Run a free, self-hosted TAK server in Docker: install Docker, start the CROW container, connect ATAK, then back up, update and restore. Every step shown.
+- [How to run a TAK server in Podman](https://c4-raven.github.io/tak-server-podman.html): Run a free, self-hosted TAK server in Podman: install Podman, start the CROW container, connect ATAK, then back up, update and restore. Every step shown.
 - [Free and open-source TAK servers](https://c4-raven.github.io/free-tak-server.html): Is there a free TAK server? The options you can host yourself: CROW, TAK Server, OpenTAKServer and FreeTAKServer, their licences and how to choose.
 
 ## User guide

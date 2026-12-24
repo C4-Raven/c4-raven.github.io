@@ -81,9 +81,11 @@ C4 Raven also provides hosted TAK Server access, TAK networking, implementation 
 
 - TAK server federation with Federation Hub
 
-- TAK server on Rocky Linux, AlmaLinux and RHEL 9
+- TAK server on Rocky Linux, AlmaLinux and RHEL 9: full guide with pictures
 
-- TAK server in Docker or Podman
+- TAK server in Docker: full guide with pictures
+
+- TAK server in Podman: full guide with pictures
 
 - Free TAK server options
 
@@ -159,7 +161,7 @@ Details, offline install and VM notes: TAK server on Rocky Linux, AlmaLinux and 
 
 ## Docker or Podman
 
-CROW runs as one container. See TAK server in Docker or Podman.
+CROW runs as one container. Full guides with pictures: Docker and Podman.
 
 ## No internet on the server
 
@@ -313,7 +315,7 @@ CROW has no user limit and no per-user licence. By default it accepts up to 2,00
 No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses CROW's own certificate authority. With a domain, the installer gets a Let's Encrypt certificate and ATAK can use Quick Connect. See Connecting devices.
 
 ## Does CROW run on Rocky Linux, RHEL or in Docker?
-Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (Rocky / RHEL 9), and runs as one container under Docker or root Podman (Docker / Podman). Ubuntu is the platform it is tested on most.
+Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (Rocky / RHEL 9), and runs as one container under Docker or Podman. Ubuntu is the platform it is tested on most.
 
 ## Does CROW run on a Raspberry Pi?
 CROW runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested.
@@ -623,6 +625,12 @@ CROW · Complete guide
 # How to self-host a TAK server
 
 To self-host a TAK server, install Ubuntu Server on a spare PC or a virtual machine, update it, then run one command to install CROW, a free and open-source TAK server. You answer five questions, sign in from a browser, and connect ATAK, iTAK or WinTAK with a QR code or a connection package. This guide shows every screen, starting from an empty computer.
+
+Which install do you want?
+- RecommendedUbuntuThe easiest start, and the system CROW is tested on most.
+- Also Alma and RHEL 9Rocky LinuxFor places that already use the Red Hat family.
+- One containerDockerFor people who already use Docker. No questions asked.
+- One containerPodmanThe container tool of Rocky, Alma and RHEL.
 
 Start from nothing · I already have Ubuntu · Explain the questions
 
@@ -1262,7 +1270,8 @@ More how-to pages:
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
-- TAK server in Docker / Podman
+- TAK server in Docker
+- TAK server in Podman
 - Free TAK server options
 
 Questions: Discord or support@c4raven.net.
@@ -1355,7 +1364,8 @@ More how-to pages:
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
-- TAK server in Docker / Podman
+- TAK server in Docker
+- TAK server in Podman
 - Free TAK server options
 
 Questions: Discord or support@c4raven.net.
@@ -1451,7 +1461,8 @@ More how-to pages:
 - Offline / air-gapped TAK server
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
-- TAK server in Docker / Podman
+- TAK server in Docker
+- TAK server in Podman
 - Free TAK server options
 
 Questions: Discord or support@c4raven.net.
@@ -1566,7 +1577,8 @@ More how-to pages:
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - TAK server on Rocky Linux / RHEL 9
-- TAK server in Docker / Podman
+- TAK server in Docker
+- TAK server in Podman
 - Free TAK server options
 
 Questions: Discord or support@c4raven.net.
@@ -1574,125 +1586,680 @@ Questions: Discord or support@c4raven.net.
 ---
 
 URL: https://c4-raven.github.io/tak-server-rocky-linux.html
-Title: TAK server on Rocky Linux, AlmaLinux and RHEL 9 | C4 Raven
+Title: TAK server on Rocky Linux, AlmaLinux and RHEL 9: full guide | C4 Raven
 
-CROW · How-to
+CROW · Complete guide
 
-# TAK server on Rocky Linux, AlmaLinux and RHEL 9
+# How to install a TAK server on Rocky Linux 9
 
-CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 (x86_64) with one command, or offline from an el9 bundle. The installer downloads the release, checks its sha256, asks a few questions (including whether to install Federation Hub) and prints the address to sign in at. Ubuntu is still CROW's main tested platform, so treat your first Rocky server as a trial run.
+To run a TAK server on Rocky Linux, install Rocky Linux 9 on a spare PC or a virtual machine, update it, then run one command to install CROW, a free and open-source TAK server. You answer five questions, sign in from a browser, and connect ATAK, iTAK or WinTAK. AlmaLinux 9 and RHEL 9 use the same command. This guide shows every screen, starting from an empty computer.
 
-Install CROW free · Downloads
+Which install do you want?
+- RecommendedUbuntuThe easiest start, and the system CROW is tested on most.
+- Also Alma and RHEL 9Rocky LinuxFor places that already use the Red Hat family.
+- One containerDockerFor people who already use Docker. No questions asked.
+- One containerPodmanThe container tool of Rocky, Alma and RHEL.
 
-## Install
+Start from nothing · I already have Rocky 9 · Explain the questions
 
-As a normal user who can run sudo (it asks for your password):
+Where you end up: your own TAK server with two devices on the map. Click any picture on this page to enlarge it.
+
+- FreeNo licence, no user limit
+- 1 commandinstalls the whole server
+- 5 questionsall at the start
+- About 10 minutesfor the CROW install in our test
+
+## 1What you need
+
+A computer to be the server | A 64-bit Intel or AMD PC, a mini PC, a Proxmox host or a cloud server. Two CPU cores or more. Rocky 9 needs a processor made in about the last 15 years. |
+Memory | 4 GB for the TAK server. |
+Disk | 40 GB is a good start. More if you will record video. |
+Internet | Needed during the install. No internet? Use the offline download. |
+A second computer | Your normal Windows, Mac or Linux computer, to copy and paste commands and open the web console. |
+A domain name | Optional. You can add one later. |
+Not sure whether to use Rocky or Ubuntu? Ubuntu is the system CROW is tested on most. Choose Rocky, Alma or RHEL if your organisation already uses them.
+
+## 2Choose where to run it
+
+- Popular for home labsProxmox virtual machineYou already run Proxmox, or want several servers on one box.Go to part 3
+
+- Simplest hardwareSpare PC or mini PCThe whole computer becomes the TAK server. Everything already on its disk is erased.Go to part 4
+
+- No hardwareCloud serverRent a small server with a public address.Go to part 5
+
+### The Rocky Linux installer
+
+For Proxmox or a spare PC you need the Rocky Linux 9 Minimal ISO. It is about 3 GB. This address always gives the newest version 9:
+
+https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-minimal.iso
+Take version 9, not 10. CROW's installer checks, and stops on other versions.
+
+## 3Proxmox: create the virtual machine
+
+No Proxmox yet? The Ubuntu guide shows how to install it.
+
+The pictures show the Ubuntu file
+We took these Proxmox pictures for our Ubuntu guide. The steps are the same: wherever you see the Ubuntu ISO, use the Rocky one.
+-
+Open ISO Images. Click the arrow next to your server's name, then local, then ISO Images.
+-
+Download the installer. Click Download from URL, paste the Rocky address, click Query URL, then Download.
+-
+Create VM, General. Click Create VM at the top right and give it a name.
+-
+OS. Choose the Rocky ISO.
+-
+System. Tick Qemu Agent. Leave the rest.
+-
+Disks. Set 40 GiB, or more if you will record video. Tick Discard if the storage is an SSD.
+-
+CPU. Set 2 cores and type host.
+-
+Memory. Set 4096 MiB, which is 4 GB.
+-
+Network and Confirm. Keep the network as it is, check the list and click Finish.
+-
+Start at boot. Open the VM, then Options, and turn on Start at boot. Then open Console and click Start Now.
+
+The CPU type matters on Rocky
+Rocky 9 won't start on the old types kvm64 and qemu64. It stops with “CPU does not support x86-64-v2”. Proxmox's default, x86-64-v2-AES, is enough, and host is best.
+
+Continue with part 6, Install Rocky Linux.
+
+## 4Spare PC or mini PC: make a USB stick
+
+You need a USB stick of 8 GB or more. It gets erased, and so does the disk of the PC that becomes the server, so copy off anything you want to keep.
+
+- Download Rocky Linux on your normal computer: the Minimal ISO above, or from rockylinux.org.
+
+- Write it to the USB stick with balenaEtcher. Select the Rocky file, select the USB stick, and click Flash. Check that you picked the right drive.
+
+- Connect the server PC to your router with a network cable if you can, plus a screen, keyboard and mouse for the install.
+
+- Start it from the USB stick. Tap the boot menu key as it starts. It is usually F12, F11, F10, F9, F8 or Esc.
+
+Continue with part 6, Install Rocky Linux.
+
+## 5Cloud server
+
+With a cloud server, the provider installs Rocky for you, so you skip part 6.
+
+- Create a server with Rocky Linux 9 (or AlmaLinux 9 or RHEL 9), an Intel or AMD processor, 4 GB of memory and 40 GB of disk.
+
+- Open the ports in the provider's firewall. The port list is in part 15. Keep port 22 open so you can sign in.
+
+- Make a normal user if you were only given root. Sign in as root and run:
+
+useradd -m takadmin
+passwd takadmin
+usermod -aG wheel takadmin
+
+If you sign in with an SSH key instead of a password, give the new user the same key:
+
+cp -r /root/.ssh /home/takadmin/
+chown -R takadmin:takadmin /home/takadmin/.ssh
+restorecon -R /home/takadmin/.ssh
+
+Keep the root window open. In a second window, check that ssh takadmin@ with your server's address works. Only then close the first one.
+
+Continue with part 8, Update Rocky.
+
+## 6Install Rocky Linux about 10 minutes
+
+Rocky's installer has a mouse. You visit a few screens from one summary page, in any order, and nothing is written to the disk until you click Begin Installation.
+
+-
+Boot menu. Press the up arrow to choose Install Rocky Linux, then Enter. The option below it checks the USB stick first, which takes longer. Don't choose FIPS mode: ATAK can't enroll with a FIPS server.
+-
+Language. Choose yours and click Continue.
+-
+Installation Summary. Red text marks what still needs you. Check Keyboard and Time & Date too: the time zone is a guess.
+-
+Installation Destination. Your disk is already ticked. Keep Automatic and click Done. If the disk isn't empty, Rocky asks which space to free up: choose Delete all, then Reclaim space.
+
+### Name and fixed address
+
+Phones save the server's address, so it must not change. Either reserve it in your router's settings, or set it here under Network & Host Name:
+
+-
+Host name. The switch at the top right must be on. Type a name, such as crow, and click Apply.
+-
+Fixed address. Click Configure, open IPv4 Settings and set Method to Manual. Click Add and type your address, 24, and your router's address as the gateway. For DNS use your router's address or 1.1.1.1. Click Save, then Done.
+
+### Your account
+
+-
+User Creation. Type a user name; ours is takadmin. Tick “Make this user administrator”. Without it you can't install anything. Pick a strong password, write it down, and click Done. Leave the root account disabled.
+-
+Begin Installation. Nothing is red any more. Clicking Begin Installation erases the disk.
+-
+Wait. Ours took about 8 minutes. It can sit on one line for a while.
+-
+Reboot. Click Reboot System and remove the USB stick. On Proxmox, open Hardware, then CD/DVD Drive, and choose Do not use any media.
+
+## 7Log in from your own computer
+
+First, log in once at the server itself with your username and password. Nothing shows while you type the password. That's normal.
+
+-
+Log in. A startup message can land on top of the prompt. Press Enter and crow login: comes back.
+-
+Find the address. Type the command below. Ours is 192.168.1.50. Use yours wherever this guide says that.
+
+hostname -I
+
+Now go to your normal computer. Open PowerShell or Terminal on Windows, or Terminal on a Mac or Linux, and connect. Remote login is already on in Rocky:
+
+ssh takadmin@192.168.1.50
+The first time, it asks whether you trust this server. Type yes, press Enter, then type your password. When you see [takadmin@crow ~]$, your typing goes to the server.
+
+## 8Update Rocky and add tar a few minutes
+
+Install the latest fixes first. sudo means “do this as the administrator”, and asks for your password.
+
+sudo dnf upgrade -y
+Rocky downloading its updates.
+
+### Add tar
+
+Rocky's Minimal install leaves out tar, the tool that unpacks downloads. Without it, the CROW installer stops with “tar: command not found”. Install it now:
+
+sudo dnf install -y tar
+It ends with Complete!
+
+On Proxmox, also install the small helper that lets Proxmox see the VM's address and shut it down cleanly:
+
+sudo dnf install -y qemu-guest-agent
+Then restart, wait a minute, and connect with ssh again:
+
+sudo reboot
+
+Bigger disk? On disks over about 70 GB, Rocky's automatic layout puts the rest in a separate /home, and CROW lives outside it. df -h shows the sizes. For lots of video, choose Custom on the disk screen and give the space to /.
+
+## 9Install the TAK server about 10 minutes
+
+Copy this one command, paste it into the SSH window and press Enter. In PowerShell, paste with a right-click.
 
 curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash
 
-It finds the latest release, downloads c4raven-server-online_<version>_el9.tar.gz, checks its sha256 against the release's SHA256SUMS, and runs its installer. That checks the machine before changing anything, asks up to six questions, adds the package repositories, installs the c4raven-server package, sets the server up and checks that it works. If it stops, fix what it names and run it again.
+Run it as your normal user. It asks for your password.
 
-Then sign in as Admin with the password password and set your own.
+It finds the latest release, checks the download, checks your server, and asks its questions straight away. After that it needs nothing from you. It adds the package repositories, installs the database, message system, video and web servers, and builds CROW.
 
-Without questions, for scripted installs:
+The installer at work, after the questions.
 
-curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | RAVEN_DOMAIN=tak.example.org bash -s -- --yes
+Why does it say “Raven”?
+CROW is the TAK server. C4 Raven is the company that makes it. Some file, service and command names still use raven. It's the same thing.
 
-## No internet
+If the connection drops or the install stops, run the same command again. It carries on from where it stopped.
 
-Download c4raven-server-offline_<version>_el9_x86_64.tar from the Releases page, copy it to the server, then:
+## 10Every question explained
 
-tar -xf c4raven-server-offline_*_el9_x86_64.tar
-cd c4raven-server-offline_*_el9_x86_64 && sudo ./install.sh
+Setting this up at home? Press Enter five times. The capital letter in [Y/n] is what Enter chooses.
+
+The installer asks about | What it means | Home or VPN | Public with a domain |
+
+Domain name | A name such as tak.example.com, with a trusted certificate | Enter | your domain |
+
+Web map | A live map in the web console | y | y |
+
+Unencrypted port 8088 | For radios that can't use certificates | n | n |
+
+Cloudflare Turnstile | An “are you human?” check on the login page | n | y if you have keys |
+
+Federation Hub | Links your server to other TAK servers | n | n |
+
+### Question 1 Domain name
+
+A domain is a name such as tak.example.com that points to your server. With one, CROW gets a free trusted certificate from Let's Encrypt, the browser warning goes away, and ATAK can use Quick Connect.
+
+At home or over a VPNPress Enter for none. Phones connect by scanning a QR code instead.
+Public server with a domainType the name without https://, once it already points at the server and ports 80 and 443 are open.
+
+### Question 2 Enable the web map?
+
+This adds a Map page to the web console, showing your team live. The map pictures come from public map services, so the browsers that open the page contact them. ATAK's own maps are not affected.
+
+At home or over a VPNy.
+Public server with a domainy, or n if your users must never contact outside servers.
+
+### Question 3 Turn on the unencrypted device port 8088?
+
+Phones connect on port 8089, which is encrypted and checks each device's certificate. Port 8088 has neither. Anything that can reach it can put markers on everyone's map. It exists only for some radios and gateways.
+
+At home or over a VPNn, unless a radio's instructions say you need it.
+Public server with a domainn. Never open it to the internet.
+
+### Question 4 Add Cloudflare Turnstile to the login page?
+
+Turnstile is a free check from Cloudflare that stops robots guessing passwords on your login page. Answer yes and it asks for a site key and a secret key from your Cloudflare account.
+
+At home or over a VPNn. Strangers can't reach your login page anyway.
+Public server with a domainy if you have the two keys ready, otherwise n.
+
+### Question 5 Install Federation Hub too?
+
+Federation Hub shares chosen information with other organisations' TAK servers. It is a separate download from TAK.gov and needs an account there. One server on its own doesn't need it.
+
+At home or over a VPNn.
+Public server with a domainn. You can add it later.
+
+When you want it: Federation Hub on Rocky.
+Changed your mind later? This opens your answers in the vi text editor, then applies them:
+
+sudo c4raven-setup --edit
+In vi, press i to start typing. When you're done, press Esc, type :wq and press Enter to save. :q! leaves without saving.
+
+## 11Check it worked
+At the end the installer tests itself. Every check should say PASS, followed by your server's address and the first username and password. The two nginx: [warn] lines are harmless.
+All checks passed. Your TAK server is running. The installer also opened the ports in Rocky's firewall and set up SELinux, so leave both switched on.
+
+## 12First sign-in
+
+On your computer, open a browser and go to the address the installer printed. Type the https:// too.
+
+-
+A warning is expected. Without a domain, your server made its own certificate, and browsers don't know it. On your own network, at the address you just set up, it's safe to go on. Click Advanced.
+-
+Proceed. Click Proceed to 192.168.1.50 (unsafe). Other browsers word it differently. With a domain, you won't see this.
+-
+Sign in. Username Admin, password password.
+-
+Set your own password. CROW insists on it straight away. The first box is the old password. Use at least 9 characters.
+The dashboard, here after two devices connected: the server's health at the top, messages from devices below.
+
+Turn on two-factor sign-in
+Click 2FA at the top right and choose the authenticator app option. Then a stolen password isn't enough to get in. Do this for every administrator, above all if your server is on the internet.
+
+## 13Add a group and your users
+
+People only see each other if they share a group, so make the group first.
+
+-
+Add a group. Open Groups, then Add Group. Name it Team and switch on Auto-join new users, so everyone you add next is in it.
+-
+Add a user. Open Users, then Add User. Make one for each person, not one shared by all. Leave the role as User.
+-
+Your users. Everyone you add is listed here. Turn off Active to block someone.
+-
+The user menu. Click the three dots at the end of a row. Enroll device is what you need next.
+Give each person their username and password, and ask them to sign in to the web console once to set their own password.
+
+## 14Connect phones and PCs
+
+In the user menu, choose Enroll device, then Connect over VPN / IP. Check that the server address is the one phones will use, and press Generate.
+
+We blurred the code. It works like a password, so send it only to the person it's for.
+
+### ATAK (Android)
+Be on the same network or VPN as the server. Scan the code with ATAK 5.1 or later and confirm the import. Enter the username and password once. ATAK then connects by itself.
+With a domain, use Quick Connect instead: type the domain, username and password.
+
+### iTAK (iPhone, iPad)
+Click Download connection package, send the file to the iPhone, and open it in iTAK with Upload Server Package.
+
+### WinTAK (Windows)
+Download the same connection package on the PC and import it in WinTAK as a data package.
+
+More detail for each app: Connect ATAK, iTAK and WinTAK.
+
+### See them arrive
+
+The EUDs page lists every device. EUD means “end user device”: a phone, tablet or PC running TAK. We used two simulated devices for this picture.
+
+Connect two devices with two different users. When each shows on the other's map, your TAK server works.
+
+## 15Connect from anywhere
+
+So far, devices connect on your own network. To use the server from outside, choose one of these.
+
+### A VPN Safest for home
+Set up a VPN such as WireGuard or Tailscale on your server or router, and on each phone. Phones then act as if they were at home. Nothing on your router is open to strangers, except the VPN itself if it needs a port.
+When you make the QR code, pick or type the address the server has on the VPN.
+
+### Open to the internet
+Point a domain name at your public address, and forward the ports below from your router to the server. Phones need no VPN and can use Quick Connect.
+Use strong passwords, turn on 2FA and install updates quickly. Some internet providers share one address between customers (CGNAT). Port forwarding can't work there, so use a VPN or a cloud server.
+
+### Ports
+
+The usual set for a public server is 80, 443, 8089, 8443 and 8446. No domain name? Open 8080 as well, for the QR code. Add the video ports only if you use video. The installer opens them in Rocky's own firewall. A router or a cloud firewall you open yourself.
+
+Port | Used for |
+
+80, 443 (TCP) | Web console |
+
+8089 (TCP) | ATAK, iTAK and WinTAK devices, encrypted (TLS with a client certificate) |
+
+8443 (TCP) | Marti API (data packages, missions, plugin updates), client certificate |
+
+8446 (TCP) | Certificate enrollment |
+
+8080 (TCP) | Onboarding over a VPN or by IP address (the Connect over VPN QR code) |
+
+8554, 8322, 1935, 1936 (TCP) | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189, 8890 (UDP) | Video: WebRTC, SRT |
+
+9100 to 9102 (TCP) | Federation Hub, only when it is installed (partners connect on 9102) |
+
+8088 (TCP) | Unencrypted devices such as some radios and gateways. Off by default: it has no encryption and no authentication |
+
+## 16Update, back up and secure it
+
+### Update CROW
+
+Run the install command again. It installs a newer release when there is one, and otherwise brings the code up to date:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash
+
+It makes a backup first, updates, and checks the server. If it offers a newer updater, press Enter. If it asks about Federation Hub, press Enter to skip.
+
+### Back up
+
+Between releases the update saves the database, your certificates and your settings in ~/backups. You can make one at any time with c4raven-update. A backup on the same disk doesn't help if that disk dies, so copy it to your own computer. Run this on your computer, not the server:
+
+scp -r takadmin@192.168.1.50:backups .
+
+Keep the copy private: it holds the server's keys. On Proxmox, also take a Snapshot before big changes.
+
+### Keep it safe
+
+- Turn on 2FA for every administrator.
+
+- Give each person their own user, so you can remove one without touching the rest.
+
+- Lost phone? Open that user's Certificates and revoke it. The device is cut off straight away.
+
+- Don't turn off SELinux or the firewall. CROW works with both.
+
+- Run sudo dnf upgrade -y about once a month.
+
+After a restart or a power cut, CROW starts by itself. In our test the web console was back within a minute.
+
+### Federation Hub on Rocky
+
+Put the Federation Hub .rpm (or its Docker .zip) from your TAK.gov account in ~/Downloads on the server, then run:
+
+bash /usr/local/lib/c4raven-updater/install-fedhub.sh
+
+More: TAK server federation.
+
+## 17No internet on the server?
+
+Download c4raven-server-offline_2.5.29_el9_x86_64.tar on another computer and copy it to the server. A Minimal install has no tar, so install that first: copy its .rpm from Minimal/Packages/t on the Rocky ISO, and run sudo rpm -i tar-*.rpm. Then:
+
+tar -xf c4raven-server-offline_2.5.29_el9_x86_64.tar
+cd c4raven-server-offline_2.5.29_el9_x86_64
+sudo ./install.sh
 
 More in Offline and air-gapped TAK server.
 
-## Federation Hub on Rocky
+### Without questions
 
-Put the Federation Hub .rpm (or its Docker .zip) from your TAK.gov account in ~/Downloads first. The Rocky installer asks whether to install it. Already installed? Run bash /usr/local/lib/c4raven-updater/install-fedhub.sh. See TAK server federation.
+For scripted installs, give the answers up front:
 
-## Running Rocky 9 in a VM
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | RAVEN_DOMAIN=tak.example.org bash -s -- --yes
 
-Rocky 9 needs an x86-64-v2 processor. On Proxmox, give the VM at least x86-64-v2-AES (the default); kvm64 and qemu64 stop with "CPU does not support x86-64-v2". CROW's container image has no such requirement.
+### Prefer a container?
 
-## Update
+CROW also runs in Podman on Rocky 9: TAK server in Podman.
 
-Run the same install command again. It installs a newer release when there is one, and otherwise brings the code up to date.
+## 18Fix common problems
 
-## Prefer Podman?
+Problem | What to do |
 
-CROW also runs as one container under root Podman on Rocky 9 (sudo dnf install podman). See TAK server in Docker or Podman.
+“tar: command not found” | Run sudo dnf install -y tar, then the install command again. |
 
-Full notes: Rocky / Alma / RHEL 9 in the setup repository.
+“takadmin is not in the sudoers file” | “Make this user administrator” wasn't ticked. Sign in as root and run usermod -aG wheel takadmin, then sign in again. If root is disabled, reinstalling Rocky is quickest. |
+
+“CPU does not support x86-64-v2” | On Proxmox, set the VM's CPU type to host. |
+
+The install stopped | Read the last lines, fix what they name, then run the install command again. |
+
+The web page won't open | Type https:// in front of the address, and go past the certificate warning. |
+
+You can't sign in, or see “502” | Run sudo bash /usr/local/lib/c4raven-updater/diagnose-login.sh. It looks for the cause, SELinux included. |
+
+ATAK won't connect | Is the phone on the same network or VPN? Did you pick the right server address for the QR code? From outside, port 8089 must be open. |
+
+Two users can't see each other | They need a group in common. Check them on the Groups page. |
+
+Technical notes, such as what differs from Ubuntu: Rocky / Alma / RHEL 9 on GitHub.
+
+Still stuck? Ask on Discord or email support@c4raven.net. If you'd rather not run a server at all, C4 Raven also hosts TAK servers.
 
 ## Questions
 
-### Does the TAK server run on RHEL 9?
-CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on x86_64, with one command or from the offline el9 bundle. Ubuntu is the platform it is tested on most.
+### Does the TAK server run on RHEL 9 and AlmaLinux 9?
+Yes. CROW installs on Rocky Linux 9, AlmaLinux 9 and RHEL 9 on 64-bit Intel and AMD computers with the same command. Each release is checked on Rocky Linux 9. Ubuntu is the platform it is tested on most.
 
-### Does CROW run on Ubuntu 22.04 or Debian 12?
-No. CROW needs Python 3.11.5 or newer, which they don't have. Supported systems are Ubuntu 24.04, 25.10 and 26.04, and Rocky, Alma or RHEL 9.
+### Does CROW run on Rocky Linux 10?
+Not yet. The installer is for version 9 and stops on other versions.
 
-### Does it run on ARM or a Raspberry Pi?
-CROW runs on amd64 / x86_64. arm64 is untested.
+### Do I have to turn off SELinux for a TAK server?
+No. The CROW installer sets SELinux up, and we tested it with SELinux enforcing and the firewall on.
 
-## Related
+### Why does the installer say tar: command not found?
+Rocky's Minimal install doesn't include tar. Run sudo dnf install -y tar, then run the CROW install command again.
 
-- Install CROW
-- TAK server in Docker or Podman
-- Offline TAK server
+### Should I use Rocky Linux or Ubuntu for a TAK server?
+Both run the same CROW server. Ubuntu is tested the most, so it is the easier choice if you have no preference. Rocky suits organisations that already use the Red Hat family.
 
-More how-to pages:
+How we tested this guide
+On 24 December 2026 we installed Rocky Linux 9.9 from its Minimal ISO onto an empty disk, then CROW 2.5.29 with the command above, on a virtual machine with 2 cores and 4 GB of memory. SELinux and the firewall stayed on. We signed in, added users, connected two simulated devices, ran the update, and restarted the server. The installer used our own copy of the release file instead of downloading it.
+Not part of that test: moving to a newer version, AlmaLinux and RHEL, Rocky inside Proxmox, the USB stick, cloud providers, VPN, router and domain name steps, the offline download, Federation Hub and real phones. The web console pictures come from the same CROW version on Ubuntu.
+
+## What next
+
+- Connect ATAK, iTAK and WinTAK in more detail
+
+- The CROW user guide: every page of the web console
 
 - How to self-host a TAK server
-- What is a TAK server?
-- Offline / air-gapped TAK server
-- TAK server federation (Federation Hub)
-- Connect ATAK, iTAK and WinTAK
-- TAK server in Docker / Podman
-- Free TAK server options
+- How to run a TAK server in Docker
+- How to run a TAK server in Podman
 
-Questions: Discord or support@c4raven.net.
+- Offline and air-gapped TAK server
+
+- CROW on GitHub
 
 ---
 
 URL: https://c4-raven.github.io/tak-server-docker.html
-Title: TAK server in Docker or Podman | C4 Raven
+Title: TAK server in Docker: full self-hosted install guide | C4 Raven
 
-CROW · How-to
+CROW · Complete guide
 
-# TAK server in Docker or Podman
+# How to run a TAK server in Docker
 
-CROW runs as one container under Docker or root Podman. Build the image with the script in the setup repository, or load the ready-made image from the Releases page with no internet. The database, configuration, certificate authority, uploads and recordings live in one volume, so upgrading means running the new image against the same volume, and devices stay enrolled.
+To run a TAK server in Docker, set up Ubuntu Server, install Docker, download the CROW container and start it with one script. CROW is a free, open-source TAK server, and the whole server runs in one container. Then sign in from a browser and connect ATAK, iTAK or WinTAK. The container install asks no questions.
 
-Install CROW free · Downloads
+Which install do you want?
+- RecommendedUbuntuThe easiest start, and the system CROW is tested on most.
+- Also Alma and RHEL 9Rocky LinuxFor places that already use the Red Hat family.
+- One containerDockerFor people who already use Docker. No questions asked.
+- One containerPodmanThe container tool of Rocky, Alma and RHEL.
 
-## Build and start
+Start from nothing · I already have Linux · I already have Docker
 
-On a machine with Docker or Podman (on Rocky, Alma or RHEL 9: sudo dnf install podman), get the setup repository, build the image and start it:
+Where you end up: your own TAK server with two devices on the map. Click any picture on this page to enlarge it.
+
+- FreeNo licence, no user limit
+- 1 containerholds the whole server
+- No questionssettings are optional
+- Under 3 minutesfrom the start command to the login page
+
+## 1What you need, and is a container right for you?
+
+A 64-bit Intel or AMD computer | A spare PC, a virtual machine or a cloud server, with two CPU cores. |
+Memory and disk | 4 GB of memory, and 40 GB of disk. In our test the system, the image and CROW used about 7 GB. |
+Internet | To install Docker and get the container file. The server itself runs without it. |
+A second computer | Your normal computer, to paste commands and open the web console. |
+
+### Choose a container if
+You already run Docker, want to keep the TAK server separate from everything else on the machine, or like updates that swap the whole server at once.
+
+### Choose Ubuntu or Rocky instead if
+You want a trusted certificate for a domain name set up for you, or Federation Hub. Neither is in the container.
+
+## 2Get Ubuntu Server ready about 30 minutes
+
+Docker runs on Linux. If you don't have a Linux server yet, make one with our Ubuntu guide. It has a picture of every screen. Do these parts, then come back here:
+
+- Choose where to run it: a Proxmox virtual machine, a spare PC or a cloud server.
+
+- Install Ubuntu Server.
+
+- Log in from your own computer.
+
+- Use the whole disk. Then stop: don't run that guide's TAK server install command.
+
+-
+A virtual machine or PC. 2 cores, 4 GB of memory and 40 GB of disk.
+-
+Tick OpenSSH. It lets you paste commands from your own computer.
+-
+Don't tick Docker here. Ubuntu's installer offers a docker snap. Leave it unticked. This guide installs Docker from Ubuntu's normal packages.
+-
+Signed in. When you see this on your own computer, come back here.
+
+## 3Install Docker a few minutes
+This updates Ubuntu, then installs Docker:
+
+sudo apt update && sudo apt full-upgrade -y && sudo apt install -y docker.io
+docker.io is Ubuntu's own Docker package. Already have Docker from docker.com? Keep it and skip this.
+Restart, wait a minute and connect again. Then check that Docker is there:
+
+sudo reboot
+
+sudo docker --version; systemctl is-enabled docker
+A version number, and enabled: Docker starts with the computer.
+
+## 4Download the CROW container
+
+This is one file of about 535 MB with the whole server in it. On the server, run:
+
+cd
+curl -fLO https://github.com/C4-Raven/c4raven-server-setup/releases/download/v2.5.29/c4raven-server-container_2.5.29_x86_64.tar
+
+Then unpack it and go into the folder:
+
+tar -xf c4raven-server-container_2.5.29_x86_64.tar
+cd c4raven-server-container_2.5.29_x86_64
+
+No internet on the server?
+Download the file on another computer from the releases page, copy it over with a USB stick or scp, and carry on from the unpacking step.
+Build the image yourself instead
+You need internet and about 3 GB of free memory:
 
 git clone https://github.com/C4-Raven/c4raven-server-setup.git
 cd c4raven-server-setup
 sudo packaging/docker/build-server-image.sh
 sudo packaging/docker/run-server.sh
 
-The build needs internet and about 3 GB of memory. Open the address the script prints and sign in as Admin with the password password; you set your own password first.
+## 5Start the TAK server 2 to 3 minutes
 
-With Podman, run both scripts as root: CROW uses ports 80 and 443, and root's containers can start at boot. Rootless Podman is not supported.
+One script loads the image and starts CROW. Optional settings go in front of it, but you don't need any:
 
-## Ready-made image, also with no internet
-
-Download c4raven-server-container_<version>_x86_64.tar from the Releases page, copy it to the machine, and there:
-
-tar -xf c4raven-server-container_*_x86_64.tar
-cd c4raven-server-container_*/
 sudo ./run-server.sh c4raven-server-image.tar.gz
 
-An image saved by Podman loads in Docker and the other way round.
+Unpack, open the folder, run the script.
 
-## Ports
+The first start takes the longest, because CROW creates its database, its certificates and its keys. Each server makes its own. None are in the file you downloaded.
 
-Podman and Docker open the published ports in firewalld themselves.
+Done. The script prints your server's address and the first username and password.
+
+Check that it's healthy:
+
+sudo docker ps
+
+The container is called c4raven. We shortened the list for the picture; yours also shows the ports. It can say “starting” for the first few minutes.
+
+Why does it say “Raven”?
+CROW is the TAK server. C4 Raven is the company that makes it. Some file, service and command names still use raven. It's the same thing.
+
+## 6Optional settings
+
+The Ubuntu and Rocky installers ask questions. The container uses safe answers instead: web map on, unencrypted port off. To change one, put it in front of the script, now or later. Your data stays, and settings you leave out keep their value.
+
+Setting | What it means | Without it |
+
+RAVEN_MAP_ENABLE=False | Turns off the web map, for places where browsers must not contact public map services. | Map on |
+
+RAVEN_ENABLE_TCP_STREAMING_PORT=True | Opens port 8088, for radios that can't use certificates. It has no encryption and no sign-in. Never open it to the internet. | Off |
+
+RAVEN_DOMAIN=tak.example.com | Your server's domain name. The container doesn't get a trusted certificate by itself: see the limits. | No domain |
+
+RAVEN_PUBLIC_HOST=203.0.113.10 | The address used for live video in the browser. First start only. | The server's own address |
+
+For example, to turn off the map:
+
+sudo RAVEN_MAP_ENABLE=False ./run-server.sh
+
+## 7First sign-in
+
+On your computer, open a browser and go to the address the script printed. Type the https:// too.
+
+-
+A warning is expected. Without a domain, your server made its own certificate, and browsers don't know it. On your own network, at the address you just set up, it's safe to go on. Click Advanced.
+-
+Proceed. Click Proceed to 192.168.1.50 (unsafe). Other browsers word it differently. With a domain, you won't see this.
+-
+Sign in. Username Admin, password password.
+-
+Set your own password. CROW insists on it straight away. The first box is the old password. Use at least 9 characters.
+The dashboard, here after two devices connected: the server's health at the top, messages from devices below.
+
+Turn on two-factor sign-in
+Click 2FA at the top right and choose the authenticator app option. Then a stolen password isn't enough to get in. Do this for every administrator, above all if your server is on the internet.
+
+## 8Add a group and your users
+
+People only see each other if they share a group, so make the group first.
+
+-
+Add a group. Open Groups, then Add Group. Name it Team and switch on Auto-join new users, so everyone you add next is in it.
+-
+Add a user. Open Users, then Add User. Make one for each person, not one shared by all. Leave the role as User.
+-
+Your users. Everyone you add is listed here. Turn off Active to block someone.
+-
+The user menu. Click the three dots at the end of a row. Enroll device is what you need next.
+Give each person their username and password, and ask them to sign in to the web console once to set their own password.
+
+## 9Connect phones and PCs
+
+In the user menu, choose Enroll device, then Connect over VPN / IP. Check that the server address is your server's address, here 192.168.1.50, not one the container uses for itself. Type it if you need to, and press Generate.
+
+We blurred the code. It works like a password, so send it only to the person it's for.
+
+### ATAK (Android)
+Be on the same network or VPN as the server. Scan the code with ATAK 5.1 or later and confirm the import. Enter the username and password once. ATAK then connects by itself.
+
+### iTAK (iPhone, iPad)
+Click Download connection package, send the file to the iPhone, and open it in iTAK with Upload Server Package.
+
+### WinTAK (Windows)
+Download the same connection package on the PC and import it in WinTAK as a data package.
+
+More detail for each app: Connect ATAK, iTAK and WinTAK.
+
+### See them arrive
+
+The EUDs page lists every device. EUD means “end user device”: a phone, tablet or PC running TAK. We used two simulated devices for this picture.
+
+Connect two devices with two different users. When each shows on the other's map, your TAK server works.
+
+## 10Connect from anywhere
+
+So far, devices connect on your own network. The simplest way to use the server from outside is a VPN such as WireGuard or Tailscale, on the server or your router and on each phone. Phones then act as if they were at home. When you make the QR code, type the address the server has on the VPN.
+
+You can also open the server to the internet: forward the ports from your router, or open them at your cloud provider. The usual set is 443, 8089, 8443, 8446 and 8080. Use strong passwords, turn on 2FA and install updates quickly.
+
+### Ports
+
+Docker opens these ports itself, even if Ubuntu's firewall (ufw) is on: Docker's rules come before ufw's. On a cloud server, use the provider's firewall to decide what the internet can reach.
 
 Port | Used for |
 
@@ -1700,11 +2267,11 @@ Port | Used for |
 
 8089 | ATAK, WinTAK and iTAK devices (TLS) |
 
-8443 | Marti API (client certificate) |
+8443 | Marti API: data packages and missions (client certificate) |
 
 8446 | Certificate enrollment |
 
-8080 | Onboarding over a VPN |
+8080 | The QR code for connecting over a VPN or by IP address |
 
 8554, 8322, 1935, 1936 | Video: RTSP, RTSPS, RTMP, RTMPS |
 
@@ -1712,60 +2279,451 @@ Port | Used for |
 
 8088 | Unencrypted devices; only with RAVEN_ENABLE_TCP_STREAMING_PORT=True |
 
-## Data, backups and upgrades
+## 11Update, back up and restore
 
-Everything to keep is in the volume c4raven-data: the database, config.yml, the certificate authority, uploads and recordings. The image contains no password or key; they are made on first start, in the volume.
+Everything that matters is in one place, a volume called c4raven-data: the database, settings, certificates, uploads and recordings. The container itself can be replaced at any time.
 
-To upgrade, build or copy the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume. To back up, stop the container and export the volume:
+### Update
 
-sudo podman stop c4raven
-sudo podman volume export c4raven-data -o raven-data.tar
-sudo podman start c4raven
+This page always shows the newest version. Do part 4 again with the commands shown there, then run the same script from the new folder:
 
-With Docker, replace podman with docker.
+sudo ./run-server.sh c4raven-server-image.tar.gz
 
-## Limits
+It saves the database, replaces the container and keeps your data. Devices stay enrolled.
 
-- No Let's Encrypt inside the container: the web console uses CROW's own certificate. For a public certificate, put a reverse proxy in front.
+### Back up
 
-- Federation Hub is not in this image. For federation, install CROW on the host instead (Ubuntu or Rocky).
+cd
+sudo docker stop c4raven
+sudo docker run --rm -v c4raven-data:/data -v "$PWD":/backup --entrypoint tar localhost/c4raven-server:latest -czf /backup/crow-backup.tar.gz -C /data .
+sudo docker start c4raven
+Docker has no export command for volumes, so CROW's own image packs the files. Devices reconnect within a minute or so.
 
-- The VPN onboarding page shows the container's own address; type the server's address instead.
+Copy the file to your own computer, and keep it private: it holds the server's keys. Run this on your computer:
 
-The image runs on any 64-bit x86 processor, so a VM does not need its processor type set to host.
+scp takadmin@192.168.1.50:crow-backup.tar.gz .
 
-## Next to a TAK Server in containers
+### Restore
 
-Already run TAK Server in Docker or Podman? A second image, c4raven-tak, adds CROW's web console and extras beside it. Full detail: CROW in containers.
+On a new server, do parts 2 to 4 of this guide, but don't start CROW yet. Put the backup file in your home folder, load the image, and fill a new, empty volume from the backup:
+
+cd
+sudo docker load -i c4raven-server-container_2.5.29_x86_64/c4raven-server-image.tar.gz
+
+sudo docker volume create c4raven-data
+sudo docker run --rm -v c4raven-data:/data -v "$PWD":/backup --entrypoint tar localhost/c4raven-server:latest -xzf /backup/crow-backup.tar.gz -C /data
+
+Then start it from the container folder, this time without the file name:
+
+cd c4raven-server-container_2.5.29_x86_64
+sudo ./run-server.sh
+
+Did you use port 8088? A restored server doesn't open it by itself, so put RAVEN_ENABLE_TCP_STREAMING_PORT=True in front of the script this time.
+
+Never restore on top of a volume that is in use
+On the same server, the old volume has to go first: sudo docker rm -f c4raven, then sudo docker volume rm c4raven-data. That deletes everything in it for good, so check that your backup file is safe first.
+
+### Everyday commands
+
+sudo docker logs --tail 50 c4raven
+sudo docker restart c4raven
+sudo docker stop c4raven
+sudo docker start c4raven
+
+After a restart or a power cut, CROW starts by itself.
+
+## 12Limits of the container
+
+- No trusted certificate by itself. The web console uses CROW's own certificate, so browsers warn you, and ATAK connects with the QR code, not Quick Connect. For a public certificate, put a reverse proxy in front, or use the Ubuntu install, which gets one for you.
+
+- No Federation Hub. For federation, install CROW on Ubuntu or Rocky.
+
+- Intel and AMD only. There is no ARM image. Any 64-bit x86 processor works, so on Proxmox the CPU type doesn't matter to the container.
+
+### Next to a TAK Server in containers
+
+Already run TAK Server from TAK.gov in Docker or Podman? A second image, c4raven-tak, adds CROW's web console and extras beside it. See CROW in containers.
+
+## 13Fix common problems
+
+Problem | What to do |
+
+“no working container engine” | Docker isn't installed or running, or sudo is missing in front of the script. |
+
+“address already in use” | Another program uses one of the ports, often a web server on 80 or 443. sudo ss -ltnp shows which. Stop it, then run the script again. |
+
+“did not answer within 5 minutes” | Look at the log: sudo docker logs --tail 50 c4raven. Too little memory is a common cause. |
+
+The web page won't open | Type https:// in front of the address, and go past the certificate warning. |
+
+ATAK won't connect | The QR code must hold the server's address, not the container's. Just started CROW? Give the device port a minute more than the web page. |
+
+Two users can't see each other | They need a group in common. Check them on the Groups page. |
+
+Still stuck? Ask on Discord or email support@c4raven.net. If you'd rather not run a server at all, C4 Raven also hosts TAK servers.
 
 ## Questions
 
 ### Is there a Docker image for a free TAK server?
-Yes. CROW builds one container image with the whole server in it, for Docker or root Podman, and a ready-made image file is on the Releases page.
+Yes. CROW has one container image with the whole server in it. You download it as a file from the releases page and start it with the script inside.
 
-### Does CROW support rootless Podman?
-No. Run CROW's container scripts as root, because CROW uses ports 80 and 443 and root's containers can start at boot.
+### Do I need Docker Compose?
+No. The whole server is one container, and the run-server.sh script starts it.
 
 ### How do I upgrade the CROW container?
-Build or load the new image and run run-server.sh again. It dumps the database inside the volume, replaces the container and keeps the volume, so devices stay enrolled.
+Download the new version's file, unpack it and run run-server.sh again. It saves the database, replaces the container and keeps your data, so devices stay enrolled.
 
-## Related
+### How do I back up a TAK server in Docker?
+Stop the container, pack the c4raven-data volume into a file, and start the container again. The guide has the exact commands, and how to restore.
 
-- Install CROW
-- Rocky Linux / RHEL 9
-- Offline TAK server
+### Does it run in Docker Desktop on Windows or Mac?
+That is untested. Use a Linux server or a Linux virtual machine.
 
-More how-to pages:
+How we tested this guide
+On 24 December 2026 we ran CROW 2.5.29 in Docker 29.1.3 on Ubuntu Server 26.04, on a virtual machine with 2 cores and 4 GB of memory. We signed in, added users, connected two simulated devices, ran the update script, made a backup, deleted the volume, restored it, and restarted the server.
+Not part of that test: building the image, the download command (we used our own copy of the same file), moving to a newer version, a domain name, a reverse proxy, VPN, cloud servers and real phones. We used Ubuntu's ready-made cloud image, so the Ubuntu installer pictures come from our Ubuntu guide, as do the web console pictures.
+
+## What next
+
+- Connect ATAK, iTAK and WinTAK in more detail
+
+- The CROW user guide: every page of the web console
 
 - How to self-host a TAK server
-- What is a TAK server?
-- Offline / air-gapped TAK server
-- TAK server federation (Federation Hub)
-- Connect ATAK, iTAK and WinTAK
-- TAK server on Rocky Linux / RHEL 9
-- Free TAK server options
+- How to install a TAK server on Rocky Linux 9
+- How to run a TAK server in Podman
 
-Questions: Discord or support@c4raven.net.
+- Offline and air-gapped TAK server
+
+- CROW on GitHub
+
+---
+
+URL: https://c4-raven.github.io/tak-server-podman.html
+Title: TAK server in Podman: full self-hosted install guide | C4 Raven
+
+CROW · Complete guide
+
+# How to run a TAK server in Podman
+
+To run a TAK server in Podman, set up Rocky Linux 9, install Podman, download the CROW container and start it with one script. CROW is a free, open-source TAK server, and the whole server runs in one container. Then sign in from a browser and connect ATAK, iTAK or WinTAK. The container install asks no questions.
+
+Which install do you want?
+- RecommendedUbuntuThe easiest start, and the system CROW is tested on most.
+- Also Alma and RHEL 9Rocky LinuxFor places that already use the Red Hat family.
+- One containerDockerFor people who already use Docker. No questions asked.
+- One containerPodmanThe container tool of Rocky, Alma and RHEL.
+
+Start from nothing · I already have Linux · I already have Podman
+
+Where you end up: your own TAK server with two devices on the map. Click any picture on this page to enlarge it.
+
+- FreeNo licence, no user limit
+- 1 containerholds the whole server
+- No questionssettings are optional
+- Under 3 minutesfrom the start command to the login page
+
+## 1What you need, and is a container right for you?
+
+A 64-bit Intel or AMD computer | A spare PC, a virtual machine or a cloud server, with two CPU cores. |
+Memory and disk | 4 GB of memory and 40 GB of disk. |
+Internet | To install Podman and get the container file. The server itself runs without it. |
+A second computer | Your normal computer, to paste commands and open the web console. |
+
+### Choose a container if
+You already run Podman, want to keep the TAK server separate from everything else on the machine, or like updates that swap the whole server at once.
+
+### Choose Ubuntu or Rocky instead if
+You want a trusted certificate for a domain name set up for you, or Federation Hub. Neither is in the container.
+
+## 2Get Rocky Linux ready about 30 minutes
+
+We use Rocky Linux 9 here, where Podman is the usual container tool. AlmaLinux 9 and RHEL 9 work the same way. No server yet? Make one with our Rocky guide. It has a picture of every screen. Do these parts, then come back here:
+
+- Choose where to run it: a Proxmox virtual machine, a spare PC or a cloud server.
+
+- Install Rocky Linux.
+
+- Log in from your own computer.
+
+- Update Rocky. Then stop: don't run that guide's TAK server install command.
+
+-
+A virtual machine or PC. 2 cores, 4 GB of memory and 40 GB of disk.
+-
+Make your user an administrator. Tick Make this user administrator, or sudo won't work.
+
+## 3Install Podman a minute
+Podman runs containers, like Docker. Rocky's Minimal install also lacks tar, which unpacks the download, so this installs both:
+
+sudo dnf install -y podman tar
+It ends with Complete!
+
+Always use sudo with this container
+CROW uses ports 80 and 443, and containers owned by the administrator can start with the computer. Podman without sudo (“rootless”) is not supported, and won't list this container: podman ps looks empty, sudo podman ps doesn't.
+
+## 4Download the CROW container
+
+This is one file of about 535 MB with the whole server in it. On the server, run:
+
+cd
+curl -fLO https://github.com/C4-Raven/c4raven-server-setup/releases/download/v2.5.29/c4raven-server-container_2.5.29_x86_64.tar
+
+Then unpack it and go into the folder:
+
+tar -xf c4raven-server-container_2.5.29_x86_64.tar
+cd c4raven-server-container_2.5.29_x86_64
+
+No internet on the server?
+Download the file on another computer from the releases page, copy it over with a USB stick or scp, and carry on from the unpacking step.
+Build the image yourself instead
+You need internet and about 3 GB of free memory:
+
+git clone https://github.com/C4-Raven/c4raven-server-setup.git
+cd c4raven-server-setup
+sudo packaging/docker/build-server-image.sh
+sudo packaging/docker/run-server.sh
+
+## 5Start the TAK server 2 to 3 minutes
+
+One script loads the image and starts CROW. Optional settings go in front of it, but you don't need any:
+
+sudo ./run-server.sh c4raven-server-image.tar.gz
+
+Unpack, open the folder, run the script.
+
+The first start takes the longest, because CROW creates its database, its certificates and its keys. Each server makes its own. None are in the file you downloaded.
+
+Done. The script prints your server's address and the first username and password.
+
+Check that it's healthy:
+
+sudo podman ps
+
+The container is called c4raven. We shortened the list for the picture; yours also shows the ports. It can say “starting” for the first few minutes.
+
+Why does it say “Raven”?
+CROW is the TAK server. C4 Raven is the company that makes it. Some file, service and command names still use raven. It's the same thing.
+
+## 6Optional settings
+
+The Ubuntu and Rocky installers ask questions. The container uses safe answers instead: web map on, unencrypted port off. To change one, put it in front of the script, now or later. Your data stays, and settings you leave out keep their value.
+
+Setting | What it means | Without it |
+
+RAVEN_MAP_ENABLE=False | Turns off the web map, for places where browsers must not contact public map services. | Map on |
+
+RAVEN_ENABLE_TCP_STREAMING_PORT=True | Opens port 8088, for radios that can't use certificates. It has no encryption and no sign-in. Never open it to the internet. | Off |
+
+RAVEN_DOMAIN=tak.example.com | Your server's domain name. The container doesn't get a trusted certificate by itself: see the limits. | No domain |
+
+RAVEN_PUBLIC_HOST=203.0.113.10 | The address used for live video in the browser. First start only. | The server's own address |
+
+For example, to turn off the map:
+
+sudo RAVEN_MAP_ENABLE=False ./run-server.sh
+
+## 7First sign-in
+
+On your computer, open a browser and go to the address the script printed. Type the https:// too.
+
+-
+A warning is expected. Without a domain, your server made its own certificate, and browsers don't know it. On your own network, at the address you just set up, it's safe to go on. Click Advanced.
+-
+Proceed. Click Proceed to 192.168.1.50 (unsafe). Other browsers word it differently. With a domain, you won't see this.
+-
+Sign in. Username Admin, password password.
+-
+Set your own password. CROW insists on it straight away. The first box is the old password. Use at least 9 characters.
+The dashboard, here after two devices connected: the server's health at the top, messages from devices below.
+
+Turn on two-factor sign-in
+Click 2FA at the top right and choose the authenticator app option. Then a stolen password isn't enough to get in. Do this for every administrator, above all if your server is on the internet.
+
+## 8Add a group and your users
+
+People only see each other if they share a group, so make the group first.
+
+-
+Add a group. Open Groups, then Add Group. Name it Team and switch on Auto-join new users, so everyone you add next is in it.
+-
+Add a user. Open Users, then Add User. Make one for each person, not one shared by all. Leave the role as User.
+-
+Your users. Everyone you add is listed here. Turn off Active to block someone.
+-
+The user menu. Click the three dots at the end of a row. Enroll device is what you need next.
+Give each person their username and password, and ask them to sign in to the web console once to set their own password.
+
+## 9Connect phones and PCs
+
+In the user menu, choose Enroll device, then Connect over VPN / IP. Check that the server address is your server's address, here 192.168.1.50, not one the container uses for itself. Type it if you need to, and press Generate.
+
+We blurred the code. It works like a password, so send it only to the person it's for.
+
+### ATAK (Android)
+Be on the same network or VPN as the server. Scan the code with ATAK 5.1 or later and confirm the import. Enter the username and password once. ATAK then connects by itself.
+
+### iTAK (iPhone, iPad)
+Click Download connection package, send the file to the iPhone, and open it in iTAK with Upload Server Package.
+
+### WinTAK (Windows)
+Download the same connection package on the PC and import it in WinTAK as a data package.
+
+More detail for each app: Connect ATAK, iTAK and WinTAK.
+
+### See them arrive
+
+The EUDs page lists every device. EUD means “end user device”: a phone, tablet or PC running TAK. We used two simulated devices for this picture.
+
+Connect two devices with two different users. When each shows on the other's map, your TAK server works.
+
+## 10Connect from anywhere
+
+So far, devices connect on your own network. The simplest way to use the server from outside is a VPN such as WireGuard or Tailscale, on the server or your router and on each phone. Phones then act as if they were at home. When you make the QR code, type the address the server has on the VPN.
+
+You can also open the server to the internet: forward the ports from your router, or open them at your cloud provider. The usual set is 443, 8089, 8443, 8446 and 8080. Use strong passwords, turn on 2FA and install updates quickly.
+
+### Ports
+
+Podman opens these ports itself, past Rocky's own firewall, so they don't show up in firewall-cmd --list-ports. On a cloud server, use the provider's firewall to decide what the internet can reach.
+
+Port | Used for |
+
+80, 443 | Web console |
+
+8089 | ATAK, WinTAK and iTAK devices (TLS) |
+
+8443 | Marti API: data packages and missions (client certificate) |
+
+8446 | Certificate enrollment |
+
+8080 | The QR code for connecting over a VPN or by IP address |
+
+8554, 8322, 1935, 1936 | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189/udp, 8890/udp | Video: WebRTC, SRT |
+
+8088 | Unencrypted devices; only with RAVEN_ENABLE_TCP_STREAMING_PORT=True |
+
+## 11Update, back up and restore
+
+Everything that matters is in one place, a volume called c4raven-data: the database, settings, certificates, uploads and recordings. The container itself can be replaced at any time.
+
+### Update
+
+This page always shows the newest version. Do part 4 again with the commands shown there, then run the same script from the new folder:
+
+sudo ./run-server.sh c4raven-server-image.tar.gz
+
+It saves the database, replaces the container and keeps your data. Devices stay enrolled. This picture is from Docker; Podman prints more lines while it loads.
+
+### Back up
+
+cd
+sudo podman stop c4raven
+sudo podman volume export c4raven-data -o crow-backup.tar
+sudo podman start c4raven
+The server is off for a few seconds. Devices reconnect within a minute or so.
+
+Copy the file to your own computer, and keep it private: it holds the server's keys. Run this on your computer:
+
+scp takadmin@192.168.1.50:crow-backup.tar .
+
+### Restore
+
+On a new server, do parts 2 to 4 of this guide, but don't start CROW yet. Put the backup file in your home folder, load the image, and fill a new, empty volume from the backup:
+
+cd
+sudo podman load -i c4raven-server-container_2.5.29_x86_64/c4raven-server-image.tar.gz
+
+sudo podman volume create c4raven-data
+sudo podman volume import c4raven-data crow-backup.tar
+
+Then start it from the container folder, this time without the file name:
+
+cd c4raven-server-container_2.5.29_x86_64
+sudo ./run-server.sh
+
+Did you use port 8088? A restored server doesn't open it by itself, so put RAVEN_ENABLE_TCP_STREAMING_PORT=True in front of the script this time.
+
+Never restore on top of a volume that is in use
+On the same server, the old volume has to go first: sudo podman rm -f c4raven, then sudo podman volume rm c4raven-data. That deletes everything in it for good, so check that your backup file is safe first.
+
+### Everyday commands
+
+sudo podman logs --tail 50 c4raven
+sudo podman restart c4raven
+sudo podman stop c4raven
+sudo podman start c4raven
+
+After a restart or a power cut, CROW starts by itself. In our test the web console was back 67 seconds after the reboot command.
+
+## 12Limits of the container
+
+- No trusted certificate by itself. The web console uses CROW's own certificate, so browsers warn you, and ATAK connects with the QR code, not Quick Connect. For a public certificate, put a reverse proxy in front, or use the Ubuntu install, which gets one for you.
+
+- No Federation Hub. For federation, install CROW on Ubuntu or Rocky.
+
+- Intel and AMD only. There is no ARM image. Any 64-bit x86 processor works, so on Proxmox the CPU type doesn't matter to the container.
+
+### Next to a TAK Server in containers
+
+Already run TAK Server from TAK.gov in Docker or Podman? A second image, c4raven-tak, adds CROW's web console and extras beside it. See CROW in containers.
+
+## 13Fix common problems
+
+Problem | What to do |
+
+“no working container engine” | Podman isn't installed or running, or sudo is missing in front of the script. |
+
+“tar: command not found” | Run sudo dnf install -y tar. |
+
+“address already in use” | Another program uses one of the ports, often a web server on 80 or 443. sudo ss -ltnp shows which. Stop it, then run the script again. |
+
+“did not answer within 5 minutes” | Look at the log: sudo podman logs --tail 50 c4raven. Too little memory is a common cause. |
+
+The web page won't open | Type https:// in front of the address, and go past the certificate warning. |
+
+ATAK won't connect | The QR code must hold the server's address, not the container's. Just started CROW? Give the device port a minute more than the web page. |
+
+Two users can't see each other | They need a group in common. Check them on the Groups page. |
+
+Still stuck? Ask on Discord or email support@c4raven.net. If you'd rather not run a server at all, C4 Raven also hosts TAK servers.
+
+## Questions
+
+### Can I run a TAK server in Podman?
+Yes. CROW runs as one container in Podman. We tested it with Podman 5.8 on Rocky Linux 9.9 with SELinux on.
+
+### Does CROW support rootless Podman?
+No. Run the script with sudo, because CROW uses ports 80 and 443 and the administrator's containers can start with the computer.
+
+### Does the container start again after a reboot?
+Yes. The script switches on podman-restart, which starts CROW with the computer.
+
+### Should I use Docker or Podman for a TAK server?
+Use the one you already know. The image and the script are the same. Podman comes with Rocky, Alma and RHEL; Docker is more common on Ubuntu.
+
+### Do I need podman-compose?
+No. The whole server is one container, and the run-server.sh script starts it.
+
+How we tested this guide
+On 24 December 2026 we ran CROW 2.5.29 in Podman 5.8 on Rocky Linux 9.9, on a virtual machine with 2 cores and 4 GB of memory, with SELinux and the firewall on. We signed in, added users, connected two simulated devices, changed the map and port 8088 settings, made a backup, deleted the volume, restored it, and restarted the server.
+Not part of that test: AlmaLinux and RHEL, building the image, the download command (we used our own copy of the same file), moving to a newer version, a domain name, a reverse proxy, VPN, cloud servers and real phones. The web console pictures come from the same CROW version on Ubuntu.
+
+## What next
+
+- Connect ATAK, iTAK and WinTAK in more detail
+
+- The CROW user guide: every page of the web console
+
+- How to self-host a TAK server
+- How to install a TAK server on Rocky Linux 9
+- How to run a TAK server in Docker
+
+- Offline and air-gapped TAK server
+
+- CROW on GitHub
 
 ---
 
@@ -1857,7 +2815,8 @@ More how-to pages:
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
 - TAK server on Rocky Linux / RHEL 9
-- TAK server in Docker / Podman
+- TAK server in Docker
+- TAK server in Podman
 
 Questions: Discord or support@c4raven.net.
 

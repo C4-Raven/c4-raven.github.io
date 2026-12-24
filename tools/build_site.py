@@ -35,6 +35,7 @@ SETUP = f"{GITHUB}/c4raven-server-setup"
 DISCORD = "https://discord.gg/CxwzMQChP3"
 SITE = "https://www.c4raven.net"
 RAVEN_VERSION = "2.5.29"
+seo_pages.self_host_guides.VERSION = RAVEN_VERSION
 
 # Search engine verification. Paste the token from Google Search Console
 # ("HTML tag" method, the content="..." value) or Bing Webmaster Tools
@@ -485,7 +486,7 @@ def home_page(chapters):
 <h2>Install in one command</h2>
 <p>New to Linux or servers? Follow <a href="/self-host-tak-server.html">How to self-host a TAK server</a>, with a picture of every screen. On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
-<p>On Rocky, Alma or RHEL 9, see <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux</a>. In a container, see <a href="/tak-server-docker.html">Docker or Podman</a>.</p>
+<p>On Rocky, Alma or RHEL 9, see <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux</a>. In a container, see <a href="/tak-server-docker.html">Docker</a> or <a href="/tak-server-podman.html">Podman</a>.</p>
 <p>The installer asks a few questions, then prints the address to sign in at. Sign in with username <code>Admin</code> and password <code>password</code>, and set your own. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
 
 <h2>Need help running it?</h2>
@@ -499,8 +500,9 @@ def home_page(chapters):
   <li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>: Quick Connect, QR codes and connection packages</li>
   <li><a href="/offline-tak-server.html">Offline and air-gapped TAK server</a></li>
   <li><a href="/tak-server-federation.html">TAK server federation with Federation Hub</a></li>
-  <li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a></li>
-  <li><a href="/tak-server-docker.html">TAK server in Docker or Podman</a></li>
+  <li><a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a>: full guide with pictures</li>
+  <li><a href="/tak-server-docker.html">TAK server in Docker</a>: full guide with pictures</li>
+  <li><a href="/tak-server-podman.html">TAK server in Podman</a>: full guide with pictures</li>
   <li><a href="/free-tak-server.html">Free TAK server options</a></li>
 </ul>
 
@@ -561,7 +563,7 @@ def install_page():
 <p>Details, offline install and VM notes: <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux, AlmaLinux and RHEL 9</a>.</p>
 
 <h2 id="containers">Docker or Podman</h2>
-<p>CROW runs as one container. See <a href="/tak-server-docker.html">TAK server in Docker or Podman</a>.</p>
+<p>CROW runs as one container. Full guides with pictures: <a href="/tak-server-docker.html">Docker</a> and <a href="/tak-server-podman.html">Podman</a>.</p>
 
 <h2 id="offline">No internet on the server</h2>
 <p>Download the offline bundle for your Ubuntu release from <a href="{SETUP}/releases">Releases</a> (<code>noble</code> = 24.04, <code>questing</code> = 25.10, <code>resolute</code> = 26.04), copy it to the server, then:</p>
@@ -594,7 +596,7 @@ sudo ./install.sh</code></pre>
 <li><strong>Rocky / RHEL 9, online:</strong> run the install command again.</li>
 <li><strong>.deb package:</strong> install the newer .deb.</li>
 <li><strong>Offline bundle:</strong> use the newer bundle.</li>
-<li><strong>Container:</strong> see <a href="/tak-server-docker.html">Docker or Podman</a>.</li>
+<li><strong>Container:</strong> see <a href="/tak-server-docker.html">Docker</a> or <a href="/tak-server-podman.html">Podman</a>.</li>
 </ul>
 
 <p>Everything else, including troubleshooting, is in the <a href="{SETUP}">setup repository on GitHub</a>. Questions: <a href="{DISCORD}">Discord</a> or <a href="mailto:support@c4raven.net">support@c4raven.net</a>.</p>
@@ -651,7 +653,7 @@ def download_page():
 <tr><th scope="col">Your system</th><th scope="col">File</th><th scope="col">Size</th><th scope="col">Server needs internet?</th></tr>
 {rows}
 </table></div>
-<p>How to use them: <a href="/install.html#deb">.deb package</a>, <a href="/offline-tak-server.html">offline bundles</a>, <a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>, <a href="/tak-server-docker.html">Docker or Podman</a>. Older versions, release notes and the Federation Hub bundles are on <a href="{SETUP}/releases">GitHub Releases</a>.</p>
+<p>How to use them: <a href="/install.html#deb">.deb package</a>, <a href="/offline-tak-server.html">offline bundles</a>, <a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>, <a href="/tak-server-docker.html">Docker</a> or <a href="/tak-server-podman.html">Podman</a>. Older versions, release notes and the Federation Hub bundles are on <a href="{SETUP}/releases">GitHub Releases</a>.</p>
 
 <h2 id="check">Check your download</h2>
 <p>Put <a href="{base}/SHA256SUMS">SHA256SUMS</a> beside the file and run:</p>
@@ -688,7 +690,7 @@ FAQ = [
     ("Do I need a domain name?",
      'No. Without a domain, ATAK enrolls by scanning the Connect over VPN / IP QR code, which uses CROW\'s own certificate authority. With a domain, the installer gets a Let\'s Encrypt certificate and ATAK can use Quick Connect. See <a href="/connect-atak-itak-wintak.html">Connecting devices</a>.'),
     ("Does CROW run on Rocky Linux, RHEL or in Docker?",
-     'Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (<a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>), and runs as one container under Docker or root Podman (<a href="/tak-server-docker.html">Docker / Podman</a>). Ubuntu is the platform it is tested on most.'),
+     'Yes. CROW installs on Rocky, Alma and RHEL 9 with one command (<a href="/tak-server-rocky-linux.html">Rocky / RHEL 9</a>), and runs as one container under <a href="/tak-server-docker.html">Docker</a> or <a href="/tak-server-podman.html">Podman</a>. Ubuntu is the platform it is tested on most.'),
     ("Does CROW run on a Raspberry Pi?",
      "CROW runs on amd64 / x86_64 servers, virtual machines and mini PCs. arm64, including the Raspberry Pi, is untested."),
     ("Is two-factor authentication required?",
@@ -1152,7 +1154,7 @@ Names: CROW is the TAK server software. C4 Raven is the company that makes it. R
 
 Key facts:
 - Free and open source, no licence fee, no user limit; a running server sends no telemetry to C4 Raven (online Ubuntu installs fetch one file from the GitHub release to count installs; RAVEN_INSTALL_COUNT=0 skips it)
-- Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or root Podman, or an offline bundle for closed networks
+- Install: one command on Ubuntu (curl ... install.sh | bash) or Rocky / RHEL 9 (install-rocky.sh), a .deb package, one container for Docker or Podman, or an offline bundle for closed networks
 - First sign-in: username Admin, password password; CROW makes you set your own. New users must change their password in the web console before TAKX and CloudTAK sign-in works; ATAK, iTAK and WinTAK enroll straight away
 - Device enrollment: ATAK Quick Connect with a domain, or one QR scan over a VPN or by bare IP address (no domain needed); iTAK and WinTAK import a connection package
 - Ports: 443 web console, 8089 devices (TLS), 8443 Marti API, 8446 enrollment, 8080 VPN onboarding, 8554/8322/1935/1936 TCP and 8189/8890 UDP video, 9100-9102 Federation Hub; plain TCP 8088 for radios is off by default
