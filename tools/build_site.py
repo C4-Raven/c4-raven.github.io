@@ -340,7 +340,8 @@ SKIP_CHAPTERS = set()
 # Plugin text lives in /plugins.json, the APKs in /downloads/ (see plugins_from_folder)
 
 
-def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False, noindex=False):
+def page(path, title, description, content, *, sidebar="", jsonld=None, wide=False, noindex=False,
+         og=("/img/og.png", "CROW by C4 Raven: free, self-hosted TAK server"), extra=""):
     url = BASE + path
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if (href == path or (href != "/" and path.startswith(href))) else ""}>{label}</a>'
@@ -371,17 +372,17 @@ def page(path, title, description, content, *, sidebar="", jsonld=None, wide=Fal
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/img/og.png">
+<meta property="og:image" content="{BASE}{og[0]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CROW by C4 Raven: free, self-hosted TAK server">
+<meta property="og:image:alt" content="{esc(og[1])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{BASE}/img/og.png">
+<meta name="twitter:image" content="{BASE}{og[0]}">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
-{ld}</head>
+{extra}{ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -482,7 +483,7 @@ def home_page(chapters):
 <ul class="features">{feats}</ul>
 
 <h2>Install in one command</h2>
-<p>On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
+<p>New to Linux or servers? Follow <a href="/self-host-tak-server.html">How to self-host a TAK server</a>, with a picture of every screen. On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:</p>
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
 <p>On Rocky, Alma or RHEL 9, see <a href="/tak-server-rocky-linux.html">TAK server on Rocky Linux</a>. In a container, see <a href="/tak-server-docker.html">Docker or Podman</a>.</p>
 <p>The installer asks a few questions, then prints the address to sign in at. Sign in with username <code>Admin</code> and password <code>password</code>, and set your own. <a href="/install.html">Full install options</a>, including the offline bundle and installing on top of an existing TAK Server.</p>
@@ -492,6 +493,7 @@ def home_page(chapters):
 
 <h2>How-to guides</h2>
 <ul class="link-list">
+  <li><a href="/self-host-tak-server.html"><strong>How to self-host a TAK server</strong></a>: the full guide with pictures, from an empty computer or Proxmox to ATAK connected</li>
   <li><a href="/what-is-a-tak-server.html">What is a TAK server?</a> What it does, whether you need one, and which to choose</li>
   <li><a href="/install.html">Install a free TAK server on Ubuntu, step by step</a></li>
   <li><a href="/connect-atak-itak-wintak.html">Connect ATAK, iTAK and WinTAK</a>: Quick Connect, QR codes and connection packages</li>
@@ -525,6 +527,7 @@ def install_page():
     content = f"""
 <h1>How to set up a free TAK server on Ubuntu</h1>
 <p class="lede">CROW, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.</p>
+<div class="callout"><p class="callout-title">First time doing this?</p><p><a href="/self-host-tak-server.html">How to self-host a TAK server</a> starts from an empty computer or a Proxmox VM, and shows every screen and every question the installer asks.</p></div>
 
 <h2 id="requirements">Requirements</h2>
 <div class="table-wrap"><table>
@@ -1165,6 +1168,7 @@ Key facts:
 ## Start here
 - [CROW home]({BASE}/): what CROW is and its features
 - [What is a TAK server?]({BASE}/what-is-a-tak-server.html): what it does, whether you need one, the options and what it takes to run one
+- [How to self-host a TAK server]({BASE}/self-host-tak-server.html): complete beginner's guide with screenshots, from Proxmox or a bare PC through Ubuntu, the CROW install, every installer question, first sign-in and connecting ATAK
 - [Install CROW]({BASE}/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
 - [Download CROW]({BASE}/download.html): every download file, its size and whether it needs internet
 - [Plugins]({BASE}/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)

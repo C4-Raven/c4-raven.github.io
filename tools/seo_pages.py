@@ -10,6 +10,8 @@ build_site.py calls topic_pages(page, esc) and adds the result to the site.
 """
 import re
 
+import self_host
+
 BASE = "https://c4-raven.github.io"
 GITHUB = "https://github.com/C4-Raven"
 SETUP = f"{GITHUB}/c4raven-server-setup"
@@ -451,6 +453,9 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 ]
 
 
+TOPICS.insert(0, self_host.TOPIC)
+
+
 def _strip(html_text):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html_text)).strip()
 
@@ -470,6 +475,9 @@ def faq_ld(faq):
 def topic_pages(page, esc):
     out = {}
     for t in TOPICS:
+        if t is self_host.TOPIC:
+            out[t["path"]] = self_host.render(page, crumbs, faq_ld)
+            continue
         faq = "".join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in t["faq"])
         related = "".join(f'<li><a href="{p}">{esc(n)}</a></li>' for p, n in t["related"])
         others = "".join(f'<li><a href="{o["path"]}">{esc(o["short"])}</a></li>' for o in TOPICS if o is not t)

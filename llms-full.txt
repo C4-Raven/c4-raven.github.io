@@ -55,7 +55,7 @@ Link to other CROW servers and to TAK Servers through Federation Hub, managed fr
 
 ## Install in one command
 
-On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:
+New to Linux or servers? Follow How to self-host a TAK server, with a picture of every screen. On a fresh Ubuntu 24.04, 25.10 or 26.04 server, as a normal user with sudo:
 
 curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash
 
@@ -68,6 +68,8 @@ The installer asks a few questions, then prints the address to sign in at. Sign 
 C4 Raven also provides hosted TAK Server access, TAK networking, implementation and integration, and TAK training. Contact C4 Raven or email support@c4raven.net. Community help is on Discord.
 
 ## How-to guides
+
+- How to self-host a TAK server: the full guide with pictures, from an empty computer or Proxmox to ATAK connected
 
 - What is a TAK server? What it does, whether you need one, and which to choose
 
@@ -105,6 +107,9 @@ Title: TAK server setup: install a free TAK server on Ubuntu | C4 Raven
 # How to set up a free TAK server on Ubuntu
 
 CROW, the free TAK server by C4 Raven, installs on a fresh Ubuntu 24.04, 25.10 or 26.04 server with one command, and asks only a few questions. You can also install it on Rocky Linux 9, from a .deb package, in a container, with no internet at all from the offline bundle, or on top of an existing TAK Server. No TAK.gov account is needed.
+
+First time doing this?
+How to self-host a TAK server starts from an empty computer or a Proxmox VM, and shows every screen and every question the installer asks.
 
 ## Requirements
 
@@ -610,6 +615,550 @@ Questions or problems: Discord or support@c4raven.net.
 
 ---
 
+URL: https://c4-raven.github.io/self-host-tak-server.html
+Title: How to self-host a TAK server: full step-by-step guide | C4 Raven
+
+CROW · Complete guide
+
+# How to self-host a TAK server
+
+To self-host a TAK server, install Ubuntu Server on a spare PC or a virtual machine, update it, then run one command to install CROW, a free and open-source TAK server. You answer five questions, sign in from a browser, and connect ATAK, iTAK or WinTAK with a QR code or a connection package. This guide shows every screen, starting from an empty computer.
+
+Start from nothing · I already have Ubuntu · Explain the questions
+
+Where you end up: your own TAK server with two devices on the map. Click any picture on this page to enlarge it.
+
+- FreeNo licence, no user limit
+
+- 1 commandinstalls the whole server
+
+- 5 questionsall explained below
+
+- About 10 minutesfor the CROW install in our test
+
+## 1What you need
+
+A computer to be the server | A 64-bit Intel or AMD PC, a mini PC, a Proxmox host or a cloud server. Two CPU cores or more. |
+
+Memory | 4 GB for the TAK server. |
+
+Disk | 40 GB is a good start. CROW needs at least 20 GB free, and uses about 5 GB itself. |
+
+Internet | Needed during the install. No internet? Use the offline bundle. |
+
+A second computer | Your normal Windows, Mac or Linux computer, to copy and paste commands and open the web console. |
+
+A domain name | Optional. You can add one later. |
+
+New to TAK? Read what a TAK server does first. It takes a few minutes.
+
+## 2Choose where to run it
+
+All three end at the same place: a fresh Ubuntu Server. Pick one and follow its card.
+
+- Popular for home labsProxmox virtual machineYou already run Proxmox, or want several servers on one box. Snapshots make mistakes easy to undo.Go to part 3
+
+- Simplest hardwareSpare PC or mini PCThe whole computer becomes the TAK server. Everything already on its disk is erased.Go to part 4
+
+- No hardwareCloud serverRent a small server with a public address. Good when your team is spread out.Go to part 5
+
+## 3Proxmox: create the virtual machine
+
+These screens are from Proxmox VE 9.3. If you don't have Proxmox yet, open how to install it just below.
+
+### Get the Ubuntu installer into Proxmox
+I don't have Proxmox yet: how to install it
+
+Download the Proxmox VE ISO from proxmox.com, write it to a USB stick (the same way as in part 4), and start the computer from it. It erases the disk you choose.
+
+-
+Boot menu. Choose Install Proxmox VE (Graphical).
+-
+Licence. Read it and click I agree if you accept.
+-
+Disk. Choose the disk. Everything on it is erased.
+-
+Location. Pick your country, then check the time zone. It can guess wrong.
+-
+Password. This is the root password for the web page. Write it down.
+-
+Network. Give it a fixed address on your network that nothing else uses.
+-
+Summary. Check it and click Install.
+-
+Done. Remove the USB stick, reboot, and open the address it shows from your own computer.
+-
+Sign in. Open https://your-proxmox-address:8006. The user is root, with the password you set when you installed Proxmox.
+-
+“No valid subscription”. This is normal on the free version. Click OK.
+-
+Open ISO Images. Click the arrow next to your server's name, then local, then ISO Images.
+-
+Download from URL. Click Download from URL, paste the address below, click Query URL, then Download. The checksum shown here is optional: tick Advanced to add it.
+-
+Or upload it. If you already downloaded Ubuntu to your computer, use Upload instead.
+-
+It's in the list. The Ubuntu installer is ready to use.
+
+https://releases.ubuntu.com/26.04/ubuntu-26.04.1-live-server-amd64.iso
+
+Not found? A newer version has replaced it. Copy the current live-server-amd64.iso link from releases.ubuntu.com/26.04.
+
+### Create the VM
+
+Click the blue Create VM button at the top right, and work through the tabs with Next.
+
+-
+General. Give it a name, such as crow-tak-server. The VM ID is filled in for you.
+-
+OS. Choose the Ubuntu ISO. The box is red until you do.
+-
+System. Tick Qemu Agent. Leave the rest.
+-
+Disks. Set the size to 40 GiB, or more if you will record video. Tick Discard if the storage is an SSD.
+-
+CPU. Set 2 cores and type host. Type the word in the box to find it.
+-
+Memory. Set 4096 MiB, which is 4 GB.
+-
+Network. Keep vmbr0. The VM gets its own address on your network, like any other computer.
+-
+Confirm. Check the list and click Finish.
+
+Why CPU type “host”?
+The default type, x86-64-v2-AES, hides some of your processor's features from the VM, including AVX. host passes them all through. It matters if you add Federation Hub later: with AVX it uses the current MongoDB 8 database, and without it the older MongoDB 4.4. The one drawback is moving the running VM to a Proxmox server with a different processor.
+
+### Start it
+
+-
+Start at boot. Open the VM, then Options, double-click Start at boot and tick it. Your TAK server then comes back after a power cut.
+-
+Check the hardware. It should look like this.
+-
+Open the console. Click Console, then Start Now.
+-
+Boot menu. Choose Try or Install Ubuntu Server and press Enter.
+
+The Ubuntu installer opens in the console. Continue with part 6, Install Ubuntu Server.
+
+## 4Spare PC or mini PC: make a USB stick
+
+You need a USB stick of 8 GB or more. It gets erased, and so does the disk of the PC that becomes the server, so copy off anything you want to keep.
+
+-
+Download Ubuntu Server. On your normal computer, open ubuntu.com/download/server and click Download. Choose the Intel or AMD 64-bit version. It is about 3 GB.
+-
+Write it to the USB stick. Install balenaEtcher (Windows, Mac or Linux). Select the Ubuntu file, select the USB stick, and click Flash. Check that you picked the right drive.
+
+- Connect the server PC to your router with a network cable if you can, plus a screen and keyboard for the install.
+
+- Plug in the USB stick and turn the PC on. Tap the boot menu key as it starts. It is usually F12, F11, F10, F9, F8 or Esc, depending on the maker.
+
+- Choose the USB stick in the menu, then Try or Install Ubuntu Server.
+
+Continue with part 6, Install Ubuntu Server.
+
+## 5Cloud server
+
+With a cloud server, the provider installs Ubuntu for you, so you skip part 6.
+
+- Create a server with Ubuntu 26.04 or 24.04, an Intel or AMD processor (not ARM), 4 GB of memory and 40 GB of disk.
+
+- Open the ports in the provider's firewall. The port list is in part 15. Keep port 22 open so you can sign in.
+
+- Make a normal user if you were only given root. The CROW installer refuses to run as root. Sign in as root and run:
+
+adduser takadmin
+usermod -aG sudo takadmin
+
+If you sign in to the server with an SSH key instead of a password, give the new user the same key:
+
+cp -r /root/.ssh /home/takadmin/
+chown -R takadmin:takadmin /home/takadmin/.ssh
+
+Keep the root window open. In a second window, check that ssh takadmin@ with your server's address works. Only then close the first one.
+
+Continue with part 8, Update Ubuntu.
+
+## 6Install Ubuntu Server under 20 minutes
+
+The installer has no mouse. Move with the arrow keys or Tab, tick a box with Space, and press Enter to choose. The highlighted button is the one Enter presses.
+
+### Language, keyboard and type
+
+-
+Language. Choose English, or your own language, and press Enter. If it offers to update the installer, continue without updating.
+-
+Keyboard. Pick your layout. Get this right, or symbols in your password will be wrong later.
+-
+Type of install. Keep Ubuntu Server, not the minimized one. Leave third-party drivers unticked unless your hardware needs them.
+-
+Network. You should see an address, here 192.168.1.50. If there is none, check the cable.
+
+### Give the server a fixed address
+
+Phones save the server's address, so it must not change. The easy way is to reserve the address in your router's settings and leave this screen alone. Or set it here:
+
+-
+Edit IPv4. Move up to the network card, press Enter, and choose Edit IPv4.
+-
+Choose Manual and fill it in. Use your network's numbers. The gateway is your router's address. Pick an address your router won't hand to something else. For name servers, use your router's address or 1.1.1.1,8.8.8.8. Leave search domains blank.
+-
+It now says static. Choose Done.
+-
+Proxy. Leave it blank, unless your workplace gave you one.
+
+### Disk
+
+-
+Mirror. Wait for “passed tests”, then Done. This is where Ubuntu downloads from.
+-
+Storage. Keep Use an entire disk. If the PC has more than one disk, check which one is chosen.
+-
+Summary. Ubuntu gives itself only part of the disk. That's fine: you'll fix it in part 8.
+-
+Confirm. This is the point of no return: the disk is erased. Choose Continue.
+
+### Your account and remote access
+
+-
+Your account. We used the server name crow and the username takadmin. Pick a strong password and write it down. You need it often.
+-
+Ubuntu Pro. Choose Skip for now.
+-
+Tick “Install OpenSSH server”. Don't miss this one. Press Space to tick it. It lets you control the server, and paste commands, from your own computer.
+-
+Featured snaps. Tick nothing. Go to Done.
+-
+Wait. Ubuntu copies itself to the disk and downloads security updates.
+-
+Installation complete. Choose Reboot Now.
+-
+Remove the installer. Unplug the USB stick and press Enter. On Proxmox, do the next step.
+-
+On Proxmox only. Go to Hardware, double-click CD/DVD Drive, choose Do not use any media, then OK. Press Enter in the console.
+
+## 7Log in from your own computer
+
+First, log in once at the server itself with your username and password. Nothing shows while you type the password. That's normal.
+
+-
+Messages over the login? The first start prints messages on top of the prompt. Press Enter and crow login: comes back.
+-
+Find the address. Type the command below. Ours is 192.168.1.50. Use yours wherever this guide says that.
+
+hostname -I
+
+The welcome text can show the wrong address
+At the very first login, ours said 10.10.10.2, left over from when Ubuntu was built. Trust hostname -I.
+
+Now go to your normal computer. Open PowerShell or Terminal on Windows, or Terminal on a Mac or Linux, and connect:
+
+ssh takadmin@192.168.1.50
+The first time, it asks whether you trust this server. Type yes and press Enter, then type your password.
+You're in. The green takadmin@crow means your typing now goes to the server. You can unplug its screen and keyboard.
+
+## 8Update Ubuntu and use the whole disk a few minutes
+
+Install the latest fixes first. sudo means “do this as the administrator”, and asks for your password.
+
+sudo apt update && sudo apt upgrade -y
+Let it reach 100%. If a purple or blue box asks about restarting services, press Enter to accept.
+
+### Use the whole disk
+
+If you kept Ubuntu's default disk layout, it uses only part of the disk. Our 40 GB disk had 11 GB free, and CROW wants at least 20. One command gives Ubuntu the rest, without losing anything:
+
+sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+Before: 19 GB in size, 11 GB free. After: 38 GB in size, 29 GB free. df -h / shows the space.
+
+On most cloud servers this isn't needed. If the command says the volume was not found, skip it.
+
+On Proxmox, also install the small helper that lets Proxmox see the VM's address and shut it down cleanly:
+
+sudo apt install -y qemu-guest-agent
+
+Then restart, wait a minute, and connect with ssh again:
+
+sudo reboot
+
+## 9Install the TAK server about 10 minutes
+
+Copy this one command, paste it into the SSH window and press Enter. In PowerShell, paste with a right-click.
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | bash
+
+Run it as your normal user. Don't put sudo in front, and don't run it as root.
+
+It may ask for your password. Then it installs everything the TAK server needs: the database, the message system, the video server, the web server and CROW itself. Lots of text scrolls past. Some lines say “warning” and that's fine.
+
+The installer at work.
+
+Stay nearby: the questions come partway through
+The first four questions appear after the packages and the database are ready, a few minutes in. The fifth comes near the end. The installer waits for you, so nothing breaks if you were away.
+
+Why does it say “Raven”?
+CROW is the TAK server. C4 Raven is the company that makes it. Some file, service and command names still use raven. It's the same thing.
+
+If the connection drops or the install stops, run the same command again. It carries on from where it stopped and remembers your answers.
+
+## 10Every question explained
+
+Type y or n and press Enter. Setting this up at home? The short answers are n, n, y, n, then just Enter.
+
+The installer asks about | What it means | Home or VPN | Public with a domain |
+
+Cloudflare Turnstile | An “are you human?” check on the login page | n | y if you have keys |
+
+Public domain name | A name such as tak.example.com, with a trusted certificate | n | y |
+
+Web map | A live map in the web console | y | y |
+
+Unencrypted port 8088 | For radios that can't use certificates | n | n |
+
+Federation Hub file | Links your server to other TAK servers | Enter | Enter |
+
+### Question 1 Enable Cloudflare Turnstile on the login page?
+
+Turnstile is a free check from Cloudflare that stops robots guessing passwords on your login page. It needs a free Cloudflare account, and everyone who signs in must be able to reach Cloudflare.
+
+At home or over a VPNn. Strangers can't reach your login page anyway.
+Public server with a domainy if you have the two keys ready, otherwise n.
+
+What if I answer yes?
+It asks for a site key and a secret key. Create both in the Cloudflare dashboard under Turnstile, then paste them in.
+The keys here are made-up examples.
+
+### Question 2 Do you want to configure a public domain name?
+
+A domain is a name such as tak.example.com that points to your server. With one, CROW gets a free trusted certificate from Let's Encrypt, the browser warning goes away, and ATAK can use Quick Connect.
+
+At home or over a VPNn. Phones connect by scanning a QR code instead.
+Public server with a domainy, once the name already points at the server and ports 80 and 443 are open.
+
+What if I answer yes?
+Type the name only, without https://. Let's Encrypt checks that the name really leads to your server, so set the DNS record first. The installer accepts the Let's Encrypt terms for you.
+Want to add a domain later? Run the installer again with the name in front of bash:
+
+curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install.sh | RAVEN_DOMAIN=tak.example.com bash
+
+### Question 3 Enable the web map?
+
+This adds a Map page to the web console, showing your team live. The map pictures come from public map services (OpenStreetMap, Google, Esri and CARTO), so the browsers that open the page contact them. ATAK's own maps are not affected.
+
+At home or over a VPNy.
+Public server with a domainy, or n if your users must never contact outside servers.
+
+### Question 4 Turn on the unencrypted device port 8088?
+
+Phones connect on port 8089, which is encrypted and checks each device's certificate. Port 8088 has neither. Anything that can reach it can put markers on everyone's map. It exists only for some radios and gateways that can't use certificates.
+
+At home or over a VPNn, unless a radio's instructions say you need it.
+Public server with a domainn. Never open it to the internet.
+
+### Question 5 Path to the Federation Hub file?
+
+Federation Hub shares chosen information with other organisations' TAK servers. It is a separate download from TAK.gov and needs an account there. One server on its own doesn't need it.
+
+At home or over a VPNPress Enter to skip.
+Public server with a domainPress Enter to skip. You can add it later.
+
+When you want it: TAK server federation.
+
+## 11Check it worked
+
+At the end the installer tests itself. Every line should say PASS, followed by Setup complete, your server's address and the first username and password.
+
+All checks passed. Your TAK server is running. The yellow line only says that you skipped Federation Hub.
+
+## 12First sign-in
+
+On your computer, open a browser and go to the address the installer printed. Type the https:// too.
+
+-
+A warning is expected. Without a domain, your server made its own certificate, and browsers don't know it. On your own network, at the address you just set up, it's safe to go on. Click Advanced.
+-
+Proceed. Click Proceed to 192.168.1.50 (unsafe). Other browsers word it differently. With a domain, you won't see this.
+-
+Sign in. Username Admin, password password.
+-
+Set your own password. CROW insists on it straight away. The first box is the old password. Use at least 9 characters.
+The dashboard, here after two devices connected: the server's health at the top, messages from devices below.
+
+Turn on two-factor sign-in
+Click 2FA at the top right and choose the authenticator app option. Then a stolen password isn't enough to get in. Do this for every administrator, above all if your server is on the internet.
+
+## 13Add a group and your users
+
+People only see each other if they share a group, so make the group first.
+
+-
+Add a group. Open Groups, then Add Group. Name it Team and switch on Auto-join new users, so everyone you add next is in it.
+-
+Add a user. Open Users, then Add User. Make one for each person, not one shared by all. Leave the role as User.
+-
+Your users. Everyone you add is listed here. Turn off Active to block someone.
+-
+The user menu. Click the three dots at the end of a row. Enroll device is what you need next.
+Give each person their username and password, and ask them to sign in to the web console once to set their own password.
+
+## 14Connect phones and PCs
+
+In the user menu, choose Enroll device, then Connect over VPN / IP. Check that the server address is the one phones will use, and press Generate.
+
+We blurred the code. It works like a password, so send it only to the person it's for.
+
+### ATAK (Android)
+Be on the same network or VPN as the server. Scan the code with ATAK 5.1 or later and confirm the import. Enter the username and password once. ATAK then connects by itself.
+With a domain, use Quick Connect instead: type the domain, username and password.
+
+### iTAK (iPhone, iPad)
+Click Download connection package, send the file to the iPhone, and open it in iTAK with Upload Server Package.
+
+### WinTAK (Windows)
+Download the same connection package on the PC and import it in WinTAK as a data package.
+
+More detail for each app: Connect ATAK, iTAK and WinTAK.
+
+### See them arrive
+
+The EUDs page lists every device. EUD means “end user device”: a phone, tablet or PC running TAK. We used two simulated devices for this picture.
+
+Connect two devices with two different users. When each shows on the other's map, your TAK server works.
+
+## 15Connect from anywhere
+
+So far, devices connect on your own network. To use the server from outside, choose one of these.
+
+### A VPN Safest for home
+Set up a VPN such as WireGuard or Tailscale on your server or router, and on each phone. Phones then act as if they were at home. Nothing on your router is open to strangers, except the VPN itself if it needs a port.
+When you make the QR code, pick or type the address the server has on the VPN.
+
+### Open to the internet
+Point a domain name at your public address, and forward the ports below from your router to the server. Phones need no VPN and can use Quick Connect.
+Use strong passwords, turn on 2FA and install updates quickly. Some internet providers share one address between customers (CGNAT). Port forwarding can't work there, so use a VPN or a cloud server.
+
+### Ports
+
+The usual set for a public server is 80, 443, 8089, 8443 and 8446. No domain name? Open 8080 as well, for the QR code. Add the video ports only if you use video. If a firewall is already running on the server, the installer opens the ports there. A router or a cloud firewall you open yourself.
+
+Port | Used for |
+
+80, 443 (TCP) | Web console |
+
+8089 (TCP) | ATAK, iTAK and WinTAK devices, encrypted (TLS with a client certificate) |
+
+8443 (TCP) | Marti API (data packages, missions, plugin updates), client certificate |
+
+8446 (TCP) | Certificate enrollment |
+
+8080 (TCP) | Onboarding over a VPN or by IP address (the Connect over VPN QR code) |
+
+8554, 8322, 1935, 1936 (TCP) | Video: RTSP, RTSPS, RTMP, RTMPS |
+
+8189, 8890 (UDP) | Video: WebRTC, SRT |
+
+9100 to 9102 (TCP) | Federation Hub, only when it is installed (partners connect on 9102) |
+
+8088 (TCP) | Unencrypted devices such as some radios and gateways. Off by default: it has no encryption and no authentication |
+
+## 16Update, back up and secure it
+
+### Update CROW
+
+The installer put the updater in your home folder. Run this when a new version comes out:
+
+cd ~/c4raven-updater && git pull --ff-only && ./update.sh
+
+It makes a backup first, updates, and checks that the server is healthy. It may ask about Federation Hub: press Enter to skip.
+
+### Back up
+
+Each update saves the database, your certificates and your settings in ~/backups on the server. A backup on the same disk doesn't help if that disk dies, so copy it to your own computer. No backup yet? Run the update command once and it makes one. Then run this on your computer, not the server:
+
+scp -r takadmin@192.168.1.50:backups .
+
+Keep the copy private: it holds the server's keys. On Proxmox, also take a Snapshot of the VM before big changes, and set up a schedule under Datacenter, Backup. If an update goes wrong, roll back from the backup.
+
+### Keep it safe
+
+- Change the first password straight away. CROW makes you.
+
+- Turn on 2FA for every administrator.
+
+- Give each person their own user, so you can remove one without touching the rest.
+
+- Lost phone? Open that user's Certificates and revoke it. The device is cut off straight away.
+
+- Run sudo apt update && sudo apt upgrade -y about once a month.
+
+After a restart or a power cut, CROW starts by itself. In our test the web console was back 45 seconds after the reboot command.
+
+## 17Fix common problems
+
+Problem | What to do |
+
+“Don't run this as root” | Sign in as your normal user and run the install command again. Only have root? Make a user. |
+
+The install stopped | Read the last red line, then run the install command again. It carries on from there. If it still stops, run cd ~/c4raven-updater && ./finish-install.sh. |
+
+ssh says “connection refused” | OpenSSH wasn't ticked during the Ubuntu install. At the server itself, run sudo apt install -y openssh-server. |
+
+ssh says “timed out” | The address is wrong, or your computer is on a different network, such as guest Wi-Fi. Check it with hostname -I on the server. |
+
+The web page won't open | Type https:// in front of the address, and go past the certificate warning. |
+
+You can't sign in | The username is Admin. If the password doesn't work, run cd ~/c4raven-updater && ./diagnose-login.sh. It explains why and changes nothing. |
+
+ATAK won't connect | Is the phone on the same network or VPN? Did you pick the right server address for the QR code? From outside, port 8089 must be open. |
+
+Quick Connect fails | It only works with a domain name. With an IP address, use the QR code. |
+
+Two users can't see each other | They need a group in common. Check them on the Groups page. |
+
+Still stuck? Ask on Discord or email support@c4raven.net. If you'd rather not run a server at all, C4 Raven also hosts TAK servers.
+
+## Questions
+
+### Is it free to self-host a TAK server?
+Yes. CROW is free, open-source software (GPL-3.0-or-later) with no user limit, and Ubuntu Server is free too. You pay only for the computer or cloud server it runs on, its power and, if you want one, a domain name.
+
+### How long does it take to set up a TAK server?
+In our test on a small virtual machine, installing Ubuntu took under 20 minutes and installing CROW took about 10 minutes. Most of that is waiting. Allow an evening if you have never installed Linux before.
+
+### Do I need a TAK.gov account to run a TAK server?
+Not for CROW. You only need a TAK.gov account if you want to add Federation Hub, which links your server to other TAK servers and is downloaded from TAK.gov.
+
+### Do I need a domain name or a static IP address?
+No. Without a domain, ATAK connects by scanning a QR code that holds the server's IP address. The server should keep the same address on your own network. A domain name lets ATAK use Quick Connect and removes the browser warning.
+
+### Can I run a TAK server at home?
+Yes. A spare PC, a mini PC or a virtual machine on Proxmox is enough. Use a VPN so phones can reach it when they are away from home, and you don't have to open the TAK server's ports on your router.
+
+### Can I run it on Windows or a Raspberry Pi?
+CROW runs on Linux, so on Windows run Ubuntu in a virtual machine. It is built for 64-bit Intel and AMD computers. Raspberry Pi and other ARM computers are untested.
+
+### How much memory does a TAK server need?
+4 GB is recommended for CROW, with at least 20 GB of free disk. Recorded video needs much more disk.
+
+How we tested this guide
+On 24 December 2026 we installed Ubuntu Server 26.04.1 and CROW 2.5.29 from an empty disk, on a virtual machine with 2 cores and 3.5 GB of memory, and took the pictures as we went. We also ran the update and backup commands and restarted the server. The Proxmox pictures come from a real Proxmox VE 9.3 install, where we created the VM and started the Ubuntu installer in it.
+Not part of that test: the USB stick, cloud server, VPN, router and domain name steps, and real phones. The two devices on the map are simulated ones that signed in with certificates from the server. The addresses, names and keys are examples.
+
+## What next
+
+- Connect ATAK, iTAK and WinTAK in more detail
+
+- The CROW user guide: every page of the web console
+
+- Other ways to install: Rocky Linux, .deb, containers, or over an existing TAK Server
+
+- Free TAK servers compared
+
+- CROW on GitHub
+
+---
+
 URL: https://c4-raven.github.io/what-is-a-tak-server.html
 Title: What is a TAK server? Options, needs and setup | C4 Raven
 
@@ -706,6 +1255,7 @@ No. It can run on a closed network. See Offline and air-gapped TAK server.
 
 More how-to pages:
 
+- How to self-host a TAK server
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
@@ -798,6 +1348,7 @@ Yes, if the servers can reach each other on your network. Install Federation Hub
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - TAK server federation (Federation Hub)
 - Connect ATAK, iTAK and WinTAK
@@ -893,6 +1444,7 @@ In CROW 2.5.27 and later, only users routed to a partner share with it. Route us
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - Offline / air-gapped TAK server
 - Connect ATAK, iTAK and WinTAK
@@ -1004,6 +1556,7 @@ ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudT
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
@@ -1086,6 +1639,7 @@ CROW runs on amd64 / x86_64. arm64 is untested.
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
@@ -1198,6 +1752,7 @@ Build or load the new image and run run-server.sh again. It dumps the database i
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)
@@ -1289,6 +1844,7 @@ Devices are enrolled with each server's own certificates, so moving to another s
 
 More how-to pages:
 
+- How to self-host a TAK server
 - What is a TAK server?
 - Offline / air-gapped TAK server
 - TAK server federation (Federation Hub)

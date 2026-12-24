@@ -23,6 +23,7 @@ Key facts:
 ## Start here
 - [CROW home](https://c4-raven.github.io/): what CROW is and its features
 - [What is a TAK server?](https://c4-raven.github.io/what-is-a-tak-server.html): what it does, whether you need one, the options and what it takes to run one
+- [How to self-host a TAK server](https://c4-raven.github.io/self-host-tak-server.html): complete beginner's guide with screenshots, from Proxmox or a bare PC through Ubuntu, the CROW install, every installer question, first sign-in and connecting ATAK
 - [Install CROW](https://c4-raven.github.io/install.html): step by step on Ubuntu, plus Rocky, .deb, offline, containers, ports
 - [Download CROW](https://c4-raven.github.io/download.html): every download file, its size and whether it needs internet
 - [Plugins](https://c4-raven.github.io/plugins.html): free, TAK.gov-signed ATAK plugins by C4 Raven (FPV Streamer, CROW Remote Clear)
@@ -31,6 +32,7 @@ Key facts:
 - [Full text of every page](https://c4-raven.github.io/llms-full.txt)
 
 ## How-to
+- [How to self-host a TAK server](https://c4-raven.github.io/self-host-tak-server.html): Self-host a TAK server from scratch: create a Proxmox VM or USB stick, install Ubuntu, install free CROW, and connect ATAK. Every screen and question shown.
 - [What is a TAK server?](https://c4-raven.github.io/what-is-a-tak-server.html): A TAK server connects ATAK, iTAK and WinTAK so a team shares positions, chat, markers and files. What it does, when you need one, and the free options.
 - [Offline and air-gapped TAK server](https://c4-raven.github.io/offline-tak-server.html): Install a free TAK server with no internet: the CROW offline bundle for Ubuntu and Rocky / RHEL 9, offline Federation Hub, and turning the web map off.
 - [TAK server federation with Federation Hub](https://c4-raven.github.io/tak-server-federation.html): Federate TAK servers with Federation Hub: link a free CROW server to another CROW or TAK Server, swap CA certificates, open port 9102, choose who shares.
