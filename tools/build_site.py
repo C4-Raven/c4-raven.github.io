@@ -469,7 +469,7 @@ def home_page(chapters):
   <p class="eyebrow">Free · Open source · Self-hosted</p>
   <h1>CROW: the free, self-hosted TAK server</h1>
   <p class="lede">Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.</p>
-  <div class="cta"><a class="btn primary" href="/install.html">Install CROW</a><a class="btn" href="/guide/">Read the user guide</a></div>
+  <div class="cta"><a class="btn primary" href="/install.html">Install CROW</a><a class="btn" href="/self-host-tak-server.html">Setup guide with pictures</a><a class="btn" href="/guide/">Read the user guide</a></div>
 </section>
 
 <figure class="hero-shot"><img src="/img/guide/shot4.webp" alt="The CROW dashboard: EUDs online and an hour of CPU, memory, disk and network history" width="1600" height="800" fetchpriority="high"></figure>
@@ -643,7 +643,7 @@ def download_page():
 <pre><code>{esc(INSTALL_CMD)}</code></pre>
 <p>Rocky, Alma or RHEL 9:</p>
 <pre><code>{esc(seo_pages.ROCKY_CMD)}</code></pre>
-<p>Step by step: <a href="/install.html">how to set up a free TAK server</a>.</p>
+<p>First time? <a href="/self-host-tak-server.html">How to self-host a TAK server</a> shows every screen, from an empty computer to ATAK connected. The short version is on the <a href="/install.html">install page</a>.</p>
 
 <h2 id="files">Download files</h2>
 <p>The current release is {RAVEN_VERSION}. All files are for 64-bit x86 (amd64). The offline files hold everything, for a server with no internet.</p>
@@ -1075,6 +1075,7 @@ def guide_pages(chapters, img_map):
     index = f"""<h1>CROW user guide</h1>
 <p class="lede">How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a CROW TAK server, all from the web console.</p>
 <p class="small">CROW is the server; C4 Raven is the company that makes it. A few console screens still label a server "Raven", and the guide quotes those as they appear.</p>
+<div class="callout"><p class="callout-title">No server yet?</p><p><a href="/self-host-tak-server.html">How to self-host a TAK server</a> shows how to set one up, with a picture of every screen.</p></div>
 <ol class="toc">{"".join(toc)}</ol>"""
     pages["/guide/"] = page("/guide/", "CROW TAK server user guide",
                             "The CROW TAK server user guide: signing in, the live map, connecting ATAK, iTAK and WinTAK, data packages, video, groups, certificates and federation.",
@@ -1215,7 +1216,7 @@ def main():
         if write(p, t) or BASE + p not in lastmod:
             lastmod[BASE + p] = TODAY
     write("/404.html", page("/404.html", "Page not found", "This page does not exist.",
-                            '<h1>Page not found</h1><p>Try the <a href="/">home page</a>, the <a href="/install.html">install guide</a>, the <a href="/guide/">user guide</a> or the <a href="/faq.html">FAQ</a>.</p>',
+                            '<h1>Page not found</h1><p>Try the <a href="/">home page</a>, the <a href="/install.html">install guide</a>, <a href="/self-host-tak-server.html">how to self-host a TAK server</a>, the <a href="/guide/">user guide</a> or the <a href="/faq.html">FAQ</a>.</p>',
                             noindex=True))
     urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{lastmod[BASE + p]}</lastmod></url>" for p in pages)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

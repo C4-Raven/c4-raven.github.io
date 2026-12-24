@@ -82,6 +82,7 @@ TOPICS = [
 <p>For CROW, a fresh Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 machine with 4 GB of memory and 20 GB of free disk. That can be a cloud server, a virtual machine or a mini PC. A domain name is optional: without one, devices enroll by QR code over a VPN or by IP address. Other servers list their own needs.</p>
 
 <h2 id="set-up">How to set up a TAK server</h2>
+<p>For every screen and question in order, follow <a href="/self-host-tak-server.html">How to self-host a TAK server</a>. In short:</p>
 <ol>
 <li>Get a fresh Ubuntu server and sign in as a normal user with sudo.</li>
 <li>Run the CROW installer:
@@ -234,6 +235,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
         "h1": "Connect ATAK, iTAK and WinTAK to a TAK server",
         "answer": "TAK devices connect to a CROW server over TLS on port 8089 with a certificate from the server. CROW issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.",
         "body": f"""
+<div class="callout"><p class="callout-title">No server yet?</p><p><a href="/self-host-tak-server.html">How to self-host a TAK server</a> shows how to set one up from an empty computer, then connect ATAK.</p></div>
 <h2 id="first">First: a user account</h2>
 <p>An administrator adds the user on the <strong>Users</strong> page. The new user signs in to the web console once and sets their own password. Until they do, TAKX and CloudTAK sign-in is refused; ATAK, iTAK and WinTAK enroll and work straight away. See <a href="/guide/administration.html#users">Users</a>.</p>
 
@@ -415,6 +417,7 @@ On Rocky / RHEL 9 use the <code>el9_x86_64</code> file the same way.</li>
 <h2 id="raven">CROW</h2>
 <p>CROW is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or <a href="/offline-tak-server.html">completely offline</a>. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and <a href="/tak-server-federation.html">federation through Federation Hub</a>. CROW began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also <a href="/install.html#existing-tak-server">run on top of an existing TAK Server</a>.</p>
 
+<p>First time running a server? <a href="/self-host-tak-server.html">How to self-host a TAK server</a> shows every screen, from an empty computer to ATAK connected.</p>
 <h2 id="tak-server">TAK Server</h2>
 <p>The official server from the TAK Product Center, written in Java. Organisations that must run the official server use it. Its documentation covers large deployments (a two-server install for more than 500 users), hardened containers on IronBank, Federation Hub, and WebTAK, a full TAK client in the browser.</p>
 

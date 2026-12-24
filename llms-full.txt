@@ -14,7 +14,7 @@ Free · Open source · Self-hosted
 
 Run your own Team Awareness Kit (TAK) server for ATAK, iTAK and WinTAK on your own hardware, managed entirely from a web console. One command to install on Ubuntu or Rocky Linux, with or without internet. No TAK.gov account needed.
 
-Install CROW · Read the user guide
+Install CROW · Setup guide with pictures · Read the user guide
 
 ## What is CROW?
 
@@ -246,7 +246,7 @@ Rocky, Alma or RHEL 9:
 
 curl -fsSL https://raw.githubusercontent.com/C4-Raven/c4raven-server-setup/master/install-rocky.sh | bash
 
-Step by step: how to set up a free TAK server.
+First time? How to self-host a TAK server shows every screen, from an empty computer to ATAK connected. The short version is on the install page.
 
 ## Download files
 
@@ -1216,6 +1216,8 @@ For CROW, a fresh Ubuntu 24.04, 25.10 or 26.04 or Rocky / Alma / RHEL 9 machine 
 
 ## How to set up a TAK server
 
+For every screen and question in order, follow How to self-host a TAK server. In short:
+
 - Get a fresh Ubuntu server and sign in as a normal user with sudo.
 
 - Run the CROW installer:
@@ -1466,6 +1468,9 @@ CROW · How-to
 TAK devices connect to a CROW server over TLS on port 8089 with a certificate from the server. CROW issues that certificate for you: with a domain name, ATAK users use Quick Connect with the domain, username and password; without one, they scan the Connect over VPN / IP QR code in the web console. iTAK and WinTAK import a connection package from the same window. TAKX and CloudTAK sign in with a username and password.
 
 Install CROW free · Downloads
+
+No server yet?
+How to self-host a TAK server shows how to set one up from an empty computer, then connect ATAK.
 
 ## First: a user account
 
@@ -1790,6 +1795,8 @@ FreeTAKServer | FreeTAKTeam | EPL-2.0 | GitHub |
 ## CROW
 
 CROW is free, open-source TAK server software made by C4 Raven. It installs on Ubuntu 24.04 to 26.04 or Rocky / Alma / RHEL 9 with one command, from a .deb, in a container, or completely offline. Everything is run from a web console: users, groups, certificates, QR-code enrollment (including over a VPN or by IP address), data packages, missions, device profiles, plugin updates, video, a radio Network page and federation through Federation Hub. CROW began as a fork of OpenTAKServer and has since been almost entirely rewritten and extended. It can also run on top of an existing TAK Server.
+
+First time running a server? How to self-host a TAK server shows every screen, from an empty computer to ATAK connected.
 
 ## TAK Server
 
@@ -2678,6 +2685,9 @@ Title: CROW TAK server user guide | C4 Raven
 How to sign in, follow the live picture, connect TAK devices, share files and video, and run every admin page of a CROW TAK server, all from the web console.
 
 CROW is the server; C4 Raven is the company that makes it. A few console screens still label a server "Raven", and the guide quotes those as they appear.
+
+No server yet?
+How to self-host a TAK server shows how to set one up, with a picture of every screen.
 
 - Getting Started
 - Signing in
