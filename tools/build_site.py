@@ -670,6 +670,8 @@ FAQ = [
      f'Yes. CROW by C4 Raven is free, open-source (GPL-3.0-or-later) TAK server software. Install it on your own Ubuntu server, virtual machine or mini PC with <a href="/install.html">one command</a>.'),
     ("What is a TAK server?",
      "A TAK (Team Awareness Kit) server connects TAK apps such as ATAK, iTAK and WinTAK so a team can share positions, chat, map markers, files, missions and video in real time, across a network or the internet. See <a href=\"/what-is-a-tak-server.html\">What is a TAK server?</a>"),
+    ("Is CROW the same as Raven TAK Server?",
+     'Yes. CROW is the TAK server that was previously released as Raven, or Raven TAK Server. C4 Raven is the company that makes it. The GitHub repositories, commands and file names still use <code>c4raven</code>.'),
     ("Which apps can connect to CROW?",
      'ATAK (Android), iTAK (iPhone and iPad), WinTAK (Windows), TAKX, TAKAware, CloudTAK and PyTAK. Devices connect over TLS on port 8089. See <a href="/connect-atak-itak-wintak.html">Connecting ATAK, iTAK and WinTAK</a>.'),
     ("Do I need a TAK.gov account?",
